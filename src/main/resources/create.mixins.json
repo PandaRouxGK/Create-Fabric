@@ -27,7 +27,6 @@
     "accessor.ServerLevelEntityManagerAccessor",
     "accessor.EntitySectionVisibilityAccessor",
     "accessor.DispenserBlockAccessor",
-    "accessor.ProjectileDispenseBehaviorAccessor",
     "FactoryPanelBreakMixin",
     "StickerBouncinessMixin",
     "StickerLandingParticlesMixin",
@@ -66,6 +65,7 @@
     "CopycatPlayerStepSoundMixin",
     "CopycatSprintParticlesMixin",
     "CopycatStepSoundMixin",
+    "CopycatHorseStepSoundMixin",
     "CopycatWitherDestructionMixin",
     "CopycatPlacementSoundMixin",
     "CopycatWitherSkullResistanceMixin",
@@ -142,6 +142,11 @@
     "SymmetryNativeUseCompletionMixin"
   ],
   "client": [
+    "client.BlockEntityRendererBootstrapMixin",
+    "client.EntityRendererBootstrapMixin",
+    "client.MenuScreenBootstrapMixin",
+    "client.ItemTintSourceBootstrapMixin",
+    "client.SelectItemModelPropertyBootstrapMixin",
     "client.HotbarDataVersionMixin",
     "client.ScheduleSuggestionsAccessor",
     "client.ScheduleSuggestionsListInvoker",
