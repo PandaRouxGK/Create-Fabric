@@ -25,7 +25,7 @@ public final class GoggleConfigScreen extends Screen {
         var layout=GoggleOverlayRenderer.layout(minecraft,preview,width,height,(int)x-width/2,(int)y-height/2);offsetX=layout.x()-width/2;offsetY=layout.y()-height/2;
     }
     @Override public void removed(){GoggleOverlaySettings.INSTANCE.overlayOffsetX=offsetX;GoggleOverlaySettings.INSTANCE.overlayOffsetY=offsetY;GoggleOverlaySettings.INSTANCE.save();}
-    @Override public void extractRenderState(GuiGraphicsExtractor gui,int mouseX,int mouseY,float partial){
+    @Override public void extractRenderState(GuiGraphicsExtractor gui){int mouseX=gui.mouseX(),mouseY=gui.mouseY();
         var layout=GoggleOverlayRenderer.layout(minecraft,preview,width,height,offsetX,offsetY);GoggleOverlayRenderer.draw(gui,minecraft,preview,layout,1);
     }
     @Override public boolean isPauseScreen(){return false;}

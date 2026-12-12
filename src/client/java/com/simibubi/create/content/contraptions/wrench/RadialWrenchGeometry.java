@@ -1,13 +1,14 @@
 package com.simibubi.create.content.contraptions.wrench;
 
+import net.minecraft.client.gui.GuiPipeline;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.simibubi.create.foundation.mixin.client.GuiGraphicsExtractorAccessor;
 import java.util.*;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.render.TextureSetup;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.client.renderer.state.gui.GuiElementRenderState;
 import org.joml.Matrix3x2f;
 import org.joml.Matrix3x2fc;
@@ -17,7 +18,7 @@ final class RadialWrenchGeometry {
     private record Vertex(float x,float y,int color) {}
     private record Ring(List<Vertex> vertices,Matrix3x2fc pose,ScreenRectangle bounds) implements GuiElementRenderState {
         Ring {vertices=List.copyOf(vertices);pose=new Matrix3x2f(pose);}
-        @Override public RenderPipeline pipeline(){return RenderPipelines.GUI;}
+        @Override public GuiPipeline pipeline(){return GuiPipeline.DEFAULT;}
         @Override public TextureSetup textureSetup(){return TextureSetup.noTexture();}
         @Override public ScreenRectangle scissorArea(){return null;}
         @Override public void buildVertices(VertexConsumer consumer){for(var vertex:vertices)consumer.addVertexWith2DPose(pose,vertex.x,vertex.y).setColor(vertex.color);}

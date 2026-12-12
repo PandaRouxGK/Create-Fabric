@@ -50,17 +50,18 @@ public final class PonderProgressBar extends AbstractWidget {
         ponder.seekToTime(target); return true;
     }
     @Override protected void updateWidgetNarration(NarrationElementOutput narration) { defaultButtonNarrationText(narration); }
-    @Override protected void extractWidgetRenderState(GuiGraphicsExtractor gui, int mouseX, int mouseY, float partial) {
+    @Override protected void extractWidgetRenderState(GuiGraphicsExtractor gui) {
+        int mouseX = gui.mouseX(), mouseY = gui.mouseY(); float partial = gui.partialTicks();
         gui.fill(getX(), getY() + 3, getRight(), getY() + 7, 0x80404060);
         int filled = Math.clamp((int) (width * progress.getValue(partial)), 0, width);
         gui.fillGradient(getX(), getY() + 3, getX() + filled, getY() + 7, 0xFFAAAADD, 0xFF606090);
         var scene = ponder.getActiveScene(); int total = Math.max(1, scene.getTotalTime());
-        int hover = isHoveredOrFocused() ? getHoveredKeyframeIndex(scene, mouseX) : -2;
+        int hover = (isHovered() || isFocused()) ? getHoveredKeyframeIndex(scene, mouseX) : -2;
         for (int i = 0; i < scene.getKeyframeCount(); i++) {
             int x = getX() + scene.getKeyframeTime(i) * width / total;
             gui.fill(x, getY(), x + 2, getY() + (hover == i ? 12 : 9), hover == i ? 0xFFFFFFFF : 0xB0AAAADD);
         }
-        if (isHoveredOrFocused()) {
+        if ((isHovered() || isFocused())) {
             int time = hover < 0 ? 0 : hover == scene.getKeyframeCount() ? scene.getTotalTime() : scene.getKeyframeTime(hover);
             gui.setTooltipForNextFrame(Component.literal(time / 20 + " s"), mouseX, mouseY);
         }

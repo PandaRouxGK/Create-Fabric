@@ -1,5 +1,6 @@
 package com.simibubi.create.content.contraptions.actors.roller;
 
+import net.minecraft.client.gui.GuiPipeline;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.simibubi.create.Create;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -25,7 +26,7 @@ public final class RollerSettingsClient {
             var pos = held; held = null;
             if (client.level.getBlockEntity(pos) instanceof RollerBlockEntity roller) client.gui.setScreen(new ModeScreen(pos, roller.getMode().ordinal()));
         });
-        HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT, Create.asResource("roller_mode"), (graphics, delta) -> {
+        HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT, Create.asResource("roller_mode"), graphics-> {
             var client = Minecraft.getInstance();
             if (client.gui.hud.isHidden() || client.gui.screen() != null || !(client.hitResult instanceof BlockHitResult hit) || !targeted(client, hit.getBlockPos())) return;
             var roller = (RollerBlockEntity) client.level.getBlockEntity(hit.getBlockPos());
@@ -61,7 +62,9 @@ public final class RollerSettingsClient {
         }
         public void save() { ClientPlayNetworking.send(new RollerSettings.SetMode(pos, selected)); onClose(); }
         @Override public boolean isPauseScreen() { return false; }
-        @Override public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partial) {
+        @Override public void extractRenderState(GuiGraphicsExtractor graphics) {
+            int mouseX = graphics.mouseX(), mouseY = graphics.mouseY();
+            float partial = net.minecraft.client.Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false);
             graphics.fillGradient(0, 0, width, height, 0x50101010, 0x50101010);
             int panelWidth = Math.max(180, Math.max(font.width(title), font.width(RollerBlockEntity.RollingMode.values()[selected].label())) + 20);
             graphics.fill(width / 2 - panelWidth / 2, top - 22, width / 2 + panelWidth / 2, top + 56, 0xEE302D36);
@@ -69,7 +72,7 @@ public final class RollerSettingsClient {
             for (int option = 0; option < 3; option++) {
                 var p = coordinate(option); int x = (int) p.x - 11, y = (int) p.y - 11;
                 graphics.fill(x, y, x + 22, y + 22, selected == option ? 0xFFDDB96D : 0xFF5B5363);
-                graphics.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, Create.asResource("textures/gui/icons.png"), x + 3, y + 3, 144 + option * 16, 64, 16, 16, 256, 256);
+                graphics.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED, Create.asResource("textures/gui/icons.png"), x + 3, y + 3, 144 + option * 16, 64, 16, 16, 256, 256);
             }
             graphics.centeredText(font, RollerBlockEntity.RollingMode.values()[selected].label(), width / 2, top + 28, 0xFFFBDC7D);
             graphics.centeredText(font, Component.translatable("create.gui.value_settings.release_to_confirm", Component.keybind("key.use")), width / 2, top + 42, 0xFFEDEDED);

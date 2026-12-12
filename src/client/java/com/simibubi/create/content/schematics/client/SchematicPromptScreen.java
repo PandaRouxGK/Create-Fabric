@@ -24,6 +24,6 @@ public final class SchematicPromptScreen extends Screen {
     }
     private void confirm(boolean convert){if(handler.saveSchematic(name.getValue(),convert))onClose();}
     @Override public boolean keyPressed(KeyEvent event){if(event.isConfirmation()&&name.isFocused()){confirm(false);return true;}return super.keyPressed(event);}
-    @Override public void extractRenderState(GuiGraphicsExtractor gui,int x,int y,float partial){AllGuiTextures.SCHEMATIC_PROMPT.render(gui,left,top);gui.text(font,title,left+(205-font.width(title))/2,top+4,0xFF505050,false);gui.item(new ItemStack(AllItems.SCHEMATIC),left+22,top+24);super.extractRenderState(gui,x,y,partial);}
+    @Override public void extractRenderState(GuiGraphicsExtractor gui){AllGuiTextures.SCHEMATIC_PROMPT.render(gui,left,top);gui.text(font,title,left+(205-font.width(title))/2,top+4,0xFF505050,false);gui.item(new ItemStack(AllItems.SCHEMATIC),left+22,top+24);super.extractRenderState(gui);}
     @Override public boolean isPauseScreen(){return false;}
 }

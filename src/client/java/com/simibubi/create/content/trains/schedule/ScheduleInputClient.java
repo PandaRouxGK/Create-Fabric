@@ -1,5 +1,6 @@
 package com.simibubi.create.content.trains.schedule;
 
+import net.minecraft.client.gui.GuiPipeline;
 import com.simibubi.create.content.trains.schedule.condition.*;
 import com.simibubi.create.content.trains.schedule.destination.*;
 import com.simibubi.create.foundation.gui.ModularGuiLineBuilder;
@@ -10,7 +11,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.function.BiConsumer;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
@@ -107,7 +108,7 @@ public final class ScheduleInputClient {
 		builder.addScrollInput(18, 16, (i, l) -> {
 			i.withRange(0, 60);
 			minuteInput.setValue(i);
-			l.visible = false;
+			l.setVisible(false);
 		}, "Minute");
 
 		builder.addSelectionScrollInput(52, 62, (i, l) -> {
@@ -189,8 +190,8 @@ public final class ScheduleInputClient {
         int displayHr = (time.getData().getIntOr("Hour", 0) + 12) % 24;
         float progress = (displayHr * 60f + time.getData().getIntOr("Minute", 0)) / (24 * 60);
         Identifier location = Identifier.withDefaultNamespace("textures/item/clock_"
-                + time.twoDigits(Mth.clamp((int) (progress * 64), 0, 63)) + ".png");
-        gui.blit(RenderPipelines.GUI_TEXTURED, location, x, y, 0, 0, 16, 16, 16, 16);
+                + time.twoDigits(Math.clamp((int) (progress * 64), 0, 63)) + ".png");
+        gui.blit(GuiPipeline.TEXTURED, location, x, y, 0, 0, 16, 16, 16, 16);
         return true;
     }
 }

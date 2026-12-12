@@ -29,7 +29,7 @@ public final class BrassDiodeScreen extends Screen {
     @Override public boolean mouseScrolled(double x,double y,double dx,double dy){shift=minecraft.hasShiftDown();closestValue(x,y,shift);column=Math.clamp(column+(int)Math.signum(dy)*(shift?10:1),0,60);warp(getCoordinateOfValue(row,column));return true;}
     public void saveAndClose(double x,double y){var setting=closestValue(x,y,shift);ClientPlayNetworking.send(new BrassDiodeSettings.SetTiming(pos,setting.ticks()));onClose();}
     @Override public boolean isPauseScreen(){return false;}
-    @Override public void extractRenderState(GuiGraphicsExtractor gui,int mouseX,int mouseY,float partial){
+    @Override public void extractRenderState(GuiGraphicsExtractor gui){int mouseX=gui.mouseX(),mouseY=gui.mouseY();
         gui.fill(0,0,width,height,0x50101010);gui.fill(left-8,top-21,left+256,top+58,0xF05C4835);gui.centeredText(font,title,left+124,top-15,0xFFDDDDDD);
         for(int r=0;r<3;r++){int y=top+r*11;gui.fill(left+57,y,left+245,y+10,0xFFE0C39B);gui.text(font,GoggleTooltip.translate("generic.unit."+(r==0?"ticks":r==1?"seconds":"minutes")),left,y+1,0xFFFFFFFF,false);for(int value=0;value<=60;value++){var point=getCoordinateOfValue(r,value);gui.fill((int)point.x,y+(value%10==0?0:4),(int)point.x+1,y+7,0xFF795330);}}
         shift=minecraft.hasShiftDown();var setting=closestValue(mouseX,mouseY,shift);var point=getCoordinateOfValue(row,column);gui.fill((int)point.x-1,(int)point.y-5,(int)point.x+2,(int)point.y+5,0xFFCD0000);gui.centeredText(font,setting.format(),left+124,top+38,0xFFFBDC7D);

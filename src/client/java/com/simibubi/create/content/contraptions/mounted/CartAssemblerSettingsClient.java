@@ -27,7 +27,7 @@ public final class CartAssemblerSettingsClient {
             if(held==null)return;if(client.gui.screen()!=null||!client.options.keyUse.isDown()||!targeted(client,held)||((BlockHitResult)client.hitResult).getDirection()!=face){held=null;return;}
             if(ticks++<5)return;var pos=held;held=null;client.gui.setScreen(new ModeScreen(pos,((CartAssemblerBlockEntity)client.level.getBlockEntity(pos)).getMovementMode()));
         });
-        HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT,Create.asResource("cart_assembler_mode"),(graphics,delta)->{
+        HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT,Create.asResource("cart_assembler_mode"),graphics->{
             var client=Minecraft.getInstance();if(client.gui.hud.isHidden()||client.gui.screen()!=null||!(client.hitResult instanceof BlockHitResult hit)||!targeted(client,hit.getBlockPos()))return;
             var piston=(CartAssemblerBlockEntity)client.level.getBlockEntity(hit.getBlockPos());graphics.centeredText(client.font,label(piston.getMovementMode()),graphics.guiWidth()/2,graphics.guiHeight()-88,0xFFFBDC7D);graphics.centeredText(client.font,Component.translatable("create.gui.value_settings.hold_to_edit"),graphics.guiWidth()/2,graphics.guiHeight()-76,0xFFFFFFFF);
         });
@@ -48,7 +48,7 @@ public final class CartAssemblerSettingsClient {
         @Override public boolean keyPressed(KeyEvent event){if(event.isEscape())return super.keyPressed(event);if(event.isConfirmation()){save();return true;}if(event.isUp()||event.isDown()){selected=Math.floorMod(selected+(event.isDown()?1:-1),3);warp();return true;}return super.keyPressed(event);}
         public void save(){ClientPlayNetworking.send(new CartAssemblerSettings.SetMode(pos,selected));onClose();}
         @Override public boolean isPauseScreen(){return false;}
-        @Override public void extractRenderState(GuiGraphicsExtractor graphics,int mouseX,int mouseY,float partial){
+        @Override public void extractRenderState(GuiGraphicsExtractor graphics){int mouseX=graphics.mouseX(),mouseY=graphics.mouseY();
             graphics.fill(left-12,top-32,left+352,top+102,0xEE302D36);graphics.centeredText(font,title,width/2,top-24,0xFFEDEDED);
             for(var mode:CartMovementMode.values()){var point=coordinate(mode);if(selected==mode.ordinal())graphics.fill(left,top+selected*24,left+340,top+selected*24+22,0xFF64573E);graphics.centeredText(font,label(mode),(int)point.x,(int)point.y-4,selected==mode.ordinal()?0xFFFBDC7D:0xFFFFFFFF);}
             graphics.centeredText(font,Component.translatable("create.gui.value_settings.release_to_confirm",Component.keybind("key.use")),width/2,top+84,0xFFFFFFFF);

@@ -32,13 +32,13 @@ public final class SchematicsClient {
         KeyMappingHelper.registerKeyMapping(TOOL_MENU);
         com.simibubi.create.content.equipment.clipboard.ClipboardClient.register();
         com.simibubi.create.content.schematics.cannon.SchematicannonRenderer.registerModels();
-        net.minecraft.client.renderer.blockentity.BlockEntityRenderers.register(com.simibubi.create.AllBlockEntityTypes.SCHEMATICANNON,com.simibubi.create.content.schematics.cannon.SchematicannonRenderer::new);
-        net.minecraft.client.gui.screens.MenuScreens.register(com.simibubi.create.content.schematics.table.SchematicTableMenu.TYPE,com.simibubi.create.content.schematics.table.SchematicTableScreen::new);
-        net.minecraft.client.gui.screens.MenuScreens.register(com.simibubi.create.content.schematics.cannon.SchematicannonMenu.TYPE,com.simibubi.create.content.schematics.cannon.SchematicannonScreen::new);
+        com.simibubi.create.CreateClient.blockEntityRenderer(com.simibubi.create.AllBlockEntityTypes.SCHEMATICANNON,com.simibubi.create.content.schematics.cannon.SchematicannonRenderer::new);
+        com.simibubi.create.CreateClient.menuScreen(com.simibubi.create.content.schematics.table.SchematicTableMenu.TYPE,com.simibubi.create.content.schematics.table.SchematicTableScreen::new);
+        com.simibubi.create.CreateClient.menuScreen(com.simibubi.create.content.schematics.cannon.SchematicannonMenu.TYPE,com.simibubi.create.content.schematics.cannon.SchematicannonScreen::new);
         ClientTickEvents.END_CLIENT_TICK.register(client->{if(client.level!=level){clear();level=client.level;}LOADER.tick();HANDLER.tick();QUILL.tick();});
         ClientPlayConnectionEvents.DISCONNECT.register((handler,client)->clear());
         ClientPlayNetworking.registerGlobalReceiver(SchematicUploadStatusPacket.TYPE,(packet,context)->LOADER.status(packet));
-        HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT,Create.asResource("schematics"),(gui,delta)->HANDLER.extractOverlay(gui));
+        HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT,Create.asResource("schematics"),gui->HANDLER.extractOverlay(gui));
         ResourceLoader.get(PackType.CLIENT_RESOURCES).registerReloadListener(Create.asResource("schematic_models"),(ResourceManagerReloadListener)manager->HANDLER.updateRenderers());
         LevelExtractionEvents.END_EXTRACTION.register(context->{var camera=context.levelState().cameraRenderState.pos;FRAMES.put(context.levelState(),new Frame(HANDLER.extract(camera,SchematicTransformation.partialTicks()),QUILL.extract()));});
         LevelRenderEvents.COLLECT_SUBMITS.register(context->{

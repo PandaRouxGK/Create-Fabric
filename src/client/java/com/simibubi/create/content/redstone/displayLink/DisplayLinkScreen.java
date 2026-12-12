@@ -1,5 +1,6 @@
 package com.simibubi.create.content.redstone.displayLink;
 
+import net.minecraft.client.gui.GuiPipeline;
 import com.simibubi.create.Create;
 import com.simibubi.create.api.behaviour.display.*;
 import java.util.*;
@@ -9,7 +10,7 @@ import net.minecraft.client.gui.components.*;
 import com.simibubi.create.foundation.gui.widget.ScrollInput;
 import com.simibubi.create.foundation.gui.widget.Label;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -48,6 +49,6 @@ public final class DisplayLinkScreen extends AbstractContainerScreen<DisplayLink
     @Override public void removed(){send();super.removed();}
     @Override public boolean mouseScrolled(double x,double y,double scrollX,double scrollY){return getChildAt(x,y).filter(child->child.mouseScrolled(x,y,scrollX,scrollY)).isPresent()||super.mouseScrolled(x,y,scrollX,scrollY);}
     @Override protected void containerTick(){super.containerTick();for(var child:children())if(child instanceof ScrollInput input)input.tick();if(!menu.stillValid(minecraft.player)){onClose();return;}if(seenRevision!=menu.revision())rebuildWidgets();}
-    @Override public void extractBackground(GuiGraphicsExtractor gui,int mouseX,int mouseY,float partial){super.extractBackground(gui,mouseX,mouseY,partial);gui.blit(RenderPipelines.GUI_TEXTURED,Create.asResource("textures/gui/display_link.png"),leftPos,topPos,0,0,235,162,256,256);}
-    @Override protected void extractLabels(GuiGraphicsExtractor gui,int mouseX,int mouseY){gui.text(font,title,(imageWidth-font.width(title))/2,4,0xFF592424,false);if(menu.opening().sources().isEmpty())gui.text(font,Component.translatable("create.display_link.no_source"),65,30,0xFFD3D3D3,false);if(menu.opening().target()==null||menu.opening().rows()==0)gui.text(font,Component.translatable("create.display_link.no_target"),65,109,0xFFD3D3D3,false);}
+    @Override public void extractBackground(GuiGraphicsExtractor gui){int mouseX=gui.mouseX(),mouseY=gui.mouseY();super.extractBackground(gui);gui.blit(GuiPipeline.TEXTURED,Create.asResource("textures/gui/display_link.png"),leftPos,topPos,0,0,235,162,256,256);}
+    @Override protected void extractLabels(GuiGraphicsExtractor gui){int mouseX=gui.mouseX(),mouseY=gui.mouseY();gui.text(font,title,(imageWidth-font.width(title))/2,4,0xFF592424,false);if(menu.opening().sources().isEmpty())gui.text(font,Component.translatable("create.display_link.no_source"),65,30,0xFFD3D3D3,false);if(menu.opening().target()==null||menu.opening().rows()==0)gui.text(font,Component.translatable("create.display_link.no_target"),65,109,0xFFD3D3D3,false);}
 }

@@ -98,7 +98,7 @@ public class DestinationSuggestions extends CommandSuggestions {
 		int width = 0;
 		for (Suggestion suggestion : currentSuggestions)
 			width = Math.max(width, this.font.width(suggestion.getText()));
-		int x = Mth.clamp(textBox.getScreenX(0), 0, textBox.getScreenX(0) + textBox.getInnerWidth() - width);
+		int x = Math.clamp(textBox.getScreenX(0), 0, textBox.getScreenX(0) + textBox.getInnerWidth() - width);
 		((ScheduleSuggestionsAccessor) this).create$setScheduleSuggestions(ScheduleSuggestionsListInvoker.create$scheduleList(this, x, 72 + yOffset, width, currentSuggestions, false));
 	}
 

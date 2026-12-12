@@ -76,7 +76,7 @@ public final class TrackPlacementPreview {
         ClientPlayConnectionEvents.DISCONNECT.register((handler,client)->{latest=null;animation=0;warmup=0;lastTarget=null;FRAMES.clear();});
         LevelExtractionEvents.END_EXTRACTION.register(context->FRAMES.put(context.levelState(),latest==null?empty():latest));
         LevelRenderEvents.COLLECT_SUBMITS.register(context->{var frame=FRAMES.get(context.levelState());if(frame!=null)frame.primitives().submit(context.submitNodeCollector(),context.levelState().cameraRenderState,false);});
-        HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT,Create.asResource("track_placement"),(gui,delta)->{
+        HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT,Create.asResource("track_placement"),gui->{
             var frame=latest;var client=Minecraft.getInstance();if(frame==null||frame.target()==null||client.player==null||client.gui.screen()!=null||client.gui.hud.isHidden()||client.player.isSpectator())return;int y=gui.guiHeight()-86,x=gui.guiWidth()/2-38;
             if(!client.player.isCreative()&&(frame.requiredTracks()>0||frame.requiredGirders()>0||frame.requiredPavement()>0)){
                 gui.item(new ItemStack(client.player.getMainHandItem().getItem()),x,y);gui.text(client.font,Integer.toString(frame.requiredTracks()),x+18,y+4,frame.hasTracks()?0xFF95CD41:0xFFEA5C2B,false);

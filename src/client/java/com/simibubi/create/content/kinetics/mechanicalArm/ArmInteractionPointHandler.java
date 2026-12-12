@@ -97,7 +97,7 @@ public final class ArmInteractionPointHandler {
         AttackBlockCallback.EVENT.register((player,level,hand,pos,face)->level.isClientSide()&&hand==InteractionHand.MAIN_HAND&&deselect(pos)?InteractionResult.FAIL:InteractionResult.PASS);
         LevelExtractionEvents.END_EXTRACTION.register(context->{var frame=extract(Minecraft.getInstance());FRAMES.put(context.levelState(),frame);latest=frame;});
         LevelRenderEvents.COLLECT_SUBMITS.register(context->{var frame=FRAMES.get(context.levelState());if(frame!=null)frame.primitives().submit(context.submitNodeCollector(),context.levelState().cameraRenderState,false);});
-        HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT,Create.asResource("arm_selection_mode"),(gui,delta)->{
+        HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT,Create.asResource("arm_selection_mode"),gui->{
             var client=Minecraft.getInstance();if(client.level==null||client.player==null||client.gui.screen()!=null||client.gui.hud.isHidden()||!(client.hitResult instanceof BlockHitResult hit)||!(LoadedLevelAccess.blockEntity(client.level,hit.getBlockPos()) instanceof ArmBlockEntity arm)||!ArmBlock.settingsHit(arm.getBlockState(),hit.getBlockPos(),hit))return;
             gui.centeredText(client.font,Component.translatable(arm.getSelectionMode().getTranslationKey()),gui.guiWidth()/2,gui.guiHeight()-88,0xFFFBDC7D);
         });

@@ -59,20 +59,20 @@ public final class CreateMainMenuScreen extends Screen {
 
     @Override public void onClose() { minecraft.gui.setScreen(parent); }
 
-    @Override public void extractBackground(GuiGraphicsExtractor gui,int mouseX,int mouseY,float partialTick){
+    @Override public void extractBackground(GuiGraphicsExtractor gui){int mouseX=gui.mouseX(),mouseY=gui.mouseY();
         if(parent instanceof TitleScreen){
             ((CreateMenuPanoramaState)((com.simibubi.create.foundation.mixin.client.GuiGraphicsExtractorAccessor)gui).create$getRenderState()).create$setMenuPanorama(true);
             panorama.extractRenderState(gui,width,height);
-        }else super.extractBackground(gui,mouseX,mouseY,partialTick);
+        }else super.extractBackground(gui);
     }
 
-    @Override public void extractRenderState(GuiGraphicsExtractor gui, int mouseX, int mouseY, float partialTick) {
-        long time=Util.getMillis();if(firstRenderTime==0)firstRenderTime=time;float intro=Mth.clamp((time-firstRenderTime)/1000f,0,1);
+    @Override public void extractRenderState(GuiGraphicsExtractor gui) {int mouseX=gui.mouseX(),mouseY=gui.mouseY();
+        long time=Util.getMillis();if(firstRenderTime==0)firstRenderTime=time;float intro=Math.clamp((time-firstRenderTime)/1000f,0,1);
         CreateMenuArtwork.extract(gui,width,intro,time);
         AllGuiTextures.LOGO.stretched(gui,width/2-32,32,64,64,0xFFFFFFFF);
         gui.fill(width/2-64,88,width/2+64,99,0x88000000);
         gui.centeredText(font,Component.literal("Create").withStyle(net.minecraft.ChatFormatting.BOLD).append(Component.literal(" v"+version).withStyle(net.minecraft.ChatFormatting.BOLD,net.minecraft.ChatFormatting.WHITE)),width/2,89,0xFFE4BB67);
-        super.extractRenderState(gui, mouseX, mouseY, partialTick);
+        super.extractRenderState(gui);
     }
 
     private final class PlatformIconButton extends Button {
@@ -82,7 +82,7 @@ public final class CreateMainMenuScreen extends Screen {
             super(x,y,49,20,Component.literal(name),ConfirmLinkScreen.confirmLink(CreateMainMenuScreen.this,URI.create(url)),DEFAULT_NARRATION);
             this.icon=icon;iconScale=scale;setTooltip(Tooltip.create(Component.literal(name).withStyle(style->style.withColor(color).withBold(true))));
         }
-        @Override protected void extractContents(GuiGraphicsExtractor gui,int mouseX,int mouseY,float partial){
+        @Override protected void extractContents(GuiGraphicsExtractor gui){
             gui.pose().pushMatrix();try{gui.pose().translate(getX()+getWidth()/2f-icon.getWidth()*iconScale/2,getY()+getHeight()/2f-icon.getHeight()*iconScale/2);gui.pose().scale(iconScale,iconScale);icon.render(gui,0,0);}finally{gui.pose().popMatrix();}
         }
     }

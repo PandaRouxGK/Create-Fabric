@@ -50,7 +50,7 @@ public final class GoggleOverlayRenderer {
         int x=(int)Math.clamp((long)width/2+offsetX,8,Math.max(8,width-textWidth-12));
         int y=(int)Math.clamp((long)height/2+offsetY,20,Math.max(20,height-textHeight-8));return new Layout(x,y,textWidth,textHeight,List.copyOf(lines));
     }
-    public static void renderOverlay(GuiGraphicsExtractor gui,DeltaTracker delta){
+    public static void renderOverlay(GuiGraphicsExtractor gui){var delta=net.minecraft.client.Minecraft.getInstance().getDeltaTracker();
         var client=Minecraft.getInstance();
         if(!com.simibubi.create.infrastructure.config.AllConfigs.client().tooltips.get()||client.player==null||client.level==null||client.gameMode==null||client.gui.hud.isHidden()||client.gameMode.isSpectator()||client.gui.screen()!=null){resetHover();return;}
         if(!(client.hitResult instanceof BlockHitResult hit)||client.hitResult.getType()!=HitResult.Type.BLOCK){resetHover();return;}
@@ -60,7 +60,7 @@ public final class GoggleOverlayRenderer {
         var info=collect(client.level,client.player,hit.getBlockPos());if(info==null){resetHover();return;}
         if(GogglesItem.isWearingGoggles(client.player))com.simibubi.create.content.kinetics.gauge.GaugeObservationClient.observe(info.position());
         lastHovered=hit.getBlockPos().immutable();hoverTicks=Math.min(24,hoverTicks+1);
-        float fade=Math.clamp((hoverTicks+delta.getGameTimeDeltaPartialTick(false))/24f,0,1);
+        float fade=Math.clamp((hoverTicks+net.minecraft.client.Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false))/24f,0,1);
         var settings=GoggleOverlaySettings.INSTANCE;var layout=layout(client,info,gui.guiWidth(),gui.guiHeight(),settings.overlayOffsetX,settings.overlayOffsetY);draw(gui,client,info,layout,fade);
     }
     private static void resetHover(){lastHovered=null;hoverTicks=0;}

@@ -27,7 +27,7 @@ public final class PackagerLinkRenderer implements BlockEntityRenderer<PackagerL
     @Override public State createRenderState() { return new State(); }
     @Override public void extractRenderState(PackagerLinkBlockEntity link,State state,float partial,Vec3 camera,ModelFeatureRenderer.CrumblingOverlay overlay) {
         BlockEntityRenderer.super.extractRenderState(link,state,partial,camera,overlay);float glow=link.getGlow(partial);state.visible=glow>=.125f;if(!state.visible){state.tube.clear();state.halo.clear();return;}
-        float brightness=Mth.clamp((float)(1-2*Math.pow(glow-.75f,2)),-1,1);int color=Math.clamp((int)(200*brightness),0,255);var block=link.getBlockState();state.face=PackagerLinkBlock.getConnectedDirection(block);
+        float brightness=Math.clamp((float)(1-2*Math.pow(glow-.75f,2)),-1,1);int color=Math.clamp((int)(200*brightness),0,255);var block=link.getBlockState();state.face=PackagerLinkBlock.getConnectedDirection(block);
         var attachment=block.getValue(PackagerLinkBlock.FACE);var offset=attachment==AttachFace.WALL?new Vec3(11/16d,6/16d,5/16d):new Vec3(5/16d,6/16d,11/16d);
         float angle=switch(block.getValue(PackagerLinkBlock.FACING)){case SOUTH->0;case WEST->-90;case NORTH->180;case EAST->-270;default->0;};if(attachment==AttachFace.CEILING)angle=-angle;if(attachment==AttachFace.WALL)angle=0;
         state.offset=offset.subtract(.5,.5,.5).yRot((float)Math.toRadians(angle)).add(.5,.5,.5);

@@ -12,5 +12,5 @@ public class ZapperIconButton extends ScheduleWidget {
     public void setToolTip(Component text){toolTip.clear();toolTip.add(text);setMessage(text);}
     @Override public void onClick(MouseButtonEvent event,boolean twice){if(callback!=null)callback.run();}
     @Override public boolean keyPressed(KeyEvent event){if(active&&visible&&event.isConfirmation()){if(callback!=null)callback.run();return true;}return false;}
-    @Override protected void extractWidgetRenderState(GuiGraphicsExtractor gui,int mouseX,int mouseY,float partial){(!active?ScheduleTextures.BUTTON_DISABLED:isHoveredOrFocused()?ScheduleTextures.BUTTON_HOVER:green?ScheduleTextures.BUTTON_GREEN:ScheduleTextures.BUTTON).render(gui,getX(),getY());com.simibubi.create.foundation.gui.IconRenderer.render(icon,gui,getX()+1,getY()+1);super.extractWidgetRenderState(gui,mouseX,mouseY,partial);}
+    @Override protected void extractWidgetRenderState(GuiGraphicsExtractor gui){int mouseX=gui.mouseX(),mouseY=gui.mouseY();(!active?ScheduleTextures.BUTTON_DISABLED:(isHovered()||isFocused())?ScheduleTextures.BUTTON_HOVER:green?ScheduleTextures.BUTTON_GREEN:ScheduleTextures.BUTTON).render(gui,getX(),getY());com.simibubi.create.foundation.gui.IconRenderer.render(icon,gui,getX()+1,getY()+1);super.extractWidgetRenderState(gui);}
 }

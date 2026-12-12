@@ -180,7 +180,7 @@ public final class TrainRelocatorClient {
             var frame=FRAMES.get(context.levelState());
             if(frame!=null)frame.primitives.submit(context.submitNodeCollector(),context.levelState().cameraRenderState,false);
         });
-        HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT,Create.asResource("derailed_train_hint"),(gui,delta)->{
+        HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT,Create.asResource("derailed_train_hint"),gui->{
             var client=Minecraft.getInstance();var front=hovered.get();
             if(client.player==null||client.gui.hud.isHidden()||client.gui.screen()!=null||isRelocating()
                     ||!com.simibubi.create.infrastructure.config.AllConfigs.client().tooltips.get()

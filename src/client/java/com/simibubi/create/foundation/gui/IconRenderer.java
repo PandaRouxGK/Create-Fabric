@@ -1,15 +1,16 @@
 package com.simibubi.create.foundation.gui;
 
+import net.minecraft.client.gui.GuiPipeline;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 
 /** Typed native adapter for the same source icon data; common API resolves no client classes. */
 public final class IconRenderer {
     public static void render(AllIcons icon,GuiGraphicsExtractor gui,int x,int y){render(icon,gui,x,y,0xFFFFFFFF);}
     public static void render(AllIcons icon,GuiGraphicsExtractor gui,int x,int y,int color){
-        gui.blit(RenderPipelines.GUI_TEXTURED,AllIcons.ICON_ATLAS,x,y,icon.getIconX(),icon.getIconY(),16,16,256,256,color);
+        gui.blit(GuiPipeline.TEXTURED,AllIcons.ICON_ATLAS,x,y,icon.getIconX(),icon.getIconY(),16,16,256,256,color);
     }
     public static void submit(AllIcons icon,PoseStack pose,SubmitNodeCollector collector,int color){
         float u=icon.getIconX()/256f,v=icon.getIconY()/256f;

@@ -36,7 +36,7 @@ public final class StockKeeperPortrait {
         }
         var entity=keeper.entity();if(entity!=null&&entity.isAlive()){
             int dx=(int)(Math.max(0,entity.getBoundingBox().getXsize()-1)*50),dy=(int)(Math.max(0,entity.getBoundingBox().getYsize()-1)*25);center-=dx;bottom-=dy;
-            InventoryScreen.extractEntityInInventoryFollowsMouse(gui,center-100,bottom-100,center+100,bottom+100,50,0,mouseX,Math.clamp(mouseY,bottom-50,bottom+10),entity);return "entity";
+            net.minecraft.client.gui.screens.social.EntityPortraitWidget.extractEntityInInventoryFollowsMouse(gui,center-100,bottom-100,center+100,bottom+100,50,0,entity);return "entity";
         }return "none";
     }
     private StockKeeperPortrait(){}

@@ -34,8 +34,8 @@ public final class EjectorSettingsScreen extends Screen {
     @Override public boolean mouseScrolled(double x,double y,double dx,double dy){if(dy==0)return false;selected=Math.clamp(selected+(dy>0?1:-1),0,64);slider.updateThreshold();return true;}
     @Override public void tick(){if(minecraft.level==null||minecraft.player==null||!minecraft.player.isWithinBlockInteractionRange(pos,1)||!(minecraft.level.getBlockEntity(pos) instanceof EjectorBlockEntity))onClose();}
     @Override public boolean isPauseScreen(){return false;}
-    @Override public void extractRenderState(GuiGraphicsExtractor gui,int mouseX,int mouseY,float partial){
+    @Override public void extractRenderState(GuiGraphicsExtractor gui){int mouseX=gui.mouseX();int mouseY=gui.mouseY();float partial=gui.partialTicks();
         gui.fillGradient(0,0,width,height,0x60101010,0x60101010);gui.fill(left-6,top-6,left+216,top+88,0xEF302725);gui.centeredText(font,title,width/2,top+8,0xFFFBDC7D);
-        super.extractRenderState(gui,mouseX,mouseY,partial);
+        super.extractRenderState(gui);
     }
 }

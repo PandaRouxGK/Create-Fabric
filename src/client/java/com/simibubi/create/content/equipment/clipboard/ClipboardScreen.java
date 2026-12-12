@@ -27,7 +27,6 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.input.*;
 import com.simibubi.create.content.schematics.client.SchematicIconButton;
 import static com.mojang.blaze3d.platform.InputConstants.*;
-import net.minecraft.client.gui.font.TextFieldHelper;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.PageButton;
 import net.minecraft.client.multiplayer.ClientPacketListener;
@@ -64,7 +63,7 @@ public final class ClipboardScreen extends Screen {
 	boolean readonly;
 
 	DisplayCache displayCache = DisplayCache.EMPTY;
-	TextFieldHelper editContext;
+	EditContext editContext;
 
 	SchematicIconButton closeBtn;
 	SchematicIconButton clearBtn;
@@ -88,14 +87,14 @@ public final class ClipboardScreen extends Screen {
 			if (content != null) {
 				currentPage = content.previouslyOpenedPage();
 			}
-			currentPage = Mth.clamp(currentPage, 0, pages.size() - 1);
+			currentPage = Math.clamp(currentPage, 0, pages.size() - 1);
 		}
 		currentEntries = pages.get(currentPage);
 		boolean startEmpty = currentEntries.isEmpty();
 		if (startEmpty)
             currentEntries.add(new ClipboardEntry(false, Component.empty()));
 		editingIndex = 0;
-		editContext = new TextFieldHelper(this::getCurrentEntryText, this::setCurrentEntryText, this::getClipboard,
+		editContext = new EditContext(this::getCurrentEntryText, this::setCurrentEntryText, this::getClipboard,
 			this::setClipboard, this::validateTextForEntry);
 		editingIndex = startEmpty ? 0 : -1;
 		readonly = content != null && content.readOnly();
@@ -128,8 +127,8 @@ public final class ClipboardScreen extends Screen {
 		addRenderableWidget(forward);
 		addRenderableWidget(backward);
 
-		forward.visible = currentPage < 50 && (!readonly || currentPage + 1 < pages.size());
-		backward.visible = currentPage > 0;
+		forward.setVisible(currentPage < 50 && (!readonly || currentPage + 1 < pages.size()));
+		backward.setVisible(currentPage > 0);
 	}
 
 	private int getNumPages() {
@@ -151,12 +150,8 @@ public final class ClipboardScreen extends Screen {
 			}
 		}
 
-		int mx = (int) (this.minecraft.mouseHandler.xpos() * (double) this.minecraft.getWindow()
-			.getGuiScaledWidth() / (double) this.minecraft.getWindow()
-				.getScreenWidth());
-		int my = (int) (this.minecraft.mouseHandler.ypos() * (double) this.minecraft.getWindow()
-			.getGuiScaledHeight() / (double) this.minecraft.getWindow()
-				.getScreenHeight());
+		int mx = (int) this.minecraft.mouseHandler.getScaledXPos(this.minecraft.getWindow());
+		int my = (int) this.minecraft.mouseHandler.getScaledYPos(this.minecraft.getWindow());
 
 		mx -= guiLeft + 35;
 		my -= guiTop + 41;
@@ -192,13 +187,13 @@ public final class ClipboardScreen extends Screen {
 		sendIfEditingBlock();
 	}
 
-	private void setClipboard(String p_98148_) {
+	private void setClipboard(String clipboard) {
 		if (minecraft != null)
-			TextFieldHelper.setClipboardContents(minecraft, p_98148_);
+			minecraft.keyboardHandler.setClipboard(clipboard);
 	}
 
 	private String getClipboard() {
-		return minecraft != null ? TextFieldHelper.getClipboardContents(minecraft) : "";
+		return minecraft != null ? minecraft.keyboardHandler.getClipboard() : "";
 	}
 
 	private boolean validateTextForEntry(String newText) {
@@ -226,7 +221,7 @@ public final class ClipboardScreen extends Screen {
 
 	private void changePage(boolean next) {
 		int previously = currentPage;
-		currentPage = Mth.clamp(currentPage + (next ? 1 : -1), 0, 50);
+		currentPage = Math.clamp(currentPage + (next ? 1 : -1), 0, 50);
 		if (currentPage == previously)
 			return;
 		editingIndex = -1;
@@ -247,8 +242,8 @@ public final class ClipboardScreen extends Screen {
 			}
 		}
 
-		forward.visible = currentPage < 50 && (!readonly || currentPage + 1 < pages.size());
-		backward.visible = currentPage > 0;
+		forward.setVisible(currentPage < 50 && (!readonly || currentPage + 1 < pages.size()));
+		backward.setVisible(currentPage > 0);
 
 		if (next)
 			return;
@@ -260,7 +255,7 @@ public final class ClipboardScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+	public void extractRenderState(GuiGraphicsExtractor graphics) {int mouseX=graphics.mouseX(),mouseY=graphics.mouseY();
 		int x = guiLeft;
 		int y = guiTop - 8;
 
@@ -307,7 +302,7 @@ public final class ClipboardScreen extends Screen {
 			y += 3;
 		}
 
-		super.extractRenderState(graphics,mouseX,mouseY,partialTicks);
+		super.extractRenderState(graphics);
 		if (editingIndex == -1)
 			return;
 
@@ -558,13 +553,11 @@ public final class ClipboardScreen extends Screen {
 					if (currentEntries.get(hoveredEntry).checked)
 						Minecraft.getInstance()
 							.getSoundManager()
-							.play(SimpleSoundInstance.forUI(AllSoundEvents.CLIPBOARD_CHECKMARK,
-								0.95f + (float) Math.random() * 0.05f));
+							.play(SimpleSoundInstance.forUI(net.minecraft.core.Holder.direct(AllSoundEvents.CLIPBOARD_CHECKMARK), 1f, 0.95f + (float) Math.random() * 0.05f));
 					else
 						Minecraft.getInstance()
 							.getSoundManager()
-							.play(SimpleSoundInstance.forUI(AllSoundEvents.CLIPBOARD_ERASE,
-								0.90f + (float) Math.random() * 0.2f));
+							.play(SimpleSoundInstance.forUI(net.minecraft.core.Holder.direct(AllSoundEvents.CLIPBOARD_ERASE), 1f, 0.90f + (float) Math.random() * 0.2f));
 				}
 				sendIfEditingBlock();
 				return true;
@@ -672,8 +665,8 @@ public final class ClipboardScreen extends Screen {
 		String s = current;
 		int i = editContext.getCursorPos();
 		int j = editContext.getSelectionPos();
-		i = Mth.clamp(i - offset, 0, s.length());
-		j = Mth.clamp(j - offset, 0, s.length());
+		i = Math.clamp(i - offset, 0, s.length());
+		j = Math.clamp(j - offset, 0, s.length());
 
 		IntList intlist = new IntArrayList();
 		List<LineInfo> list = Lists.newArrayList();
@@ -825,6 +818,136 @@ public final class ClipboardScreen extends Screen {
 			y = pY;
 			asComponent = Component.literal(pContents)
 				.setStyle(pStyle);
+		}
+	}
+
+
+	/**
+	 * 26.4 removed TextFieldHelper, so the clipboard screen edits its entries through this small
+	 * context: the same cursor, selection and clipboard operations the screen used before.
+	 */
+	private final class EditContext {
+		private final java.util.function.Supplier<String> text;
+		private final java.util.function.Consumer<String> apply;
+		private final java.util.function.Supplier<String> clipboard;
+		private final java.util.function.Consumer<String> setClipboard;
+		private final java.util.function.Predicate<String> validator;
+		private int cursor;
+		private int anchor;
+
+		EditContext(java.util.function.Supplier<String> text, java.util.function.Consumer<String> apply,
+			java.util.function.Supplier<String> clipboard, java.util.function.Consumer<String> setClipboard,
+			java.util.function.Predicate<String> validator) {
+			this.text = text;
+			this.apply = apply;
+			this.clipboard = clipboard;
+			this.setClipboard = setClipboard;
+			this.validator = validator;
+			setCursorToEnd();
+		}
+
+		private String value() {
+			return text.get();
+		}
+
+		private int start() {
+			return Math.min(cursor, anchor);
+		}
+
+		private int end() {
+			return Math.max(cursor, anchor);
+		}
+
+		private void applyText(String result) {
+			if (!validator.test(result))
+				return;
+			apply.accept(result);
+		}
+
+		boolean isSelecting() {
+			return cursor != anchor;
+		}
+
+		int getCursorPos() {
+			return Math.clamp(cursor, 0, value().length());
+		}
+
+		int getSelectionPos() {
+			return Math.clamp(anchor, 0, value().length());
+		}
+
+		void setCursorToEnd() {
+			cursor = value().length();
+			anchor = cursor;
+		}
+
+		void setCursorPos(int pos, boolean select) {
+			cursor = Math.clamp(pos, 0, value().length());
+			if (!select)
+				anchor = cursor;
+		}
+
+		void setSelectionRange(int first, int second) {
+			anchor = Math.clamp(first, 0, value().length());
+			cursor = Math.clamp(second, 0, value().length());
+		}
+
+		void selectAll() {
+			anchor = 0;
+			cursor = value().length();
+		}
+
+		void moveByChars(int direction, boolean select) {
+			setCursorPos(getCursorPos() + direction, select);
+		}
+
+		void moveByWords(int direction) {
+			moveByWords(direction, false);
+		}
+
+		void moveByWords(int direction, boolean select) {
+			setCursorPos(StringSplitter.getWordPosition(value(), direction, getCursorPos(), false), select);
+		}
+
+		void insertText(String insert) {
+			String s = value();
+			int a = start();
+			int b = end();
+			applyText(s.substring(0, a) + insert + s.substring(b));
+			cursor = a + insert.length();
+			anchor = cursor;
+		}
+
+		void removeCharsFromCursor(int count) {
+			String s = value();
+			int a = count < 0 ? Math.max(0, getCursorPos() + count) : getCursorPos();
+			int b = count < 0 ? getCursorPos() : Math.min(s.length(), getCursorPos() + count);
+			if (a >= b)
+				return;
+			applyText(s.substring(0, a) + s.substring(b));
+			cursor = a;
+			anchor = a;
+		}
+
+		void copy() {
+			if (isSelecting())
+				setClipboard.accept(value().substring(start(), end()));
+		}
+
+		void cut() {
+			if (!isSelecting())
+				return;
+			copy();
+			String s = value();
+			applyText(s.substring(0, start()) + s.substring(end()));
+			cursor = start();
+			anchor = cursor;
+		}
+
+		void paste() {
+			String pasted = clipboard.get();
+			if (pasted != null && !pasted.isEmpty())
+				insertText(pasted);
 		}
 	}
 

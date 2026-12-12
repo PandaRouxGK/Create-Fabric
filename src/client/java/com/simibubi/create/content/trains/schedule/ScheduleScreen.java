@@ -170,11 +170,11 @@ public class ScheduleScreen extends AbstractContainerScreen<ScheduleMenu> {
 
 	protected void startEditing(IScheduleInput field, Consumer<Boolean> onClose, boolean allowDeletion) {
 		onEditorClose = onClose;
-		confirmButton.visible = false;
-		cyclicButton.visible = false;
-		cyclicIndicator.visible = false;
-		skipProgress.visible = false;
-		resetProgress.visible = false;
+		confirmButton.setVisible(false);
+		cyclicButton.setVisible(false);
+		cyclicIndicator.setVisible(false);
+		skipProgress.setVisible(false);
+		resetProgress.setVisible(false);
 
 		scrollInput = new SelectionScrollInput(leftPos + 56, topPos + 65, 143, 16);
 		scrollInputLabel = new Label(leftPos + 59, topPos + 69, CommonComponents.EMPTY).withShadow();
@@ -253,11 +253,11 @@ public class ScheduleScreen extends AbstractContainerScreen<ScheduleMenu> {
 	}
 
 	protected void stopEditing() {
-		confirmButton.visible = true;
-		cyclicButton.visible = true;
-		cyclicIndicator.visible = true;
-		skipProgress.visible = true;
-		resetProgress.visible = true;
+		confirmButton.setVisible(true);
+		cyclicButton.setVisible(true);
+		cyclicIndicator.setVisible(true);
+		skipProgress.setVisible(true);
+		resetProgress.setVisible(true);
 
 		if (editingCondition == null && editingDestination == null)
 			return;
@@ -363,23 +363,23 @@ public class ScheduleScreen extends AbstractContainerScreen<ScheduleMenu> {
 			destinationSuggestions.tick();
 
 		schedule.savedProgress =
-			schedule.entries.isEmpty() ? 0 : Mth.clamp(schedule.savedProgress, 0, schedule.entries.size() - 1);
+			schedule.entries.isEmpty() ? 0 : Math.clamp(schedule.savedProgress, 0, schedule.entries.size() - 1);
 		resetProgress.active = schedule.savedProgress > 0;
 		skipProgress.active = schedule.entries.size() > 1;
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+	public void extractRenderState(GuiGraphicsExtractor graphics){int mouseX=graphics.mouseX();int mouseY=graphics.mouseY();float partialTicks=graphics.partialTicks();
 		partialTicks = minecraft.getDeltaTracker().getGameTimeDeltaPartialTick(false);
 
 		if (menu.slotsActive) {
-            super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+            super.extractRenderState(graphics);
             renderForeground(graphics, mouseX, mouseY, partialTicks);
         }
 		else {
             for (GuiEventListener child : children())
                 if (child instanceof Renderable widget)
-                    widget.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+                    widget.extractRenderState(graphics);
 			renderForeground(graphics, mouseX, mouseY, partialTicks);
 		}
 	}
@@ -401,7 +401,7 @@ public class ScheduleScreen extends AbstractContainerScreen<ScheduleMenu> {
 			if (schedule.savedProgress == i && !schedule.entries.isEmpty()) {
 				matrixStack.pushMatrix();
 				float expectedY = scrollOffset + topPos + yOffset + 4;
-				float actualY = Mth.clamp(expectedY, topPos + 18, topPos + 170);
+				float actualY = Math.clamp(expectedY, topPos + 18, topPos + 170);
 				matrixStack.translate(0, actualY);
 				(expectedY == actualY ? ScheduleTextures.SCHEDULE_POINTER : ScheduleTextures.SCHEDULE_POINTER_OFFSCREEN)
 					.render(graphics, leftPos, 0);
@@ -633,7 +633,7 @@ public class ScheduleScreen extends AbstractContainerScreen<ScheduleMenu> {
 
 		if (text != null)
 			graphics.text(font, font.substrByWidth(text, 120)
-				.getString(), hasItem ? 28 : 8, 4, 0xff_f2f2ee);
+				.getString(Integer.MAX_VALUE), hasItem ? 28 : 8, 4, 0xff_f2f2ee);
 
 		matrixStack.popMatrix();
 		return fieldSize;
@@ -907,7 +907,7 @@ public class ScheduleScreen extends AbstractContainerScreen<ScheduleMenu> {
 
 	@Override
 	public boolean mouseScrolled(double pMouseX, double pMouseY, double pScrollX, double pScrollY) {
-		if (destinationSuggestions != null && destinationSuggestions.mouseScrolled(Mth.clamp(pScrollY, -1.0D, 1.0D)))
+		if (destinationSuggestions != null && destinationSuggestions.mouseScrolled(Math.clamp(pScrollY, -1.0D, 1.0D)))
 			return true;
 		// Native 26.3 container screens reserve scrolling for slots; dispatch actual editor widgets first.
 		if (getChildAt(pMouseX, pMouseY).filter(child -> child.mouseScrolled(pMouseX, pMouseY, pScrollX, pScrollY)).isPresent())
@@ -966,7 +966,7 @@ public class ScheduleScreen extends AbstractContainerScreen<ScheduleMenu> {
 		}
 		if (max > 0) {
 			chaseTarget -= pScrollY * 12;
-			chaseTarget = Mth.clamp(chaseTarget, 0, max);
+			chaseTarget = Math.clamp(chaseTarget, 0, max);
 			scroll.chase((int) chaseTarget, 0.7f, Chaser.EXP);
 		} else
 			scroll.chase(0, 0.7f, Chaser.EXP);
@@ -979,7 +979,7 @@ public class ScheduleScreen extends AbstractContainerScreen<ScheduleMenu> {
 		if (destinationSuggestions != null) {
 			matrixStack.pushMatrix();
 			graphics.nextStratum();
-			destinationSuggestions.extractRenderState(graphics, mouseX, mouseY);
+			destinationSuggestions.extractRenderState(graphics);
 			matrixStack.popMatrix();
 		}
 
@@ -1100,13 +1100,15 @@ public class ScheduleScreen extends AbstractContainerScreen<ScheduleMenu> {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partial) {
-        super.extractBackground(graphics, mouseX, mouseY, partial);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        float partial = graphics.partialTicks();
+        int mouseX = graphics.mouseX(), mouseY = graphics.mouseY();
+        super.extractBackground(graphics);
         renderBg(graphics, partial, mouseX, mouseY);
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor graphics) {
         if (menu.slotsActive) graphics.text(font, playerInventoryTitle, 46, 128, 0xFF505050, false);
     }
 

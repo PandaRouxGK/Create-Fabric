@@ -56,7 +56,7 @@ public class SoundScapes {
         if (entity.getLevel() != Minecraft.getInstance().level || entity.isRemoved()) return;
         float componentSpeed = Math.abs(entity.getSpeed());
         if (componentSpeed == 0) return;
-        float pitch = net.minecraft.util.Mth.clamp(componentSpeed / 256f + .45f, .85f, 1f);
+        float pitch = Math.clamp(componentSpeed / 256f + .45f, .85f, 1f);
         if (noisy) play(AmbienceGroup.KINETIC, entity.getBlockPos(), pitch);
         var block = entity.getBlockState().getBlock();
         if (com.simibubi.create.content.kinetics.simpleRelays.ICogWheel.isSmallCog(block)
@@ -71,7 +71,7 @@ public class SoundScapes {
     private static void tickCrushing(com.simibubi.create.content.kinetics.crusher.CrushingWheelControllerBlockEntity entity) {
         if (entity.getLevel() != Minecraft.getInstance().level || entity.isRemoved() || entity.getCrushingSpeed() == 0) return;
         if (!entity.hasEntity() && entity.inventory.getInput().isEmpty()) return;
-        float pitch = net.minecraft.util.Mth.clamp(entity.getCrushingSpeed() / 256f + .45f, .85f, 1f);
+        float pitch = Math.clamp(entity.getCrushingSpeed() / 256f + .45f, .85f, 1f);
         play(AmbienceGroup.CRUSHING, entity.getBlockPos(), pitch);
     }
 

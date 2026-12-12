@@ -40,6 +40,6 @@ public final class SchematicEditScreen extends Screen {
     @Override public void removed(){
         if(x==null)return;try{var anchor=new BlockPos(Integer.parseInt(x.getValue()),Integer.parseInt(y.getValue()),Integer.parseInt(z.getValue()));var settings=new StructurePlaceSettings().setRotation(Rotation.values()[rotation.getState()]).setMirror(Mirror.values()[mirror.getState()]);handler.getTransformation().init(anchor,settings,handler.getBounds());handler.deploy();handler.markDirty();handler.sync();}catch(NumberFormatException ignored){}
     }
-    @Override public void extractRenderState(GuiGraphicsExtractor gui,int x,int y,float partial){AllGuiTextures.SCHEMATIC.render(gui,left,top);gui.text(font,title,left+(184-font.width(title))/2,top+4,0xFF505050,false);super.extractRenderState(gui,x,y,partial);}
+    @Override public void extractRenderState(GuiGraphicsExtractor gui){AllGuiTextures.SCHEMATIC.render(gui,left,top);gui.text(font,title,left+(184-font.width(title))/2,top+4,0xFF505050,false);super.extractRenderState(gui);}
     @Override public boolean isPauseScreen(){return false;}
 }

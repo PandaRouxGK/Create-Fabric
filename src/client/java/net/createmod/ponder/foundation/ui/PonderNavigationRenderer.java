@@ -1,6 +1,7 @@
 // Catnip1.0.82 previous-screen rerender/zoom, MIT; native26.3 GUI/PIP extraction and output scope.
 package net.createmod.ponder.foundation.ui;
 
+import net.minecraft.client.gui.GuiPipeline;
 import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -21,7 +22,6 @@ import net.minecraft.client.gui.render.pip.GuiProfilerChartRenderer;
 import net.minecraft.client.gui.render.pip.GuiSkinRenderer;
 import net.minecraft.client.gui.render.pip.PictureInPictureRenderer;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.state.gui.BlitRenderState;
 import net.minecraft.client.renderer.state.gui.GuiRenderState;
@@ -47,7 +47,7 @@ public final class PonderNavigationRenderer extends PictureInPictureRenderer<Pon
         PREVIOUS_GUI.reset();
         var gui = new GuiGraphicsExtractor(Minecraft.getInstance(), PREVIOUS_GUI, 0, 0);
         EXTRACTING_PREVIOUS.set(previous);
-        try { previous.extractRenderState(gui, 0, 0, partial); }
+        try { previous.extractRenderState(gui); }
         finally { EXTRACTING_PREVIOUS.remove(); }
         var pose = new Matrix3x2f(outer.pose()); var scissor = new ScreenRectangle(0, 0, width, height);
         var state = new State(PREVIOUS_GUI, alpha, 0, 0, width, height, 1, pose, scissor,
@@ -91,7 +91,7 @@ public final class PonderNavigationRenderer extends PictureInPictureRenderer<Pon
         int channel = Math.clamp((int) (255 * state.alpha()), 0, 255);
         int premultipliedTint = channel << 24 | channel << 16 | channel << 8 | channel;
         var view = ((PonderNativePipTargetAccessor) (Object) this).ponder$colorView();
-        output.addBlitToCurrentLayer(new BlitRenderState(RenderPipelines.GUI_TEXTURED_PREMULTIPLIED_ALPHA,
+        output.addBlitToCurrentLayer(new BlitRenderState(GuiPipeline.TEXTURED_PREMULTIPLIED_ALPHA,
             TextureSetup.singleTexture(view, RenderSystem.getSamplerCache().getRepeat(FilterMode.NEAREST)), state.pose(),
             state.x0(), state.y0(), state.x1(), state.y1(), 0, 1, 1, 0, premultipliedTint, state.scissorArea(), state.bounds()));
     }

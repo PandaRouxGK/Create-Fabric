@@ -36,7 +36,7 @@ public final class FrogportRenderer implements BlockEntityRenderer<FrogportBlock
         state.name=Minecraft.getInstance().hitResult instanceof BlockHitResult hit&&hit.getBlockPos().equals(port.getBlockPos())&&!port.addressFilter.isBlank()?Component.literal(port.addressFilter):null;
         float headPitch=80,tonguePitch=0,length=0,modifier=1,itemDistance=0,scale=1;Vec3 diff=Vec3.ZERO;boolean active=port.isAnimationInProgress(),deposit=port.currentlyDepositing;
         var target=port.target==null?Vec3.ZERO:port.target.getExactTargetLocation(port);
-        if(!target.equals(Vec3.ZERO)){diff=target.subtract(0,active&&deposit?0:.75,0).subtract(Vec3.atCenterOf(port.getBlockPos()));tonguePitch=(float)Math.toDegrees(Math.atan2(diff.y,Math.hypot(diff.x,diff.z)+3/16f));length=Math.max((float)diff.length(),1);headPitch=Mth.clamp(tonguePitch*2,60,100);}
+        if(!target.equals(Vec3.ZERO)){diff=target.subtract(0,active&&deposit?0:.75,0).subtract(Vec3.atCenterOf(port.getBlockPos()));tonguePitch=(float)Math.toDegrees(Math.atan2(diff.y,Math.hypot(diff.x,diff.z)+3/16f));length=Math.max((float)diff.length(),1);headPitch=Math.clamp(tonguePitch*2,60,100);}
         if(active){float progress=port.animationProgress(partial);
             if(deposit){double impulse=Math.max(0,1-Math.pow((progress-.25)*4-1,4));itemDistance=(float)Math.max(length*Math.min(1,(progress-.25)*3),length*impulse);length*=Math.max(0,1-Math.pow((progress*1.25-.25)*4-1,4));modifier=(float)Math.max(0,1-Math.pow(progress*1.25*2-1,4));scale=.25f+progress*.75f;}
             else{length*=Math.pow(Math.max(0,1-progress*1.25),5);modifier=1-(float)Math.min(1,Math.max(0,(Math.pow(progress*1.5,2)-.5)*2));scale=(float)Math.max(.5,1-progress*1.25);itemDistance=length;}

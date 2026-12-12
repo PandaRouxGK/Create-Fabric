@@ -82,7 +82,7 @@ public final class CarriageClientEffects implements TrainClientRegistry.ClientEf
     int extraFlip = Direction.fromYRot(entity.yaw).getAxisDirection().getStep();
     var emitter = pivot.add(0, particleAvgY, 0);
     double speed = entity.position().distanceTo(entity.getPrevPositionVec());
-    int size = (int) (particleSlice.size() * Mth.clamp(4 - speed * 4, 0, 4));
+    int size = (int) (particleSlice.size() * Math.clamp(4 - speed * 4, 0, 4));
     var random = entity.level().getRandom();
     for (var original : particleSlice) {
       if (size != 0 && random.nextInt(size) != 0) continue;

@@ -17,7 +17,7 @@ public final class ValveHandleSettingsClient {
     public static void register() {
         ValveHandleSettings.CLIENT_START = (pos,hand) -> { if (heldPos == null) { heldPos = pos; heldHand = hand; heldTicks = 0; } };
         ClientTickEvents.END_CLIENT_TICK.register(ValveHandleSettingsClient::tick);
-        HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT,Create.asResource("valve_handle_settings"),(graphics,delta) -> {
+        HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT,Create.asResource("valve_handle_settings"),graphics-> {
             var client = Minecraft.getInstance();
             if (client.player == null || client.level == null || client.gui.screen() != null || client.gui.hud.isHidden()
                     || !client.player.mayBuild() || client.player.isSpectator() || client.player.isShiftKeyDown()

@@ -11,7 +11,7 @@ public final class Indicator extends ScheduleWidget {
         super(x, y, ScheduleTextures.INDICATOR.getWidth(), ScheduleTextures.INDICATOR.getHeight());
         if (!tooltip.getString().isEmpty()) toolTip.add(tooltip);
     }
-    @Override protected void extractWidgetRenderState(GuiGraphicsExtractor gui, int mouseX, int mouseY, float partial) {
+    @Override protected void extractWidgetRenderState(GuiGraphicsExtractor gui) {int mouseX=gui.mouseX(),mouseY=gui.mouseY();
         var segment = switch (state) {
             case ON -> ScheduleTextures.INDICATOR_WHITE;
             case RED -> ScheduleTextures.INDICATOR_RED;
@@ -20,6 +20,6 @@ public final class Indicator extends ScheduleWidget {
             default -> ScheduleTextures.INDICATOR;
         };
         segment.render(gui, getX(), getY());
-        super.extractWidgetRenderState(gui, mouseX, mouseY, partial);
+        super.extractWidgetRenderState(gui);
     }
 }

@@ -8,7 +8,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.*;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.*;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -56,10 +56,10 @@ public final class StockTickerScreen extends AbstractContainerScreen<StockTicker
     private void action(int action, int index, String name) { ClientPlayNetworking.send(new StockTickerMenu.Action(menu.containerId,action,index,name,List.of())); }
     private void updateWidgets() {
         if (menu.categoryMode) {
-            boolean active=menu.editing!=StockTickerMenu.IDLE;categoryName.visible=active;save.visible=active;add.active=!active;add.visible=!active;done.visible=!active;
+            boolean active=menu.editing!=StockTickerMenu.IDLE;categoryName.setVisible(active);save.setVisible(active);add.active=!active;add.setVisible(!active);done.setVisible(!active);
             if (editing!=menu.editing) { editing=menu.editing;categoryName.setValue(editing>=0&&!menu.proxy.getItem(0).isEmpty()?menu.proxy.getItem(0).getHoverName().getString():Component.translatable("create.gui.stock_ticker.new_category").getString());awaitingName=active; }
             if(awaitingName&&!menu.proxy.getItem(0).isEmpty()){if(editing>=0||menu.proxy.getItem(0).has(net.minecraft.core.component.DataComponents.CUSTOM_NAME))categoryName.setValue(menu.proxy.getItem(0).getHoverName().getString());awaitingName=false;}
-        } else { lock.visible=menu.admin;lock.setMessage(Component.literal(menu.locked?"◆":"◇")); }
+        } else { lock.setVisible(menu.admin);lock.setMessage(Component.literal(menu.locked?"◆":"◇")); }
     }
     @Override protected void containerTick() {
         super.containerTick();updateWidgets();
@@ -179,13 +179,14 @@ public final class StockTickerScreen extends AbstractContainerScreen<StockTicker
         if(getFocused() instanceof EditBox edit&&edit.canConsumeInput()){edit.keyPressed(event);return true;}
         return super.keyPressed(event);
     }
-    @Override public void extractBackground(GuiGraphicsExtractor gui,int mouseX,int mouseY,float delta) {
+    @Override public void extractBackground(GuiGraphicsExtractor gui) {
+        int mouseX=gui.mouseX(),mouseY=gui.mouseY();float delta=gui.partialTicks();
         applyCraftingReply();updateWidgets();
-        super.extractBackground(gui,mouseX,mouseY,delta);
+        super.extractBackground(gui);
         if(menu.categoryMode){
             gui.fill(leftPos+8,topPos,leftPos+200,topPos+173,0xFFB4AAA1);
-            gui.blit(RenderPipelines.GUI_TEXTURED,Create.asResource("textures/gui/stock_keeper_categories.png"),leftPos+8,topPos,32,0,192,18,256,256);
-            if(menu.editing!=StockTickerMenu.IDLE)gui.blit(RenderPipelines.GUI_TEXTURED,Create.asResource("textures/gui/player_inventory.png"),leftPos+8,topPos+124,0,0,176,108,256,256);
+            gui.blit(GuiPipeline.TEXTURED,Create.asResource("textures/gui/stock_keeper_categories.png"),leftPos+8,topPos,32,0,192,18,256,256);
+            if(menu.editing!=StockTickerMenu.IDLE)gui.blit(GuiPipeline.TEXTURED,Create.asResource("textures/gui/player_inventory.png"),leftPos+8,topPos+124,0,0,176,108,256,256);
             if(menu.editing!=StockTickerMenu.IDLE)gui.fill(leftPos+15,topPos+41,leftPos+33,topPos+59,0xFFCEC6BD);
             if(menu.editing==StockTickerMenu.IDLE)for(int row=0;row<4&&scroll+row<menu.owner.categories.size();row++){
                 int index=scroll+row,y=topPos+66+row*20;var item=menu.owner.categories.get(index);
@@ -194,9 +195,9 @@ public final class StockTickerScreen extends AbstractContainerScreen<StockTicker
             }
         }else{
             keeperPortrait=StockKeeperPortrait.extract(gui,menu,leftPos,topPos,imageHeight,mouseX,mouseY,delta);
-            var texture=Create.asResource("textures/gui/stock_keeper.png");gui.blit(RenderPipelines.GUI_TEXTURED,texture,leftPos,topPos,0,0,256,36,256,256);
-            for(int row=0;row<6;row++)gui.blit(RenderPipelines.GUI_TEXTURED,texture,leftPos,topPos+36+row*20,0,48,256,20,256,256);
-            gui.blit(RenderPipelines.GUI_TEXTURED,texture,leftPos,topPos+156,0,80,256,80,256,256);
+            var texture=Create.asResource("textures/gui/stock_keeper.png");gui.blit(GuiPipeline.TEXTURED,texture,leftPos,topPos,0,0,256,36,256,256);
+            for(int row=0;row<6;row++)gui.blit(GuiPipeline.TEXTURED,texture,leftPos,topPos+36+row*20,0,48,256,20,256,256);
+            gui.blit(GuiPipeline.TEXTURED,texture,leftPos,topPos+156,0,80,256,80,256,256);
             if(recipeMode){
                 for(int row=0;row<visibleRows();row++)for(int column=0;column<9;column++){int index=(scroll+row)*9+column;if(index>=recipeChoices.size())continue;var choice=recipeChoices.get(index);int x=leftPos+38+column*20,y=topPos+40+row*20;if(choice.available()==0)gui.fill(x,y,x+16,y+16,0x60303030);gui.item(choice.result(),x,y);drawAmount(gui,choice.result(),x,y,count((int)Math.min(BigItemStack.INF,(long)choice.available()*choice.result().getCount())));}
             }else for(int row=0;row<visibleRows()&&scroll+row<rows.size();row++){
@@ -216,7 +217,7 @@ public final class StockTickerScreen extends AbstractContainerScreen<StockTicker
     }
     private static String count(int value) { return value>=BigItemStack.INF?"∞":value>=1_000_000?value/1_000_000+"m":value>=10_000?value/1000+"k":Integer.toString(value); }
     private void drawAmount(GuiGraphicsExtractor gui,ItemStack item,int x,int y,String text){gui.itemDecorations(font,item,x,y,"");float scale=text.length()>2?.65f:.75f;gui.pose().pushMatrix();gui.pose().translate(x+17-font.width(text)*scale,y+10);gui.pose().scale(scale,scale);gui.text(font,text,0,0,0xFFFFFFFF,true);gui.pose().popMatrix();}
-    @Override protected void extractLabels(GuiGraphicsExtractor gui,int mouseX,int mouseY) { var heading=recipeMode?Component.translatable("create.stock_ticker.recipes"):title;gui.text(font,heading,(imageWidth-font.width(heading))/2,5,0xFF3D3C48,false);if(menu.categoryMode&&menu.editing!=StockTickerMenu.IDLE)gui.text(font,playerInventoryTitle,16,130,0xFF303030,false); }
+    @Override protected void extractLabels(GuiGraphicsExtractor gui) { var heading=recipeMode?Component.translatable("create.stock_ticker.recipes"):title;gui.text(font,heading,(imageWidth-font.width(heading))/2,5,0xFF3D3C48,false);if(menu.categoryMode&&menu.editing!=StockTickerMenu.IDLE)gui.text(font,playerInventoryTitle,16,130,0xFF303030,false); }
     public EditBox searchBox(){return search;} public EditBox addressBox(){return address;} public EditBox categoryNameBox(){return categoryName;}
     public Vec2 stockPosition(int row,int column){return new Vec2(leftPos+46+column*20,topPos+48+row*20);}
     public Vec2 categoryPosition(int index){return new Vec2(leftPos+80,topPos+74+(index-scroll)*20);}
@@ -226,7 +227,7 @@ public final class StockTickerScreen extends AbstractContainerScreen<StockTicker
     public Vec2 categoryAddPosition(){return new Vec2(leftPos+24,topPos+27);} public Vec2 categorySavePosition(){return new Vec2(leftPos+163,topPos+27);}
     public Vec2 slotPosition(int index){var slot=menu.getSlot(index);return new Vec2(leftPos+slot.x+8,topPos+slot.y+8);} public Vec2 sendPosition(){return new Vec2(leftPos+197,topPos+206);}
     public static void register() {
-        net.minecraft.client.gui.screens.MenuScreens.register(StockTickerMenu.REQUEST_TYPE,StockTickerScreen::new);net.minecraft.client.gui.screens.MenuScreens.register(StockTickerMenu.CATEGORY_TYPE,StockTickerScreen::new);
+        com.simibubi.create.CreateClient.menuScreen(StockTickerMenu.REQUEST_TYPE,StockTickerScreen::new);com.simibubi.create.CreateClient.menuScreen(StockTickerMenu.CATEGORY_TYPE,StockTickerScreen::new);
         ClientPlayNetworking.registerGlobalReceiver(StockTickerMenu.State.TYPE,(packet,context)->{if(context.player().containerMenu instanceof StockTickerMenu menu&&menu.containerId==packet.menu())menu.receive(packet);});
         ClientPlayNetworking.registerGlobalReceiver(StockTickerMenu.Snapshot.TYPE,(packet,context)->{if(context.player().containerMenu instanceof StockTickerMenu menu&&menu.containerId==packet.menu())menu.receive(packet);});
         ClientPlayNetworking.registerGlobalReceiver(StockTickerCraftingPackets.Catalog.TYPE,(packet,context)->{if(context.player().containerMenu instanceof StockTickerMenu menu&&menu.containerId==packet.menu())menu.receive(packet);});

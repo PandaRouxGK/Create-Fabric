@@ -7,7 +7,7 @@ import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.*;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 
@@ -19,7 +19,7 @@ public final class AttributeFilterScreen extends AbstractContainerScreen<Attribu
     private final Button[] modes=new Button[3];
     public AttributeFilterScreen(AttributeFilterMenu menu,Inventory inventory,Component title){super(menu,inventory,title,256,197);}
     public static void register(){
-        net.minecraft.client.gui.screens.MenuScreens.register(AttributeFilterMenu.TYPE,AttributeFilterScreen::new);
+        com.simibubi.create.CreateClient.menuScreen(AttributeFilterMenu.TYPE,AttributeFilterScreen::new);
         ClientPlayNetworking.registerGlobalReceiver(AttributeFilterNetworking.Sync.TYPE,(packet,context)->{var player=context.client().player;if(player!=null&&player.containerMenu instanceof AttributeFilterMenu menu&&menu.containerId==packet.menu())menu.receive(packet);});
     }
     @Override protected void init(){
@@ -39,11 +39,14 @@ public final class AttributeFilterScreen extends AbstractContainerScreen<Attribu
     }
     @Override protected void containerTick(){super.containerTick();update();}
     @Override public boolean mouseScrolled(double x,double y,double horizontal,double vertical){if(isHovering(39,26,137,18,x,y)&&vertical!=0){cycle(vertical>0?-1:1);return true;}return super.mouseScrolled(x,y,horizontal,vertical);}
-    @Override public void extractBackground(GuiGraphicsExtractor gui,int mouseX,int mouseY,float partial){super.extractBackground(gui,mouseX,mouseY,partial);gui.blit(RenderPipelines.GUI_TEXTURED,Create.asResource("textures/gui/filters.png"),leftPos,topPos,0,99,241,85,256,256);gui.blit(RenderPipelines.GUI_TEXTURED,Create.asResource("textures/gui/player_inventory.png"),leftPos+43,topPos+89,0,0,176,108,256,256);}
-    @Override protected void extractLabels(GuiGraphicsExtractor gui,int mouseX,int mouseY){gui.text(font,title,(241-font.width(title))/2,5,0xFF303030,false);gui.text(font,playerInventoryTitle,51,95,0xFF303030,false);}
-    @Override protected void extractSlot(GuiGraphicsExtractor gui,net.minecraft.world.inventory.Slot slot,int mouseX,int mouseY){super.extractSlot(gui,slot,mouseX,mouseY);if(slot.index==37)gui.itemDecorations(font,slot.getItem(),slot.x,slot.y,Integer.toString(menu.selected().size()));}
-    @Override protected void extractTooltip(GuiGraphicsExtractor gui,int mouseX,int mouseY){
-        if(hoveredSlot!=null&&hoveredSlot.index==37){var lines=new ArrayList<Component>();lines.add(Component.translatable("create.gui.attribute_filter."+(menu.selected().isEmpty()?"no_selected_attributes":"selected_attributes")));menu.selected().forEach(entry->lines.add(Component.literal("- ").append(entry.attribute().format(entry.inverted()))));gui.setComponentTooltipForNextFrame(font,lines,mouseX,mouseY);return;}super.extractTooltip(gui,mouseX,mouseY);
+    @Override public void extractBackground(GuiGraphicsExtractor gui){super.extractBackground(gui);gui.blit(GuiPipeline.TEXTURED,Create.asResource("textures/gui/filters.png"),leftPos,topPos,0,99,241,85,256,256);gui.blit(GuiPipeline.TEXTURED,Create.asResource("textures/gui/player_inventory.png"),leftPos+43,topPos+89,0,0,176,108,256,256);}
+    @Override protected void extractLabels(GuiGraphicsExtractor gui){gui.text(font,title,(241-font.width(title))/2,5,0xFF303030,false);gui.text(font,playerInventoryTitle,51,95,0xFF303030,false);}
+    @Override public void extractContents(GuiGraphicsExtractor gui){super.extractContents(gui);var slot=menu.getSlot(37);if(slot!=null)gui.itemDecorations(font,slot.getItem(),leftPos+slot.x,topPos+slot.y,Integer.toString(menu.selected().size()));}
+    @Override public void extractRenderState(GuiGraphicsExtractor gui){super.extractRenderState(gui);extractAttributeTooltip(gui);}
+    /** The hovered slot tooltip replaces the default one for the attribute result slot. */
+    private void extractAttributeTooltip(GuiGraphicsExtractor gui){
+        int mouseX=gui.mouseX(),mouseY=gui.mouseY();var hovered=getHoveredSlot();
+        if(hovered!=null&&hovered.slot().index==37){var lines=new ArrayList<Component>();lines.add(Component.translatable("create.gui.attribute_filter."+(menu.selected().isEmpty()?"no_selected_attributes":"selected_attributes")));menu.selected().forEach(entry->lines.add(Component.literal("- ").append(entry.attribute().format(entry.inverted()))));gui.setComponentTooltipForNextFrame(font,lines,mouseX,mouseY);}
     }
     public net.minecraft.world.phys.Vec2 slotPosition(int slot){var entry=menu.getSlot(slot);return new net.minecraft.world.phys.Vec2(leftPos+entry.x+8,topPos+entry.y+8);}
     public void selectAttribute(int selected){referenceRevision=menu.revision();index=selected;update();}

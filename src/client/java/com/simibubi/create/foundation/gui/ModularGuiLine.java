@@ -1,5 +1,6 @@
 package com.simibubi.create.foundation.gui;
 
+import net.minecraft.client.gui.GuiPipeline;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
@@ -10,7 +11,7 @@ import com.simibubi.create.foundation.gui.widget.TooltipArea;
 import net.createmod.catnip.data.Couple;
 import net.createmod.catnip.data.Pair;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import com.simibubi.create.Create;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.EditBox;
@@ -65,10 +66,10 @@ public class ModularGuiLine {
 
 	private void box(GuiGraphicsExtractor graphics, int x, int width, boolean b) {
         var texture = Create.asResource("textures/gui/display_link.png");
-        graphics.blit(RenderPipelines.GUI_TEXTURED, texture, x, 0, 3, 163, width, 18, 1, 18, 256, 256);
-        if (b) graphics.blit(RenderPipelines.GUI_TEXTURED, texture, x - 3, 0, 8, 163, 5, 18, 256, 256);
-        else graphics.blit(RenderPipelines.GUI_TEXTURED, texture, x, 0, 0, 163, 2, 18, 256, 256);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, texture, x + width - 2, 0, 5, 163, 2, 18, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, texture, x, 0, 3, 163, width, 18, 1, 18, 256, 256);
+        if (b) graphics.blit(GuiPipeline.TEXTURED, texture, x - 3, 0, 8, 163, 5, 18, 256, 256);
+        else graphics.blit(GuiPipeline.TEXTURED, texture, x, 0, 0, 163, 2, 18, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, texture, x + width - 2, 0, 5, 163, 2, 18, 256, 256);
 	}
 
 	public void saveValues(CompoundTag data) {

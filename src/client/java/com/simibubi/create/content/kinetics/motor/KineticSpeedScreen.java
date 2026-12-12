@@ -231,7 +231,7 @@ public final class KineticSpeedScreen extends Screen {
 
     @Override public boolean isPauseScreen() { return false; }
 
-    @Override public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partial) {
+    @Override public void extractRenderState(GuiGraphicsExtractor graphics) {int mouseX=graphics.mouseX(),mouseY=graphics.mouseY();
         graphics.fillGradient(0, 0, width, height, 0x50101010, 0x50101010);
         graphics.fill(left - 2, top - 2, left + panelWidth + 2, top + 132, 0xFF442000);
         graphics.fill(left, top, left + panelWidth, top + 130, 0xFFE0C39B);
@@ -252,7 +252,7 @@ public final class KineticSpeedScreen extends Screen {
         String maximumText = Integer.toString(limit());
         graphics.text(font, maximumText, barLeft + barWidth - font.width(maximumText), top + 50, 0xFF442000, false);
         graphics.text(font, GoggleTooltip.translate("gui.kinetic_speed.exact"), left + 8, top + 61, 0xFF442000, false);
-        super.extractRenderState(graphics, mouseX, mouseY, partial);
+        super.extractRenderState(graphics);
         var hint = manualMode ? GoggleTooltip.translate("gui.kinetic_speed.edit_hint")
             : GoggleTooltip.translate("gui.value_settings.release_to_confirm", Component.keybind("key.use"));
         graphics.centeredText(font, hint, left + panelWidth / 2, top + 99, 0xFF442000);

@@ -112,8 +112,6 @@ public class SchematicLevel extends Level
         original.registryAccess(),
         original.dimensionTypeRegistration(),
         true,
-        original.isDebug(),
-        0,
         0);
     this.level = Objects.requireNonNull(original);
     this.anchor = anchor.immutable();
@@ -330,13 +328,8 @@ public class SchematicLevel extends Level
   }
 
   @Override
-  public Holder<Biome> getNoiseBiome(int x, int y, int z) {
+  public Holder<Biome> getUncachedBiome(int x, int y, int z) {
     return getBiome(new BlockPos(x << 2, y << 2, z << 2));
-  }
-
-  @Override
-  public Holder<Biome> getUncachedNoiseBiome(int x, int y, int z) {
-    return getNoiseBiome(x, y, z);
   }
 
   @Override
@@ -476,10 +469,6 @@ public class SchematicLevel extends Level
     ((WritableLevelData) getLevelData()).setSpawn(data);
   }
 
-  @Override
-  public String gatherChunkSourceStats() {
-    return chunkSource.gatherStats();
-  }
 
   // Source schematic levels do not deliver gameplay events, sounds or scheduled simulation ticks.
   @Override

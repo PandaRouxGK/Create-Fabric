@@ -93,7 +93,7 @@ public class ValueSettingsScreen extends Screen {
     public void saveAndClose(double x,double y){confirm();}
     private void confirm(){if(!current()){onClose();return;}var value=parse(exact.getValue());if(value.isEmpty()){manual=true;setFocused(exact);return;}ClientPlayNetworking.send(new ValueSettingsPacket(pos,row,value.getAsInt(),null,null,side,com.simibubi.create.AllKeys.ctrlDown(),behaviourIndex));onClose();}
     @Override public boolean isPauseScreen(){return false;}
-    @Override public void extractRenderState(GuiGraphicsExtractor gui,int mouseX,int mouseY,float partial){
+    @Override public void extractRenderState(GuiGraphicsExtractor gui){int mouseX=gui.mouseX(),mouseY=gui.mouseY();float partial=net.minecraft.client.Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false);
         gui.fillGradient(0,0,width,height,0x50101010,0x50101010);gui.fill(left-2,top-2,left+panelWidth+2,top+panelHeight+2,0xFF442000);gui.fill(left,top,left+panelWidth,top+panelHeight,0xFFE0C39B);
         gui.centeredText(font,title,left+panelWidth/2,top+7,0xFF442000);
         for(int r=0;r<board.rows().size();r++){int y=top+24+r*16;gui.fill(left+8,y,left+panelWidth-8,y+12,r==row?0xFFFBDC7D:0xFFBA986D);gui.text(font,board.rows().get(r),left+12,y+2,0xFF442000,false);for(int tick=0;tick<=8;tick++){int x=barLeft+(int)((long)barWidth*tick/8);gui.fill(x,y+3,x+1,y+9,0xFF795330);}}
@@ -102,6 +102,6 @@ public class ValueSettingsScreen extends Screen {
         int y=top+27+board.rows().size()*16;
         if(board.formatter() instanceof ValueSettingsFormatter.ScrollOptionSettingsFormatter options){com.simibubi.create.foundation.gui.IconRenderer.render(options.getIcon(setting),gui,left+8,y);gui.text(font,formatted,left+28,y+4,0xFF442000,false);}
         else gui.centeredText(font,formatted,left+panelWidth/2,y,0xFF442000);
-        super.extractRenderState(gui,mouseX,mouseY,partial);
+        super.extractRenderState(gui);
     }
 }

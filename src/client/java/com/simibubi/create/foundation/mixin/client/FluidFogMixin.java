@@ -11,5 +11,5 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(FogRenderer.class)
 abstract class FluidFogMixin {
     @Inject(method="setupFog",at=@At("RETURN"))
-    private void create$fluidFog(Camera camera,int distance,DeltaTracker delta,float darkness,ClientLevel level,CallbackInfoReturnable<FogData> callback){FluidFog.apply(camera,level,callback.getReturnValue());com.simibubi.create.content.equipment.armor.ArmorClient.applyFog(camera,level,callback.getReturnValue());}
+    private void create$fluidFog(Camera camera,int distance,DeltaTracker delta,float darkness,ClientLevel level,boolean thickFog,CallbackInfoReturnable<FogData> callback){FluidFog.apply(camera,level,callback.getReturnValue());com.simibubi.create.content.equipment.armor.ArmorClient.applyFog(camera,level,callback.getReturnValue());}
 }

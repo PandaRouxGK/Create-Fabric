@@ -25,7 +25,7 @@ public final class PackageRenderer extends EntityRenderer<PackageEntity,PackageR
     public static void register(){
         for(var item:PackageStyles.ALL_BOXES)MODELS.put(BuiltInRegistries.ITEM.getKey(item),ExtraModelKey.create());
         ModelLoadingPlugin.register(context->MODELS.forEach((id,key)->context.addModel(key,SimpleUnbakedExtraModel.blockStateModel(id.withPath("item/"+id.getPath())))));
-        EntityRenderers.register(AllEntityTypes.PACKAGE,PackageRenderer::new);
+        com.simibubi.create.CreateClient.entityRenderer(AllEntityTypes.PACKAGE,PackageRenderer::new);
     }
     @Override public State createRenderState(){return new State();}
     @Override public void extractRenderState(PackageEntity entity,State state,float partial){

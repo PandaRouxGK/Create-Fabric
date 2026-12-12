@@ -1,8 +1,8 @@
 // Catnip1.0.82 streak/chevron geometry, MIT; native26.3 detached GUI extraction.
 package net.createmod.ponder.foundation.ui;
 
+import net.minecraft.client.gui.GuiPipeline;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import com.simibubi.create.foundation.mixin.client.GuiGraphicsExtractorAccessor;
 import java.util.ArrayList;
 import java.util.List;
@@ -12,7 +12,6 @@ import net.createmod.ponder.enums.PonderGuiTextures;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.render.TextureSetup;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.state.gui.GuiElementRenderState;
 import org.joml.Matrix3x2f;
 import org.joml.Matrix3x2fc;
@@ -22,7 +21,7 @@ final class PonderUIRenderHelper {
     private record Geometry(List<Vertex> vertices, Matrix3x2fc pose, ScreenRectangle bounds)
             implements GuiElementRenderState {
         Geometry { vertices = List.copyOf(vertices); pose = new Matrix3x2f(pose); }
-        @Override public RenderPipeline pipeline() { return RenderPipelines.GUI; }
+        @Override public GuiPipeline pipeline() { return GuiPipeline.DEFAULT; }
         @Override public TextureSetup textureSetup() { return TextureSetup.noTexture(); }
         @Override public ScreenRectangle scissorArea() { return null; }
         @Override public void buildVertices(VertexConsumer consumer) {

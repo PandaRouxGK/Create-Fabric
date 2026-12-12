@@ -17,7 +17,7 @@ import net.minecraft.world.phys.*;
 public final class ExtendoGripRenderHandler {
     public static float mainHandAnimation,lastMainHandAnimation;
     public static ExtraModelKey<BlockStateModel> pose=AllPartialModels.DEPLOYER_HAND_PUNCHING;
-    public static void tick(){lastMainHandAnimation=mainHandAnimation;mainHandAnimation*=Mth.clamp(mainHandAnimation,.8f,.99f);}
+    public static void tick(){lastMainHandAnimation=mainHandAnimation;mainHandAnimation*=Math.clamp(mainHandAnimation,.8f,.99f);}
     public static void prepare(LocalPlayer player,ItemStack main,ItemStack off,float partial){
         pose=AllPartialModels.DEPLOYER_HAND_PUNCHING;
         if(off.is(com.simibubi.create.AllItems.EXTENDO_GRIP)&&main.getItem() instanceof BlockItem){var state=new ItemStackRenderState();Minecraft.getInstance().getItemModelResolver().updateForLiving(state,main,ItemDisplayContext.GUI,player);if(state.usesBlockLight())pose=AllPartialModels.DEPLOYER_HAND_HOLDING;}

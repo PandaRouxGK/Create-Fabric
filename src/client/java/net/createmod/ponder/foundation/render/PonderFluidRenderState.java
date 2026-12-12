@@ -38,8 +38,9 @@ public record PonderFluidRenderState(Matrix4fc transform, List<Layer> layers) {
                 var captures = new LinkedHashMap<ChunkSectionLayer, Capture>();
                 // Native tesselate emits section-local coordinates (actual getX/Y/Z &15 bytes).
                 float originX = pos.getX() & ~15, originY = pos.getY() & ~15, originZ = pos.getZ() & ~15;
-                renderer.tesselate(world, pos, layer -> captures.computeIfAbsent(layer,
-                    ignored -> new Capture(originX, originY, originZ)), state, fluid);
+                renderer.tesselate(world, pos, (layer, x, y, z, quad, light, overlay, tint) ->
+                    captures.computeIfAbsent(layer, ignored -> new Capture(originX, originY, originZ))
+                        .put(layer, x, y, z, quad, light, overlay, tint), state, fluid);
                 captures.forEach((layer, capture) -> {
                     capture.finish();
                     if (!capture.vertices.isEmpty()) result.add(new Layer(ChunkSectionLayerHelper.getMovingBlockRenderType(layer), capture.vertices));
@@ -65,7 +66,9 @@ public record PonderFluidRenderState(Matrix4fc transform, List<Layer> layers) {
     }
 
     /** Captures the complete native VertexConsumer contract used by the actual fluid tessellator. */
-    private static final class Capture implements VertexConsumer {
+    private static final class Capture implements VertexConsumer, FluidRenderer.Output {
+        private static final PoseStack.Pose IDENTITY = new PoseStack().last();
+        private float baseX, baseY, baseZ;
         private final float originX, originY, originZ;
         private final List<Vertex> vertices = new ArrayList<>();
         private float x, y, z, u, v, nx, ny, nz, uv3u, uv3v, lineWidth;
@@ -77,9 +80,18 @@ public record PonderFluidRenderState(Matrix4fc transform, List<Layer> layers) {
             vertices.add(new Vertex(x, y, z, color, u, v, overlay, light, nx, ny, nz,
                 hasUv3, uv3u, uv3v, hasLineWidth, lineWidth)); present = false;
         }
+        @Override public void put(ChunkSectionLayer layer, float x, float y, float z,
+                                  net.minecraft.client.resources.model.geometry.BakedQuad quad,
+                                  int light, int overlay, int tint) {
+            baseX = originX + x; baseY = originY + y; baseZ = originZ + z;
+            var instance = new com.mojang.blaze3d.vertex.QuadInstance();
+            instance.setLightCoords(light); instance.setOverlayCoords(overlay); instance.setColor(tint);
+            putBakedQuad(IDENTITY, quad, instance);
+            finish();
+        }
         @Override public VertexConsumer addVertex(float x, float y, float z) {
             finish(); present = true;
-            this.x = x + originX; this.y = y + originY; this.z = z + originZ;
+            this.x = x + baseX; this.y = y + baseY; this.z = z + baseZ;
             color = 0xFFFFFFFF; overlay = OverlayTexture.NO_OVERLAY; light = LightCoordsUtil.FULL_BRIGHT;
             u = v = nx = nz = uv3u = uv3v = 0; ny = 1; lineWidth = 1; hasUv3 = hasLineWidth = false;
             return this;

@@ -85,7 +85,7 @@ public final class SchematicRenderWorld extends Level implements BlockAndTintGet
       };
 
   public SchematicRenderWorld(Level host,SchematicStructure snapshot,java.util.function.Function<BlockPos,BlockPos> worldPosition) {
-    super((WritableLevelData)host.getLevelData(),host.dimension(),host.registryAccess(),host.dimensionTypeRegistration(),true,false,0,0);
+    super((WritableLevelData)host.getLevelData(),host.dimension(),host.registryAccess(),host.dimensionTypeRegistration(),true,0);
     this.host=host;this.worldPosition=worldPosition;minY=host.getMinY();height=host.getHeight();
     source=new ChunkSource(){
       @Override public ChunkAccess getChunk(int x,int z,ChunkStatus status,boolean create){return chunks.get(ChunkPos.pack(x,z));}
@@ -206,13 +206,8 @@ public final class SchematicRenderWorld extends Level implements BlockAndTintGet
   }
 
   @Override
-  public Holder<Biome> getNoiseBiome(int x, int y, int z) {
+  public Holder<Biome> getUncachedBiome(int x, int y, int z) {
     return getBiome(new BlockPos(x << 2, y << 2, z << 2));
-  }
-
-  @Override
-  public Holder<Biome> getUncachedNoiseBiome(int x, int y, int z) {
-    return getNoiseBiome(x, y, z);
   }
 
   @Override
@@ -288,11 +283,6 @@ public final class SchematicRenderWorld extends Level implements BlockAndTintGet
   @Override
   public MapItemSavedData getMapData(MapId id) {
     return host.getMapData(id);
-  }
-
-  @Override
-  public String gatherChunkSourceStats() {
-    return source.gatherStats();
   }
 
   @Override

@@ -6,7 +6,7 @@ import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.*;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -45,12 +45,12 @@ public final class FactoryPanelScreen extends AbstractContainerScreen<FactoryPan
         return super.mouseClicked(event,doubleClick);
     }
     @Override public boolean mouseScrolled(double x,double y,double horizontal,double vertical) { if(vertical!=0){int delta=vertical>0?1:-1;for(int i=0;i<inputs.size();i++)if(isHovering(92+i%3*20,28+i/3*20,16,16,x,y)){inputs.get(i).amount=Math.clamp(inputs.get(i).amount+delta,1,64);return true;}if(isHovering(184,48,16,16,x,y)){output=Math.clamp(output+delta,1,64);return true;}if(amount.isMouseOver(x,y)){amount.setValue(Integer.toString(Math.clamp(amount()+delta,0,100)));return true;}if(expiry.isMouseOver(x,y)){expiry.setValue(Integer.toString(Math.clamp(expiry()+delta,-1,30)));return true;}}return super.mouseScrolled(x,y,horizontal,vertical); }
-    @Override public void extractBackground(GuiGraphicsExtractor gui,int mouseX,int mouseY,float partial) {
-        super.extractBackground(gui,mouseX,mouseY,partial);gui.blit(RenderPipelines.GUI_TEXTURED,Create.asResource("textures/gui/factory_gauge.png"),leftPos+24,topPos,32,0,192,96,256,256);gui.blit(RenderPipelines.GUI_TEXTURED,Create.asResource("textures/gui/factory_gauge.png"),leftPos+24,topPos+96,32,176,200,64,256,256);gui.blit(RenderPipelines.GUI_TEXTURED,Create.asResource("textures/gui/player_inventory.png"),leftPos+234,topPos+82,0,0,176,108,256,256);
+    @Override public void extractBackground(GuiGraphicsExtractor gui) {
+        super.extractBackground(gui);gui.blit(GuiPipeline.TEXTURED,Create.asResource("textures/gui/factory_gauge.png"),leftPos+24,topPos,32,0,192,96,256,256);gui.blit(GuiPipeline.TEXTURED,Create.asResource("textures/gui/factory_gauge.png"),leftPos+24,topPos+96,32,176,200,64,256,256);gui.blit(GuiPipeline.TEXTURED,Create.asResource("textures/gui/player_inventory.png"),leftPos+234,topPos+82,0,0,176,108,256,256);
         if(!craft.isEmpty()){for(int i=0;i<craft.size();i++)gui.item(craft.get(i),leftPos+92+i%3*20,topPos+28+i/3*20);}else for(int i=0;i<inputs.size();i++){var source=FactoryPanelBehaviour.at(minecraft.level,inputs.get(i).from);if(source!=null){var stack=source.getFilter();int x=leftPos+92+i%3*20,y=topPos+28+i/3*20;gui.item(stack,x,y);gui.itemDecorations(font,stack,x,y,Integer.toString(inputs.get(i).amount));}}
     }
-    @Override protected void extractLabels(GuiGraphicsExtractor gui,int mouseX,int mouseY) { gui.text(font,title,120-font.width(title)/2,4,0xFF3D3C48,false);gui.text(font,playerInventoryTitle,242,88,0xFF303030,false);gui.text(font,Component.literal(Integer.toString(menu.stock())+"  ▴"+menu.promised()),36,87,0xFF303030,false); }
-    @Override protected void extractSlot(GuiGraphicsExtractor gui,net.minecraft.world.inventory.Slot slot,int mouseX,int mouseY) { super.extractSlot(gui,slot,mouseX,mouseY);if(slot.index==0)gui.itemDecorations(font,slot.getItem(),slot.x,slot.y,Integer.toString(output)); }
+    @Override protected void extractLabels(GuiGraphicsExtractor gui) { gui.text(font,title,120-font.width(title)/2,4,0xFF3D3C48,false);gui.text(font,playerInventoryTitle,242,88,0xFF303030,false);gui.text(font,Component.literal(Integer.toString(menu.stock())+"  ▴"+menu.promised()),36,87,0xFF303030,false); }
+    @Override public void extractContents(GuiGraphicsExtractor gui) { super.extractContents(gui);var slot=menu.getSlot(0);if(slot!=null&&!slot.getItem().isEmpty())gui.itemDecorations(font,slot.getItem(),leftPos+slot.x,topPos+slot.y,Integer.toString(output)); }
     public EditBox addressBox() { return address; }
     public EditBox amountBox() { return amount; }
 }

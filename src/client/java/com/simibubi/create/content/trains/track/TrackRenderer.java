@@ -82,7 +82,7 @@ public final class TrackRenderer implements BlockEntityRenderer<TrackBlockEntity
         double length=Math.sqrt(diff.x*diff.x+diff.z*diff.z);double yaw=Math.atan2(diff.x,diff.z);double pitch=Math.atan2(length,diff.y)-Math.PI*.5;
         var transformed=new Vector3f(0,1,0).rotateX((float)pitch).rotateY((float)yaw);var yawPitchNormal=new Vec3(transformed.x,transformed.y,transformed.z);
         double sign=Math.signum(yawPitchNormal.dot(normal));if(Math.abs(sign)<.5)sign=yawPitchNormal.distanceToSqr(normal)<.5?-1:1;
-        double dot=diff.cross(normal).normalize().dot(yawPitchNormal);return new Vec3(pitch,yaw,Math.acos(Mth.clamp(dot,-1,1))*sign);
+        double dot=diff.cross(normal).normalize().dot(yawPitchNormal);return new Vec3(pitch,yaw,Math.acos(Math.clamp(dot,-1,1))*sign);
     }
     @Override public void submit(State state,PoseStack pose,SubmitNodeCollector collector,CameraRenderState camera){for(var piece:state.pieces){pose.pushPose();pose.mulPose(piece.transform());piece.model().submit(pose,collector,piece.light(),OverlayTexture.NO_OVERLAY,0);pose.popPose();}}
     @Override public boolean shouldRenderOffScreen(){return true;}

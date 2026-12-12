@@ -25,20 +25,21 @@ public final class SchematicannonScreen extends AbstractContainerScreen<Schemati
         missing=button(111,111,AllIcons.I_SKIP_MISSING,"gui.schematicannon.option.skipMissing",()->send(20));entities=button(135,111,AllIcons.I_SKIP_BLOCK_ENTITIES,"gui.schematicannon.option.skipBlockEntities",()->send(21));settings.add(missing);settings.add(entities);updateButtons();
     }
     private void send(int option){minecraft.gameMode.handleInventoryButtonClick(menu.containerId,option);}
-    private void updateButtons(){for(var setting:settings)setting.visible=show;var be=menu.owner;for(int i=0;i<3;i++){states[i].selected=be.state.ordinal()==i;states[i].active=be.state.ordinal()!=i&&(i!=1||be.state==SchematicannonBlockEntity.State.RUNNING);}for(int i=0;i<4;i++)replace[i].selected=be.replaceMode==i;missing.selected=be.skipMissing;entities.selected=!be.replaceBlockEntities;}
+    private void updateButtons(){for(var setting:settings)setting.setVisible(show);var be=menu.owner;for(int i=0;i<3;i++){states[i].selected=be.state.ordinal()==i;states[i].active=be.state.ordinal()!=i&&(i!=1||be.state==SchematicannonBlockEntity.State.RUNNING);}for(int i=0;i<4;i++)replace[i].selected=be.replaceMode==i;missing.selected=be.skipMissing;entities.selected=!be.replaceBlockEntities;}
     @Override protected void containerTick(){super.containerTick();updateButtons();}
-    @Override public void extractBackground(GuiGraphicsExtractor gui,int mouseX,int mouseY,float partial){
-        super.extractBackground(gui,mouseX,mouseY,partial);AllGuiTextures.SCHEMATICANNON_TOP.render(gui,leftPos,topPos);AllGuiTextures.SCHEMATICANNON_BOTTOM.render(gui,leftPos,topPos+42);AllGuiTextures.PLAYER_INVENTORY.render(gui,leftPos+29,topPos+143);
+    @Override public void extractBackground(GuiGraphicsExtractor gui){
+        super.extractBackground(gui);AllGuiTextures.SCHEMATICANNON_TOP.render(gui,leftPos,topPos);AllGuiTextures.SCHEMATICANNON_BOTTOM.render(gui,leftPos,topPos+42);AllGuiTextures.PLAYER_INVENTORY.render(gui,leftPos+29,topPos+143);
         var be=menu.owner;if(be.hasCreativeCrate)AllGuiTextures.SCHEMATICANNON_FUEL_CREATIVE.render(gui,leftPos+36,topPos+19);else AllGuiTextures.SCHEMATICANNON_FUEL.cropped(gui,leftPos+36,topPos+19,(int)(47*Math.clamp(be.remainingFuel/(float)Math.max(1,be.getShotsPerGunpowder()),0,1)),16);
         AllGuiTextures.SCHEMATICANNON_CHECKLIST_PROGRESS.cropped(gui,leftPos+154,topPos+20,(int)(16*be.bookPrintingProgress),14);AllGuiTextures.SCHEMATICANNON_PROGRESS.cropped(gui,leftPos+44,topPos+64,(int)(114*be.schematicProgress),16);
         if(be.missingItem!=null&&!be.missingItem.isEmpty())gui.item(be.missingItem,leftPos+128,topPos+49);
     }
-    @Override protected void extractLabels(GuiGraphicsExtractor gui,int mouseX,int mouseY){gui.text(font,title,(205-font.width(title))/2,4,0xFF505050,false);var text=Component.translatable("create.schematicannon.status."+menu.owner.statusMsg);gui.text(font,text,103-font.width(text)/2,53,0xFFDDEEFF,false);gui.text(font,playerInventoryTitle,37,149,0xFF404040,false);}
-    @Override protected void extractTooltip(GuiGraphicsExtractor gui,int x,int y){
-        var be=menu.owner;
+    @Override protected void extractLabels(GuiGraphicsExtractor gui){gui.text(font,title,(205-font.width(title))/2,4,0xFF505050,false);var text=Component.translatable("create.schematicannon.status."+menu.owner.statusMsg);gui.text(font,text,103-font.width(text)/2,53,0xFFDDEEFF,false);gui.text(font,playerInventoryTitle,37,149,0xFF404040,false);}
+    @Override public void extractRenderState(GuiGraphicsExtractor gui){super.extractRenderState(gui);extractCustomTooltips(gui);}
+    /** Names the empty input slots, and keeps the fuel and missing item tooltips of the old hook. */
+    private void extractCustomTooltips(GuiGraphicsExtractor gui){
+        int x=gui.mouseX(),y=gui.mouseY();var be=menu.owner;
         if(isHovering(36,19,47,16,x,y)){long backup=(long)be.remainingFuel+(long)be.inventory.getItem(4).getCount()*be.getShotsPerGunpowder();gui.setComponentTooltipForNextFrame(font,List.of(Component.translatable("create.gui.schematicannon.gunpowderLevel",be.hasCreativeCrate?100:(int)(100*Math.clamp(be.remainingFuel/(float)Math.max(1,be.getShotsPerGunpowder()),0,1))),Component.translatable("create.gui.schematicannon.shotsRemaining",be.remainingFuel),Component.translatable("create.gui.schematicannon.shotsRemainingWithBackup",backup)),x,y);return;}
         if(be.missingItem!=null&&isHovering(128,49,16,16,x,y)){gui.setTooltipForNextFrame(font,be.missingItem,x,y);return;}
-        if(hoveredSlot!=null&&!hoveredSlot.hasItem()){var name=switch(hoveredSlot.index){case 0->"schematic";case 2->"listPrinter";case 4->"gunpowder";default->null;};if(name!=null){gui.setTooltipForNextFrame(Component.translatable("create.gui.schematicannon.slot."+name),x,y);return;}}
-        super.extractTooltip(gui,x,y);
+        var hovered=getHoveredSlot();if(hovered!=null&&!hovered.slot().hasItem()){var name=switch(hovered.slot().index){case 0->"schematic";case 2->"listPrinter";case 4->"gunpowder";default->null;};if(name!=null){gui.setTooltipForNextFrame(Component.translatable("create.gui.schematicannon.slot."+name),x,y);}}
     }
 }

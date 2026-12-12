@@ -22,8 +22,8 @@ public class ScheduleWidget extends AbstractWidget {
     }
 
     @Override
-    protected void extractWidgetRenderState(GuiGraphicsExtractor gui, int mouseX, int mouseY, float partial) {
-        if (!toolTip.isEmpty() && isHoveredOrFocused()) {
+    protected void extractWidgetRenderState(GuiGraphicsExtractor gui) {int mouseX=gui.mouseX(),mouseY=gui.mouseY();
+        if (!toolTip.isEmpty() && (isHovered() || isFocused())) {
             int x = lockedTooltipX == Integer.MIN_VALUE ? mouseX : getX() + lockedTooltipX;
             int y = lockedTooltipY == Integer.MIN_VALUE ? mouseY : getY() + lockedTooltipY;
             gui.setTooltipForNextFrame(Minecraft.getInstance().font, toolTip, Optional.empty(), x, y);

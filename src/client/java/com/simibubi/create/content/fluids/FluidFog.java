@@ -11,7 +11,7 @@ public final class FluidFog {
     public static void apply(Camera camera,ClientLevel level,FogData data){
         if(!camera.isInitialized())return;
         var pos=camera.blockPosition();var fluid=level.getFluidState(pos);
-        boolean honey=fluid.getType().isSame(AllFluids.HONEY),chocolate=fluid.getType().isSame(AllFluids.CHOCOLATE);
+        boolean honey=com.simibubi.create.content.fluids.CreateFlowingFluid.isSame(fluid.getType(),AllFluids.HONEY),chocolate=com.simibubi.create.content.fluids.CreateFlowingFluid.isSame(fluid.getType(),AllFluids.CHOCOLATE);
         if((!honey&&!chocolate)||camera.position().y>=pos.getY()+fluid.getHeight(level,pos))return;
         int color=honey?0xEAAE2F:0x622020;float distance=(honey?12:3)*(honey?com.simibubi.create.infrastructure.config.AllConfigs.client().honeyTransparencyMultiplier.getF():com.simibubi.create.infrastructure.config.AllConfigs.client().chocolateTransparencyMultiplier.getF());
         data.color.set(((color>>16)&255)/255f,((color>>8)&255)/255f,(color&255)/255f,1);

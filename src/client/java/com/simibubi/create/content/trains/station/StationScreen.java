@@ -198,7 +198,7 @@ public final class StationScreen extends Screen {
   }
 
   @Override
-  public void extractRenderState(GuiGraphicsExtractor gui, int mouseX, int mouseY, float partial) {
+  public void extractRenderState(GuiGraphicsExtractor gui){int mouseX=gui.mouseX();int mouseY=gui.mouseY();float partial=gui.partialTicks();
     gui.fill(0, 0, width, height, 0x80101010);
     gui.fill(left, top, left + 270, top + 186, 0xF03E3831);
     gui.centeredText(font, title, left + 135, top + 10, 0xFFF0D9B5);
@@ -220,6 +220,6 @@ public final class StationScreen extends Screen {
           left + 135,
           top + 176,
           0xFFFFB3A9);
-    super.extractRenderState(gui, mouseX, mouseY, partial);
+    super.extractRenderState(gui);
   }
 }

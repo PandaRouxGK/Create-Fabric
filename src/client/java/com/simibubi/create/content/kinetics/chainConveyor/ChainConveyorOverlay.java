@@ -93,7 +93,7 @@ public final class ChainConveyorOverlay {
         LevelExtractionEvents.END_EXTRACTION.register(context->{var frame=extract(Minecraft.getInstance());FRAMES.put(context.levelState(),frame);latest=frame;});
         LevelRenderEvents.COLLECT_SUBMITS.register(context->{var frame=FRAMES.get(context.levelState());if(frame!=null)frame.primitives.submit(context.submitNodeCollector(),context.levelState().cameraRenderState,false);});
         LevelRenderEvents.BEFORE_BLOCK_OUTLINE.register((context,outline)->{var frame=FRAMES.get(context.levelState());return frame==null||frame.anchor==null;});
-        HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT,Create.asResource("chain_requirements"),(gui,delta)->{var frame=latest;if(frame!=null&&frame.cost>0){var client=Minecraft.getInstance();int x=gui.guiWidth()/2-18,y=gui.guiHeight()-70;gui.item(new ItemStack(Items.IRON_CHAIN),x,y);gui.text(client.font,Integer.toString(frame.cost),x+20,y+4,frame.valid?0xFF95CD41:0xFFEA5C2B,false);}});
+        HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT,Create.asResource("chain_requirements"),gui->{var frame=latest;if(frame!=null&&frame.cost>0){var client=Minecraft.getInstance();int x=gui.guiWidth()/2-18,y=gui.guiHeight()-70;gui.item(new ItemStack(Items.IRON_CHAIN),x,y);gui.text(client.font,Integer.toString(frame.cost),x+20,y+4,frame.valid?0xFF95CD41:0xFFEA5C2B,false);}});
     }
     private ChainConveyorOverlay(){}
 }

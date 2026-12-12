@@ -529,7 +529,7 @@ public class PipeScenes {
 		scene.idle(90);
 
 		FluidStack chocolate = FluidSceneTransactions.stack(FluidSceneTransactions.still(AllFluids.CHOCOLATE), 1000);
-		ItemStack bucket = new ItemStack(AllFluids.CHOCOLATE.getBucket());
+		ItemStack bucket = new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(AllFluids.CHOCOLATE.getBucket()));
 		ItemStack milkBucket = new ItemStack(Items.MILK_BUCKET);
 		scene.overlay().showControls(filterVec, Pointing.DOWN, 80).rightClick()
 			.withItem(bucket);

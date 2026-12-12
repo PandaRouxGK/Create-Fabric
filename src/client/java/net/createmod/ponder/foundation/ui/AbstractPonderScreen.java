@@ -54,7 +54,10 @@ public abstract class AbstractPonderScreen extends Screen {
     }
     @Override public void tick() { super.tick(); arrowAnimation.tickChaser(); transition.tickChaser(); }
     protected abstract void extractPonderContent(GuiGraphicsExtractor gui, int mouseX, int mouseY, float partial);
-    @Override public final void extractRenderState(GuiGraphicsExtractor gui, int mouseX, int mouseY, float partial) {
+    @Override public final void extractRenderState(GuiGraphicsExtractor gui) {
+        extractRenderState(gui, gui.mouseX(), gui.mouseY(), gui.partialTicks());
+    }
+    public void extractRenderState(GuiGraphicsExtractor gui, int mouseX, int mouseY, float partial) {
         boolean previousCapture = PonderNavigationRenderer.isRenderingPrevious();
         if (!previousCapture) gui.fillGradient(0, 0, width, height, 0xF00E0E20, 0xF0000000);
         gui.pose().pushMatrix();
@@ -87,7 +90,7 @@ public abstract class AbstractPonderScreen extends Screen {
                 if (arrowAnimation.settled()) { arrowAnimation.setValue(1); arrowAnimation.setValue(1); }
             }
         }
-        super.extractRenderState(gui, mouseX, mouseY, partial);
+        super.extractRenderState(gui);
     }
     protected void background(GuiGraphicsExtractor gui) {
         gui.centeredText(font, title, width / 2, 17, 0xFFFFEEDD);

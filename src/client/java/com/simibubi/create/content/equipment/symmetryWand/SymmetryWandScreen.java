@@ -31,6 +31,6 @@ public class SymmetryWandScreen extends Screen {
     @Override public void onClose(){send();super.onClose();}
     @Override public void removed(){send();super.removed();}
     @Override public void tick(){if(minecraft.player==null||minecraft.player.getItemInHand(hand)!=owner)minecraft.gui.setScreen(null);}
-    @Override public void extractRenderState(GuiGraphicsExtractor graphics,int mouseX,int mouseY,float partial){AllGuiTextures.WAND_OF_SYMMETRY.render(graphics,left,top);graphics.text(font,title,left+(188-font.width(title))/2,top+4,0xFF592424,false);SymmetryWandPortrait.extract(graphics,mirror,left+26,top+39);graphics.pose().pushMatrix();graphics.pose().translate(left+160,top+62);graphics.pose().scale(2,2);graphics.item(owner,0,0);graphics.pose().popMatrix();super.extractRenderState(graphics,mouseX,mouseY,partial);}
+    @Override public void extractRenderState(GuiGraphicsExtractor graphics){int mouseX=graphics.mouseX(),mouseY=graphics.mouseY();AllGuiTextures.WAND_OF_SYMMETRY.render(graphics,left,top);graphics.text(font,title,left+(188-font.width(title))/2,top+4,0xFF592424,false);SymmetryWandPortrait.extract(graphics,mirror,left+26,top+39);graphics.pose().pushMatrix();graphics.pose().translate(left+160,top+62);graphics.pose().scale(2,2);graphics.item(owner,0,0);graphics.pose().popMatrix();super.extractRenderState(graphics);}
     @Override public boolean isPauseScreen(){return false;}
 }

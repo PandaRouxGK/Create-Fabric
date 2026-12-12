@@ -24,7 +24,7 @@ public final class ChassisSettingsClient {
         ClientPlayNetworking.registerGlobalReceiver(ChassisSettings.RangeLimit.TYPE,(packet,context)->{ChassisSettings.installClientMaximum(packet.maximum());});
         ChassisSettings.CLIENT_START=(pos,side)->{if(held==null){held=pos;face=side;ticks=0;}};
         ClientTickEvents.END_CLIENT_TICK.register(client->{if(held==null)return;if(client.gui.screen()!=null||!client.options.keyUse.isDown()||!targeted(client,held)||((BlockHitResult)client.hitResult).getDirection()!=face){held=null;return;}if(ticks++<5)return;var pos=held;held=null;client.gui.setScreen(new RangeScreen(pos,((ChassisBlockEntity)client.level.getBlockEntity(pos)).getRange()));});
-        HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT,Create.asResource("chassis_range"),(graphics,delta)->{
+        HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT,Create.asResource("chassis_range"),graphics->{
             var client=Minecraft.getInstance();if(client.gui.hud.isHidden()||client.gui.screen()!=null||!(client.hitResult instanceof BlockHitResult hit)||!targeted(client,hit.getBlockPos()))return;
             var chassis=(ChassisBlockEntity)client.level.getBlockEntity(hit.getBlockPos());var label=Component.translatable(chassis.getBlockState().getBlock() instanceof RadialChassisBlock?"create.contraptions.chassis.radius":"create.contraptions.chassis.range");graphics.centeredText(client.font,label.append(": "+chassis.getRange()),graphics.guiWidth()/2,graphics.guiHeight()-88,0xFFFBDC7D);graphics.centeredText(client.font,Component.translatable("create.gui.value_settings.hold_to_edit"),graphics.guiWidth()/2,graphics.guiHeight()-76,0xFFFFFFFF);
         });
@@ -51,7 +51,7 @@ public final class ChassisSettingsClient {
         public void save(){ClientPlayNetworking.send(new ChassisSettings.SetRange(pos,selected,com.simibubi.create.AllKeys.ctrlDown()));onClose();}
         @Override public void onClose(){ChassisRangeDisplay.clear();super.onClose();}
         @Override public boolean isPauseScreen(){return false;}
-        @Override public void extractRenderState(GuiGraphicsExtractor graphics,int mouseX,int mouseY,float partial){
+        @Override public void extractRenderState(GuiGraphicsExtractor graphics){int mouseX=graphics.mouseX(),mouseY=graphics.mouseY();
             graphics.fillGradient(0,0,width,height,0x50101010,0x50101010);graphics.fill(left-20,top-38,left+barWidth+20,top+48,0xEE302D36);graphics.centeredText(font,title,width/2,top-32,0xFFEDEDED);graphics.fill(left,top-2,left+barWidth,top+3,0xFF887A62);
             int maximum=ChassisSettings.maximumForCurrentSide();long step=Math.max(1L,((long)maximum-1)/Math.max(1,barWidth));for(long value=1;value<=maximum;value+=step){var p=coordinate((int)value);graphics.fill((int)p.x,top-4,(int)p.x+1,top+5,0xFFE7D7BA);}
             var cursor=coordinate(selected);graphics.fill((int)cursor.x-4,top-7,(int)cursor.x+5,top+8,0xFFFBDC7D);graphics.centeredText(font,Component.translatable("create.contraptions.chassis.distance").append(": "+selected),width/2,top+12,0xFFFBDC7D);graphics.centeredText(font,Component.translatable("create.gui.value_settings.release_to_confirm",Component.keybind("key.use")),width/2,top+28,0xFFEDEDED);

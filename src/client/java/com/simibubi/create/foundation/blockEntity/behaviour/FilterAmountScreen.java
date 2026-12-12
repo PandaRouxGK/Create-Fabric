@@ -56,14 +56,14 @@ public final class FilterAmountScreen extends Screen {
     @Override public boolean mouseScrolled(double x,double y,double dx,double dy){shift=minecraft.hasShiftDown();closestValue(x,y,shift);column=Math.clamp(column+(int)Math.signum(dy)*(shift?step():1),1,maximum);warp(getCoordinateOfValue(row,column));return true;}
     public void saveAndClose(double x,double y){int value=closestValue(x,y,shift);ClientPlayNetworking.send(new FilteringSettings.SetFilter(pos,face,hand,Math.max(1,Math.abs(value)),row==0));onClose();}
     @Override public boolean isPauseScreen(){return false;}
-    private static void blit(GuiGraphicsExtractor graphics,int x,int y,int w,int h,float u,float v,int sourceW,int sourceH){graphics.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED,TEXTURE,x,y,u,v,w,h,sourceW,sourceH,256,256);}
+    private static void blit(GuiGraphicsExtractor graphics,int x,int y,int w,int h,float u,float v,int sourceW,int sourceH){graphics.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED,TEXTURE,x,y,u,v,w,h,sourceW,sourceH,256,256);}
     private static void crop(GuiGraphicsExtractor graphics,int x,int y,int w,int h,int u,int v){if(w>0&&h>0)blit(graphics,x,y,w,h,u,v,w,h);}
     private static void stretch(GuiGraphicsExtractor graphics,int x,int y,int w,int h,int u,int v,int sourceW,int sourceH){if(w>0&&h>0)blit(graphics,x,y,w,h,u,v,sourceW,sourceH);}
     private static void frame(GuiGraphicsExtractor graphics,int x,int y,int w,int h){
         crop(graphics,x,y,4,4,65,9);crop(graphics,x+w-4,y,4,4,70,9);crop(graphics,x,y+h-4,4,4,65,19);crop(graphics,x+w-4,y+h-4,4,4,70,19);
         stretch(graphics,x,y+4,3,h-8,65,14,3,4);stretch(graphics,x+w-3,y+4,3,h-8,71,14,3,4);crop(graphics,x+4,y,w-8,3,0,24);crop(graphics,x+4,y+h-3,w-8,3,0,27);
     }
-    @Override public void extractRenderState(GuiGraphicsExtractor graphics,int mouseX,int mouseY,float partial){
+    @Override public void extractRenderState(GuiGraphicsExtractor graphics){int mouseX=graphics.mouseX(),mouseY=graphics.mouseY();float partial=net.minecraft.client.Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false);
         graphics.fillGradient(0,0,width,height,0x50101010,0x50101010);
         var tip=GoggleTooltip.translate("gui.value_settings.release_to_confirm",Component.keybind("key.use"));int boardWidth=labelWidth+14+barWidth+10,bgWidth=Math.max(boardWidth+13,Math.max(font.width(title),font.width(tip))+10),bgX=left-11-(bgWidth-boardWidth-13)/2;
         int reveal=(int)(bgWidth*Math.clamp((ticksOpen+partial)/4,0,1));stretch(graphics,bgX+(bgWidth-reveal)/2,top-17,reveal,price?44:55,80,9,1,1);

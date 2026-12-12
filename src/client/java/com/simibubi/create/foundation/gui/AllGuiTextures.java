@@ -1,8 +1,9 @@
 package com.simibubi.create.foundation.gui;
 
+import net.minecraft.client.gui.GuiPipeline;
 import com.simibubi.create.Create;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.resources.Identifier;
 
 /** Original source GUI atlas segments submitted through the native GUI extraction pipeline. */
@@ -269,7 +270,7 @@ public enum AllGuiTextures {
     public Identifier getLocation(){return location;}
     public int getStartX(){return startX;}public int getStartY(){return startY;}public int getWidth(){return width;}public int getHeight(){return height;}
     public void render(GuiGraphicsExtractor gui,int x,int y){render(gui,x,y,0xFFFFFFFF);}
-    public void render(GuiGraphicsExtractor gui,int x,int y,int color){gui.blit(RenderPipelines.GUI_TEXTURED,location,x,y,startX,startY,width,height,atlasWidth,atlasHeight,color);}
-    public void cropped(GuiGraphicsExtractor gui,int x,int y,int drawWidth,int drawHeight){int w=Math.clamp(drawWidth,0,width),h=Math.clamp(drawHeight,0,height);if(w>0&&h>0)gui.blit(RenderPipelines.GUI_TEXTURED,location,x,y,startX,startY,w,h,atlasWidth,atlasHeight);}
-    public void stretched(GuiGraphicsExtractor gui,int x,int y,int width,int height,int color){gui.blit(RenderPipelines.GUI_TEXTURED,location,x,y,startX,startY,width,height,this.width,this.height,atlasWidth,atlasHeight,color);}
+    public void render(GuiGraphicsExtractor gui,int x,int y,int color){gui.blit(GuiPipeline.TEXTURED,location,x,y,startX,startY,width,height,atlasWidth,atlasHeight,color);}
+    public void cropped(GuiGraphicsExtractor gui,int x,int y,int drawWidth,int drawHeight){int w=Math.clamp(drawWidth,0,width),h=Math.clamp(drawHeight,0,height);if(w>0&&h>0)gui.blit(GuiPipeline.TEXTURED,location,x,y,startX,startY,w,h,atlasWidth,atlasHeight);}
+    public void stretched(GuiGraphicsExtractor gui,int x,int y,int width,int height,int color){gui.blit(GuiPipeline.TEXTURED,location,x,y,startX,startY,width,height,this.width,this.height,atlasWidth,atlasHeight,color);}
 }

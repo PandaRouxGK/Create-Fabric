@@ -19,7 +19,7 @@ public final class FilteringSettingsClient {
     public static void register(){
         FilteringSettings.CLIENT_START=(pos,face,hand)->{if(heldPos==null){heldPos=pos;heldFace=face;heldHand=hand;heldTicks=0;}};
         ClientTickEvents.END_CLIENT_TICK.register(FilteringSettingsClient::tick);
-        HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT,com.simibubi.create.Create.asResource("filter_settings"),(graphics,delta)->{
+        HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT,com.simibubi.create.Create.asResource("filter_settings"),graphics->{
             var client=Minecraft.getInstance();if(client.player==null||client.level==null||client.gui.screen()!=null||client.gui.hud.isHidden()||!client.player.mayBuild()||client.player.isSpectator()||!(client.hitResult instanceof BlockHitResult hit)||!FilteringSettings.testHit(client.level,client.level.getBlockState(hit.getBlockPos()),hit.getBlockPos(),hit))return;
             if(com.simibubi.create.foundation.blockEntity.behaviour.filtering.FilteringRenderer.coversNativeHud(client,hit))return;
             var filtering=FilteringSettings.resolve(client.level,hit.getBlockPos());if(filtering==null||!filtering.mayInteract(client.player))return;int y=graphics.guiHeight()-88;

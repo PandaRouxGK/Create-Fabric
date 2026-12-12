@@ -19,7 +19,7 @@ public final class EquipmentClient {
         EquipmentConfig.CURRENT_VALUES=()->Minecraft.getInstance().isSameThread()?EquipmentConfig.client():EquipmentConfig.server();
         GlobalRegistryAccess.CLIENT_REGISTRIES=()->{var level=Minecraft.getInstance().level;return level==null?null:level.registryAccess();};
         BacktankUtil.CLIENT_PLAYER=()->Minecraft.getInstance().player;PotatoCannonItem.CLIENT_PLAYER=()->Minecraft.getInstance().player;PotatoCannonItem.DONT_ANIMATE=POTATO_CANNON::dontAnimateItem;
-        ExtendoGripItemRenderer.INSTANCE.register("extendo_grip");PotatoCannonItemRenderer.INSTANCE.register("potato_cannon");EntityRenderers.register(AllEntityTypes.POTATO_PROJECTILE,PotatoProjectileRenderer::new);
+        ExtendoGripItemRenderer.INSTANCE.register("extendo_grip");PotatoCannonItemRenderer.INSTANCE.register("potato_cannon");com.simibubi.create.CreateClient.entityRenderer(AllEntityTypes.POTATO_PROJECTILE,PotatoProjectileRenderer::new);
         ClientTickEvents.END_CLIENT_TICK.register(client->{if(client.level!=null&&!client.isPaused()){ExtendoGripRenderHandler.tick();POTATO_CANNON.tick();}});
         ClientPlayNetworking.registerGlobalReceiver(EquipmentConfigPacket.TYPE,(packet,context)->EquipmentConfig.installClient(packet.values()));
         ClientPlayNetworking.registerGlobalReceiver(PotatoCannonPacket.TYPE,(packet,context)->{var client=context.client();var camera=client.getCameraEntity();if(camera==null||camera.position().distanceTo(packet.location)>100)return;POTATO_CANNON.beforeShoot(packet.pitch,packet.location,packet.motion,packet.item);if(packet.self)POTATO_CANNON.shoot(packet.hand,packet.location);else POTATO_CANNON.playSound(packet.hand,packet.location);});

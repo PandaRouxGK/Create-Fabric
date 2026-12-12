@@ -24,7 +24,7 @@ public record ChromaticCompoundColor(int layer) implements ItemTintSource {
     private static int ticks;
 
     public static void register(){
-        ItemTintSources.ID_MAPPER.put(Create.asResource("chromatic_compound"),MAP_CODEC);
+        com.simibubi.create.foundation.render.ClientModelRegistries.itemTintSource(Create.asResource("chromatic_compound"),MAP_CODEC);
         ClientTickEvents.START_CLIENT_TICK.register(client->{ensureLevel(client);if(!client.isPaused())ticks=(ticks+1)%CLOCK_PERIOD;});
         ClientPlayNetworking.registerGlobalReceiver(LegacyConfigPacket.TYPE,(packet,context)->
             AllConfigs.server().recipes.installClient(packet.settings()));

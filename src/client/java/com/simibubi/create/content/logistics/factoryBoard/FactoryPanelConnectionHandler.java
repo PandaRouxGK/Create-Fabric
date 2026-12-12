@@ -33,7 +33,7 @@ public final class FactoryPanelConnectionHandler {
             from=null;return InteractionResult.SUCCESS;
         });
         ClientTickEvents.END_CLIENT_TICK.register(client->{if(from!=null&&(client.level==null||client.player==null||FactoryPanelBehaviour.at(client.level,from)==null||!from.pos().closerThan(client.player.blockPosition(),16)))from=null;});
-        HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT,Create.asResource("factory_panel_connections"),(graphics,delta)->{if(from!=null){var client=Minecraft.getInstance();graphics.centeredText(client.font,Component.translatable(relocate?"create.factory_panel.click_to_relocate":"create.factory_panel.click_second_panel"),graphics.guiWidth()/2,graphics.guiHeight()-70,0xFFFBDC7D);}});
+        HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT,Create.asResource("factory_panel_connections"),graphics->{if(from!=null){var client=Minecraft.getInstance();graphics.centeredText(client.font,Component.translatable(relocate?"create.factory_panel.click_to_relocate":"create.factory_panel.click_second_panel"),graphics.guiWidth()/2,graphics.guiHeight()-70,0xFFFBDC7D);}});
     }
     private FactoryPanelConnectionHandler() {}
 }

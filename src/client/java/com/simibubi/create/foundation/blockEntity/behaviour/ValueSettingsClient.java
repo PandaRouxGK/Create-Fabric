@@ -79,7 +79,7 @@ public class ValueSettingsClient {
         if(hoverWarmup<6){hoverWarmup+=2;return;}hoverWarmup++;
         hoverTicks=hoverTicks==0?11:Math.max(hoverTicks,6);lastHoverTip=tip;
     }
-    public void render(GuiGraphicsExtractor gui,DeltaTracker delta){
+    public void render(GuiGraphicsExtractor gui){var delta=net.minecraft.client.Minecraft.getInstance().getDeltaTracker();
         if(mc.level==null||mc.gui.screen()!=null||mc.gui.hud.isHidden()||!ValueSettingsInputHandler.canInteract(mc.player)||hoverTicks==0||lastHoverTip==null)return;
         int x=gui.guiWidth()/2,y=gui.guiHeight()-75-lastHoverTip.size()*12;
         float alpha=hoverTicks>5?(11-hoverTicks)/5f:Math.min(1,hoverTicks/5f);int a=(int)(alpha*255)<<24;
@@ -97,7 +97,7 @@ public class ValueSettingsClient {
             }
         };
         ClientTickEvents.END_CLIENT_TICK.register(client->INSTANCE.tick());
-        HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT,com.simibubi.create.Create.asResource("value_settings"),(gui,delta)->INSTANCE.render(gui,delta));
+        HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT,com.simibubi.create.Create.asResource("value_settings"),gui->INSTANCE.render(gui));
         net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents.DISCONNECT.register((handler,client)->{INSTANCE.cancelInteraction();INSTANCE.lastHoverTip=null;INSTANCE.hoverTicks=INSTANCE.hoverWarmup=0;});
     }
 }

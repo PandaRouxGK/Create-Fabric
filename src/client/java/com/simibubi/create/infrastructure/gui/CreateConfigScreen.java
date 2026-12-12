@@ -376,7 +376,7 @@ public final class CreateConfigScreen extends Screen {
         }, mouseX, mouseY, false);
     }
 
-    @Override public void extractRenderState(GuiGraphicsExtractor gui, int mouseX, int mouseY, float partialTick) {
+    @Override public void extractRenderState(GuiGraphicsExtractor gui) {int mouseX=gui.mouseX(),mouseY=gui.mouseY();
         gui.centeredText(font, title, width / 2, 8, 0xFFE4BB67);
         for (var row : visibleRows) {
             var field = row.field();
@@ -404,7 +404,7 @@ public final class CreateConfigScreen extends Screen {
         gui.text(font, fit(message.getString(), panelWidth), left, height - 59, color, false);
         if (!message.getString().isEmpty() && mouseY >= height - 61 && mouseY < height - 47)
             tooltip(gui, message, mouseX, mouseY);
-        super.extractRenderState(gui, mouseX, mouseY, partialTick);
+        super.extractRenderState(gui);
     }
 
     private record VisibleRow(Field field, int y) {}

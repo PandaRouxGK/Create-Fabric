@@ -28,8 +28,8 @@ public final class TunnelModeScreen extends Screen {
     public void save(){ClientPlayNetworking.send(new TunnelSettings.SetMode(pos,selected));onClose();}
     @Override public boolean isPauseScreen(){return false;}
     @Override public void tick(){ticks++;if(minecraft.level==null||!(minecraft.level.getBlockEntity(pos) instanceof BrassTunnelBlockEntity tunnel)||!tunnel.hasDistributionBehaviour())onClose();}
-    public static void icon(GuiGraphicsExtractor graphics,int x,int y,int mode){graphics.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED,Create.asResource("textures/gui/icons.png"),x,y,(mode+4)*16,48,16,16,256,256);}
-    @Override public void extractRenderState(GuiGraphicsExtractor graphics,int mouseX,int mouseY,float partial){
+    public static void icon(GuiGraphicsExtractor graphics,int x,int y,int mode){graphics.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED,Create.asResource("textures/gui/icons.png"),x,y,(mode+4)*16,48,16,16,256,256);}
+    @Override public void extractRenderState(GuiGraphicsExtractor graphics){int mouseX=graphics.mouseX();int mouseY=graphics.mouseY();float partial=graphics.partialTicks();
         graphics.fillGradient(0,0,width,height,0x50101010,0x50101010);graphics.fill(left-12,top-26,left+180,top+65,0xEF302725);graphics.centeredText(font,title,width/2,top-19,0xFFFBDC7D);
         for(int mode=0;mode<7;mode++){int x=left+mode*24;graphics.fill(x,top,x+23,top+24,selected==mode?0xFFC79950:0xFF655343);icon(graphics,x+4,top+4,mode);}
         graphics.centeredText(font,Component.translatable(BrassTunnelBlockEntity.SelectionMode.values()[selected].translationKey()),width/2,top+32,0xFFFFFFFF);graphics.centeredText(font,Component.translatable("create.gui.value_settings.release_to_confirm",Component.keybind("key.use")),width/2,top+49,0xFFDDDDDD);

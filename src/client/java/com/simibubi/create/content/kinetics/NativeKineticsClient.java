@@ -8,12 +8,12 @@ public final class NativeKineticsClient {
         com.simibubi.create.foundation.item.ItemTooltipModifiers.register();
         com.simibubi.create.content.kinetics.crank.ValveHandleSettingsClient.register();
         NativeKineticsCTModel.register();
-        BlockEntityRenderers.register(AllBlockEntityTypes.ENCASED_SHAFT,NativeKineticsRenderer::new);
-        BlockEntityRenderers.register(AllBlockEntityTypes.ENCASED_COGWHEEL,NativeKineticsRenderer::new);
-        BlockEntityRenderers.register(AllBlockEntityTypes.ENCASED_LARGE_COGWHEEL,NativeKineticsRenderer::new);
-        BlockEntityRenderers.register(AllBlockEntityTypes.VALVE_HANDLE,NativeKineticsRenderer::new);
-        BlockEntityRenderers.register(AllBlockEntityTypes.TURNTABLE,NativeKineticsRenderer::new);
-        BlockEntityRenderers.register(AllBlockEntityTypes.FLYWHEEL,NativeKineticsRenderer::new);
+        com.simibubi.create.CreateClient.blockEntityRenderer(AllBlockEntityTypes.ENCASED_SHAFT,NativeKineticsRenderer::new);
+        com.simibubi.create.CreateClient.blockEntityRenderer(AllBlockEntityTypes.ENCASED_COGWHEEL,NativeKineticsRenderer::new);
+        com.simibubi.create.CreateClient.blockEntityRenderer(AllBlockEntityTypes.ENCASED_LARGE_COGWHEEL,NativeKineticsRenderer::new);
+        com.simibubi.create.CreateClient.blockEntityRenderer(AllBlockEntityTypes.VALVE_HANDLE,NativeKineticsRenderer::new);
+        com.simibubi.create.CreateClient.blockEntityRenderer(AllBlockEntityTypes.TURNTABLE,NativeKineticsRenderer::new);
+        com.simibubi.create.CreateClient.blockEntityRenderer(AllBlockEntityTypes.FLYWHEEL,NativeKineticsRenderer::new);
     }
     private NativeKineticsClient() {}
 }

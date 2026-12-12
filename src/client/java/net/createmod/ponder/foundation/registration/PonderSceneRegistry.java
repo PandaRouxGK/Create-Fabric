@@ -182,7 +182,6 @@ public class PonderSceneRegistry implements SceneRegistryAccess {
     private static StructureTemplate loadSchematic(CachedSchematic data) throws IOException {
         // Templates and block-entity normalization remain private to each scene.
         // Only the decoded resource bytes/data-fix result are shared between openings.
-        StructureTemplate t = new StructureTemplate();
         CompoundTag fixed = data.fixed().copy();
         // Native NbtUtils returns AIR for an unknown palette identifier. Ponder scenes
         // must report an absent ported block instead of silently compiling a different world.
@@ -197,8 +196,7 @@ public class PonderSceneRegistry implements SceneRegistryAccess {
         var hostLevel = Minecraft.getInstance().level;
         if (hostLevel == null) throw new IOException("Ponder legacy block-entity decoding requires a current client world");
         PonderLegacyBlockEntityData.normalize(fixed, data.originalDataVersion(), hostLevel.registryAccess());
-        t.load(BuiltInRegistries.BLOCK, fixed);
-		return t;
+        return StructureTemplate.load(BuiltInRegistries.BLOCK, fixed);
 	}
 
     private static void normalizeLegacyPaletteProperties(Identifier id,CompoundTag state) throws IOException {

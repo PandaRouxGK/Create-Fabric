@@ -17,7 +17,7 @@ public final class BrassDiodeSettingsClient {
     public static void register(){
         BrassDiodeSettings.CLIENT_START=(pos,face)->{if(heldPos==null){heldPos=pos;heldFace=face;heldTicks=0;}};
         ClientTickEvents.END_CLIENT_TICK.register(BrassDiodeSettingsClient::tick);
-        HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT,Create.asResource("diode_settings"),(graphics,delta)->{
+        HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT,Create.asResource("diode_settings"),graphics->{
             var client=Minecraft.getInstance();if(client.player==null||client.level==null||client.gui.screen()!=null||client.gui.hud.isHidden()||client.player.isSpectator()||!client.player.mayBuild()||client.player.isShiftKeyDown()||!(client.hitResult instanceof BlockHitResult hit)||!BrassDiodeSettings.testHit(LoadedLevelAccess.blockState(client.level,hit.getBlockPos()),hit)||!(LoadedLevelAccess.blockEntity(client.level,hit.getBlockPos())instanceof BrassDiodeBlockEntity diode))return;
             int y=graphics.guiHeight()-88;graphics.centeredText(client.font,diode.format(diode.getMaxState()),graphics.guiWidth()/2,y,0xFFFBDC7D);graphics.centeredText(client.font,GoggleTooltip.translate("gui.value_settings.hold_to_edit"),graphics.guiWidth()/2,y+12,0xFFFFFFFF);
         });

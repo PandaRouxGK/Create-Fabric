@@ -110,7 +110,7 @@ public class SchematicHandler {
         if(client.hitResult instanceof BlockHitResult hit){var state=client.level.getBlockState(hit.getBlockPos());if(state.is(AllBlocks.SCHEMATICANNON)||state.is(AllBlocks.DEPLOYER))return false;}
         return currentTool.getTool().handleRightClick();
     }
-    public void onKeyInput(int key,boolean pressed){onKeyInput(new KeyEvent(key,0,0),pressed);}
+    public void onKeyInput(int key,boolean pressed){onKeyInput(new KeyEvent(key,0,0,false),pressed);}
     public void onKeyInput(KeyEvent key,boolean pressed){
         if(!active||selector==null||!SchematicsClient.TOOL_MENU.matches(key))return;
         updateToolMenu(pressed&&Minecraft.getInstance().gui.screen()==null);

@@ -26,11 +26,11 @@ public final class IconButton extends ScheduleWidget {
         if (callback != null) callback.run();
         return true;
     }
-    @Override protected void extractWidgetRenderState(GuiGraphicsExtractor gui, int mouseX, int mouseY, float partial) {
-        ScheduleTextures background = !active ? ScheduleTextures.BUTTON_DISABLED : isHoveredOrFocused()
+    @Override protected void extractWidgetRenderState(GuiGraphicsExtractor gui) {int mouseX=gui.mouseX(),mouseY=gui.mouseY();
+        ScheduleTextures background = !active ? ScheduleTextures.BUTTON_DISABLED : (isHovered() || isFocused())
                 ? pressed ? ScheduleTextures.BUTTON_DOWN : ScheduleTextures.BUTTON_HOVER : green ? ScheduleTextures.BUTTON_GREEN : ScheduleTextures.BUTTON;
         background.render(gui, getX(), getY());
         icon.render(gui, getX() + 1, getY() + 1);
-        super.extractWidgetRenderState(gui, mouseX, mouseY, partial);
+        super.extractWidgetRenderState(gui);
     }
 }

@@ -23,7 +23,7 @@ public final class ChainConveyorRidingHandler {
     public static void embark(ChainConveyorBlockEntity conveyor,ChainConveyorInteraction.Selection selected){
         var client=Minecraft.getInstance();if(!ChainConveyorRidingState.eligible(client.player))return;
         if(path!=null)stop(true);path=new ChainConveyorRidingState(conveyor.getBlockPos(),selected.connection(),selected.position(),conveyor.isReversed());level=client.level;session=0;age=0;lastAck=ticks;
-        client.player.sendOverlayMessage(Component.translatable("mount.onboard",client.options.keyShift.getTranslatedKeyMessage()));client.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.CHAIN_HIT,1,.5f));
+        client.player.sendOverlayMessage(Component.translatable("mount.onboard",client.options.keyShift.getTranslatedKeyMessage()));client.getSoundManager().play(SimpleSoundInstance.forUI(com.simibubi.create.foundation.utility.BlockSoundCompat.hitSound(net.minecraft.sounds.SoundEvents.CHAIN),1,.5f));
     }
     private static void update(ServerChainConveyorHandler.Update packet){
         var client=Minecraft.getInstance();if(client.level==null||client.player==null)return;
@@ -38,7 +38,7 @@ public final class ChainConveyorRidingHandler {
     public static void stop(boolean notify){
         if(path==null)return;var client=Minecraft.getInstance();if(notify&&session>0&&client.getConnection()!=null)ClientPlayNetworking.send(new ServerChainConveyorHandler.Heartbeat(session,true));
         rejectedThrough=Math.max(rejectedThrough,session);path=null;level=null;session=0;
-        if(client.player!=null)client.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.CHAIN_HIT,.75f,.35f));
+        if(client.player!=null)client.getSoundManager().play(SimpleSoundInstance.forUI(com.simibubi.create.foundation.utility.BlockSoundCompat.hitSound(net.minecraft.sounds.SoundEvents.CHAIN),.75f,.35f));
     }
     private static void tick(Minecraft client){
         ticks++;if(path==null)return;if(client.player==null||client.level!=level){stop(false);return;}if(client.isPaused())return;

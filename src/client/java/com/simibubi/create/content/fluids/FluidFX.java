@@ -49,9 +49,9 @@ public class FluidFX {
 
 	public static ParticleOptions getDrippingParticle(FluidStack fluid) {
 		ParticleOptions particle = null;
-		if (fluid.variant().getFluid().isSame(Fluids.WATER))
+		if (com.simibubi.create.content.fluids.CreateFlowingFluid.isSame(fluid.variant().getFluid(),Fluids.WATER))
 			particle = ParticleTypes.DRIPPING_WATER;
-		if (fluid.variant().getFluid().isSame(Fluids.LAVA))
+		if (com.simibubi.create.content.fluids.CreateFlowingFluid.isSame(fluid.variant().getFluid(),Fluids.LAVA))
 			particle = ParticleTypes.DRIPPING_LAVA;
 		if (particle == null)
 			particle = new FluidParticleData(AllParticleTypes.FLUID_DRIP, fluid);

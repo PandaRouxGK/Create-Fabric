@@ -27,6 +27,8 @@ public final class ClipboardClient {
         @Override public Codec<ClipboardType> valueCodec(){return ClipboardType.CODEC;}
         @Override public Type<ModelType,ClipboardType> type(){return TYPE;}
     }
+    /** The bootstrap mixin needs the type before any client init code runs. */
+    public static SelectItemModelProperty.Type<?,?> modelPropertyType(){return ModelType.TYPE;}
     private record Highlight(net.minecraft.core.BlockPos pos,VoxelShape shape){}
     private static final Map<LevelRenderState,Highlight> HIGHLIGHTS=new WeakHashMap<>();
     public static void register(){
@@ -42,9 +44,9 @@ public final class ClipboardClient {
         });
         LevelRenderEvents.COLLECT_SUBMITS.register(context->{var highlight=HIGHLIGHTS.get(context.levelState());if(highlight==null)return;var camera=context.levelState().cameraRenderState.pos;var pose=new PoseStack();pose.translate(highlight.pos.getX()-camera.x,highlight.pos.getY()-camera.y,highlight.pos.getZ()-camera.z);context.submitNodeCollector().submitShapeOutline(pose,highlight.shape,net.minecraft.client.renderer.rendertype.RenderTypes.lines(),0xFFB6D7ED,2,false);});
         LevelRenderEvents.BEFORE_BLOCK_OUTLINE.register((context,outline)->HIGHLIGHTS.get(context.levelState())==null);
-        SelectItemModelProperties.ID_MAPPER.put(ClipboardType.ID,ModelType.TYPE);
+        com.simibubi.create.foundation.render.ClientModelRegistries.itemModelProperty(ClipboardType.ID,ModelType.TYPE);
         ClipboardBlockItem.CLIENT_OPEN=(player,pos)->{var client=Minecraft.getInstance();if(player!=client.player||client.level==null)return;var components=pos==null?player.getMainHandItem().getComponents():LoadedLevelAccess.blockEntity(client.level,pos) instanceof ClipboardBlockEntity owner?owner.components():null;if(components!=null)client.gui.setScreen(new ClipboardScreen(player.getInventory().getSelectedSlot(),components,pos));};
-        HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT,Create.asResource("clipboard_copy_paste"),(gui,delta)->{
+        HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT,Create.asResource("clipboard_copy_paste"),gui->{
             var client=Minecraft.getInstance();if(client.player==null||client.level==null||client.gui.screen()!=null||client.gui.hud.isHidden()||client.player.isShiftKeyDown()||!client.player.getMainHandItem().is(AllBlocks.CLIPBOARD.asItem())||!(client.hitResult instanceof BlockHitResult hit))return;
             var be=LoadedLevelAccess.blockEntity(client.level,hit.getBlockPos());if(be==null)return;var providers=ClipboardValueSettingsHandler.cloneables(be);var values=client.player.getMainHandItem().getOrDefault(AllDataComponents.CLIPBOARD_CONTENT,ClipboardContent.EMPTY).copiedValues();
             boolean copy=be instanceof ClipboardBlockEntity,paste=false;

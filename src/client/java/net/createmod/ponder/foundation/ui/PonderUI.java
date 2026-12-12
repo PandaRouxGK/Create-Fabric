@@ -31,7 +31,6 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.client.gui.screens.inventory.tooltip.DefaultTooltipPositioner;
-import net.minecraft.client.gui.font.TextFieldHelper;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.core.BlockPos;
@@ -242,12 +241,12 @@ public final class PonderUI extends AbstractPonderScreen {
                 for (var line : font.split(instruction, Math.max(1, width / 3))) tooltip.add(ClientTooltipComponent.create(line));
             }
             // The native deferred slot can hold only one tooltip. Extract both real native tooltips now.
-            if (!tooltip.isEmpty()) gui.tooltip(font, tooltip, mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, style, itemHeader);
+            if (!tooltip.isEmpty()) gui.tooltip(font, tooltip, mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, style, 0);
             if (hoveredBlockPos != null && PonderIndex.editingModeActive() && !userViewMode) {
                 String coords = hoveredBlockPos.getX() + ", " + hoveredBlockPos.getY() + ", " + hoveredBlockPos.getZ();
                 var text = Component.literal(coords).withStyle(hoveredBlockPos.equals(copiedBlockPos) ? ChatFormatting.GREEN : ChatFormatting.GOLD);
                 gui.tooltip(font, List.of(ClientTooltipComponent.create(text.getVisualOrderText())),
-                    mouseX, mouseY - 15, DefaultTooltipPositioner.INSTANCE, null, false);
+                    mouseX, mouseY - 15, DefaultTooltipPositioner.INSTANCE, null, 0);
             }
         }
     }
@@ -276,7 +275,7 @@ public final class PonderUI extends AbstractPonderScreen {
         try {
             gui.pose().translate(right.getX() + 10, right.getY() - 6 + nextUp.getValue(partial) * 5);
             int boxWidth = Math.max(font.width(title), font.width(label)) + 5;
-            renderSpeechBox(gui, 0, 0, boxWidth, 20, right.isHoveredOrFocused(), Pointing.DOWN, false);
+            renderSpeechBox(gui, 0, 0, boxWidth, 20, (right.isHovered() || right.isFocused()), Pointing.DOWN, false);
             gui.pose().translate(0, -29);
             gui.centeredText(font, label, 0, 0, 0xFFA3A3A3);
             gui.centeredText(font, title, 0, 10, 0xFFEEEEEE);
@@ -348,7 +347,7 @@ public final class PonderUI extends AbstractPonderScreen {
                 String position = hoveredBlockPos.getX() + ", " + hoveredBlockPos.getY() + ", " + hoveredBlockPos.getZ();
                 String copied = event.button() == InputConstants.MOUSE_BUTTON_RIGHT && copiedBlockPos != null ? "util.select().fromTo(" + copiedBlockPos.getX() + ", " + copiedBlockPos.getY() + ", " + copiedBlockPos.getZ() + ", " + position + ")" :
                     (minecraft.hasShiftDown() ? "util.select().position(" : "util.grid().at(") + position + ")";
-                TextFieldHelper.setClipboardContents(minecraft, copied); copiedBlockPos = hoveredBlockPos; return true;
+                minecraft.keyboardHandler.setClipboard(copied); copiedBlockPos = hoveredBlockPos; return true;
             }
             if (!hoveredTooltipItem.isEmpty() && PonderIndex.getSceneAccess().doScenesExistForId(BuiltInRegistries.ITEM.getKey(hoveredTooltipItem.getItem()))) {
                 open(PonderUI.of(hoveredTooltipItem)); return true;

@@ -1,5 +1,6 @@
 package com.simibubi.create.content.trains;
 
+import net.minecraft.client.gui.GuiPipeline;
 import com.simibubi.create.Create;
 import com.simibubi.create.content.contraptions.actors.trainControls.*;
 import com.simibubi.create.content.redstone.link.controller.ControllerPhysicalInput;
@@ -10,7 +11,7 @@ import net.createmod.catnip.math.AngleHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.*;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
@@ -99,10 +100,11 @@ public final class TrainHUD {
   private static void widget(
       GuiGraphicsExtractor gui, int x, int y, float u, float v, int width, int height) {
     if (width > 0 && height > 0)
-      gui.blit(RenderPipelines.GUI_TEXTURED, WIDGETS, x, y, u, v, width, height, 256, 256);
+      gui.blit(GuiPipeline.TEXTURED, WIDGETS, x, y, u, v, width, height, 256, 256);
   }
 
-  public static void render(GuiGraphicsExtractor gui, DeltaTracker delta) {
+  public static void render(GuiGraphicsExtractor gui) {
+    var delta = Minecraft.getInstance().getDeltaTracker();
     var client = Minecraft.getInstance();
     var carriage = carriage();
     var front = ControlsHandler.getContraption();
@@ -116,7 +118,7 @@ public final class TrainHUD {
         || client.gui.hud.isHidden()
         || client.gameMode.isSpectator()
         || client.gui.screen() != null) return;
-    float partial = delta.getGameTimeDeltaPartialTick(false);
+    float partial = net.minecraft.client.Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false);
     int x = gui.guiWidth() / 2 - 91, y = gui.guiHeight() - 29;
     widget(gui, x - 2, y + 1, 0, 200, 186, 7);
     widget(gui, x, y, 0, 190, 182, 5);
@@ -160,7 +162,7 @@ public final class TrainHUD {
     gui.pose().pushMatrix();
     gui.pose().translate(x + 91, y - 9);
     gui.pose().scale(.925f * 1.125f);
-    gui.blit(RenderPipelines.GUI_TEXTURED, DIRECTION, -8, -8, 0, frame * 16, 16, 16, 16, 256);
+    gui.blit(GuiPipeline.TEXTURED, DIRECTION, -8, -8, 0, frame * 16, 16, 16, 16, 256);
     gui.pose().popMatrix();
   }
 

@@ -69,7 +69,7 @@ public class BasinFluidParticle extends FluidStackParticle {
 				float totalUnits = ((BasinBlockEntity) blockEntity).fluids.allTanks().stream().mapToLong(tank -> tank.getAmount()).sum() / 81f;
 				if (totalUnits < 1)
 					totalUnits = 0;
-				float fluidLevel = Mth.clamp(totalUnits / 2000, 0, 1);
+				float fluidLevel = Math.clamp(totalUnits / 2000, 0, 1);
 				y = 2 / 16f + basinPos.getY() + 12 / 16f * fluidLevel + yOffset;
 			}
 

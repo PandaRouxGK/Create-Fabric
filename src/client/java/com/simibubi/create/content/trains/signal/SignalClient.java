@@ -9,8 +9,8 @@ public final class SignalClient {
     public static void register() {
         SignalGroupClient.register();
         com.simibubi.create.content.trains.graph.SignalGroupVisualizer.register();
-        SignalModels.register(); BlockEntityRenderers.register(AllBlockEntityTypes.TRACK_SIGNAL, SignalRenderer::new);
-        MenuScreens.register(SignalMenu.TYPE, SignalScreen::new);
+        SignalModels.register(); com.simibubi.create.CreateClient.blockEntityRenderer(AllBlockEntityTypes.TRACK_SIGNAL, SignalRenderer::new);
+        com.simibubi.create.CreateClient.menuScreen(SignalMenu.TYPE, SignalScreen::new);
         ClientPlayNetworking.registerGlobalReceiver(SignalSnapshotPacket.TYPE, (packet, context) -> {
             var player = context.client().player;
             if (player != null && player.containerMenu instanceof SignalMenu menu && menu.containerId == packet.container()

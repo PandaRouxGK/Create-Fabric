@@ -57,7 +57,7 @@ public final class BasinRenderer implements BlockEntityRenderer<BasinBlockEntity
             emitter.uvUnitSquare().materialBake(model.stillMaterial(), MutableQuadView.BAKE_NORMALIZED)
                     .color(color, color, color, color).chunkLayer(model.layer());
             emitter.emit();
-            boolean lava = fluid.is(net.minecraft.tags.FluidTags.LAVA);
+            boolean lava = fluid.builtInRegistryHolder().is(net.minecraft.tags.FluidTags.LAVA);
             state.fluids.add(new FluidSurface(mesh.immutableCopy(), model.layer() == net.minecraft.client.renderer.chunk.ChunkSectionLayer.TRANSLUCENT,
                     lava ? net.minecraft.util.LightCoordsUtil.FULL_BRIGHT : state.lightCoords));
         }

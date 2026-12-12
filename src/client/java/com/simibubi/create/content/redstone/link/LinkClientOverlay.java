@@ -8,7 +8,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.phys.*;
 
 public final class LinkClientOverlay{
-    public static void register(){HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT,Create.asResource("link_frequency"),(gui,delta)->{
+    public static void register(){HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT,Create.asResource("link_frequency"),gui->{
         var client=Minecraft.getInstance();if(client.player==null||client.level==null||client.gui.hud.isHidden()||!(client.hitResult instanceof BlockHitResult hit))return;
         var link=BlockEntityBehaviour.get(client.level,hit.getBlockPos(),LinkBehaviour.TYPE);if(link==null)return;
         var local=hit.getLocation().subtract(Vec3.atLowerCornerOf(hit.getBlockPos()));

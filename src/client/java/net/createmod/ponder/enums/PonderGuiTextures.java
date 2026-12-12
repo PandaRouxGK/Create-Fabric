@@ -2,6 +2,7 @@
 // See licenses/Ponder-LICENSE.
 package net.createmod.ponder.enums;
 
+import net.minecraft.client.gui.GuiPipeline;
 import net.createmod.catnip.gui.element.ScreenElement;
 import net.createmod.catnip.theme.Color;
 import net.createmod.ponder.Ponder;
@@ -79,11 +80,11 @@ public enum PonderGuiTextures implements ScreenElement {
 
 	@Override
 	public void render(GuiGraphicsExtractor graphics, int x, int y) {
-		graphics.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED,getLocation(),x,y,startX,startY,width,height,sheetWidth,sheetHeight,0xFFFFFFFF);
+		graphics.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED,getLocation(),x,y,startX,startY,width,height,sheetWidth,sheetHeight,0xFFFFFFFF);
 	}
 
 	public void render(GuiGraphicsExtractor graphics, int x, int y, Color c) {
-		graphics.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED,getLocation(),x,y,startX,startY,width,height,sheetWidth,sheetHeight,c.getRGB());
+		graphics.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED,getLocation(),x,y,startX,startY,width,height,sheetWidth,sheetHeight,c.getRGB());
 	}
 
 	public Identifier getLocation() {

@@ -56,9 +56,10 @@ public final class PonderButton extends AbstractWidget {
         return false;
     }
     @Override protected void updateWidgetNarration(NarrationElementOutput narration) { defaultButtonNarrationText(narration); }
-    @Override protected void extractWidgetRenderState(GuiGraphicsExtractor gui, int mouseX, int mouseY, float partial) {
-        int border = active ? isHoveredOrFocused() ? 0xF0C0C0FF : 0x60C0C0FF : 0x80909090;
-        int bottom = active ? isHoveredOrFocused() ? 0xA0C0C0FF : 0x30C0C0FF : 0x20909090;
+    @Override protected void extractWidgetRenderState(GuiGraphicsExtractor gui) {
+        int mouseX = gui.mouseX(), mouseY = gui.mouseY(); float partial = gui.partialTicks();
+        int border = active ? (isHovered() || isFocused()) ? 0xF0C0C0FF : 0x60C0C0FF : 0x80909090;
+        int bottom = active ? (isHovered() || isFocused()) ? 0xA0C0C0FF : 0x30C0C0FF : 0x20909090;
         if (missingBorderTop != null) { border = missingBorderTop; bottom = missingBorderBottom; }
         float flashValue = flash.getValue(partial);
         if (flashValue > .1f) {

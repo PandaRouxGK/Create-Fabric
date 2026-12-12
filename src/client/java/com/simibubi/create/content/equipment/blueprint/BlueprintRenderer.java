@@ -34,7 +34,7 @@ public final class BlueprintRenderer extends EntityRenderer<BlueprintEntity,Blue
     private final Mesh[] sourceBodies=new Mesh[3],unshadedBodies=new Mesh[3];
 
     public BlueprintRenderer(EntityRendererProvider.Context context){super(context);itemModels=context.getItemModelResolver();}
-    public static void register(){EntityRenderers.register(AllEntityTypes.CRAFTING_BLUEPRINT,BlueprintRenderer::new);BlueprintPortrait.register();}
+    public static void register(){com.simibubi.create.CreateClient.entityRenderer(AllEntityTypes.CRAFTING_BLUEPRINT,BlueprintRenderer::new);BlueprintPortrait.register();}
 
     public record Icon(int section,boolean primary,ItemStackRenderState model,Matrix4fc transform){}
     public record Snapshot(int size,float yaw,float pitch,Mesh board,Matrix4fc boardTransform,

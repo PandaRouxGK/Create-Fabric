@@ -4,5 +4,5 @@ import net.minecraft.client.gui.screens.MenuScreens;
 
 public final class ScheduleClient {
     private ScheduleClient() {}
-    public static void register() { MenuScreens.register(ScheduleMenu.TYPE, ScheduleScreen::new); }
+    public static void register() { com.simibubi.create.CreateClient.menuScreen(ScheduleMenu.TYPE, ScheduleScreen::new); }
 }

@@ -38,7 +38,7 @@ public final class WrappedClientLevel extends ClientLevel {
         level.dimension(), level.dimensionTypeRegistration(),
         ((PonderClientPacketAccessor) client.getConnection()).ponder$chunkRadius(),
         Objects.requireNonNull(client.level, "Ponder particle client level").getServerSimulationDistance(),
-        client.levelExtractor, level.isDebug(), 0, level.getSeaLevel());
+        client.levelExtractor, level.getSeaLevel());
     this.level = level;
     refreshClock();
   }

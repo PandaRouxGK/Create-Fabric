@@ -1,8 +1,9 @@
 package com.simibubi.create.content.trains.schedule;
 
+import net.minecraft.client.gui.GuiPipeline;
 import com.simibubi.create.Create;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 
 /** Actual source atlas coordinates, not replacement text icons. */
 public enum ScheduleIcons {
@@ -10,6 +11,6 @@ public enum ScheduleIcons {
     private final int x, y;
     ScheduleIcons(int x, int y) { this.x = x * 16; this.y = y * 16; }
     public void render(GuiGraphicsExtractor gui, int x, int y) {
-        gui.blit(RenderPipelines.GUI_TEXTURED, Create.asResource("textures/gui/icons.png"), x, y, this.x, this.y, 16, 16, 256, 256);
+        gui.blit(GuiPipeline.TEXTURED, Create.asResource("textures/gui/icons.png"), x, y, this.x, this.y, 16, 16, 256, 256);
     }
 }

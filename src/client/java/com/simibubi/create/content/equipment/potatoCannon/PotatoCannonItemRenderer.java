@@ -15,7 +15,7 @@ public final class PotatoCannonItemRenderer extends EquipmentItemRenderer {
     @Override protected String modelPath(String name){return "item/potato_cannon/"+name;}
     @Override protected State extract(ItemStack stack,ItemDisplayContext display,float partial,float time){
         var state=new State();var pose=new PoseStack();draw(state,"item",pose);float angle=time*-2.5f;var player=Minecraft.getInstance().player;
-        if(player!=null){boolean main=player.getMainHandItem()==stack,off=player.getOffhandItem()==stack;if(main||off){float speed=EquipmentClient.POTATO_CANNON.getAnimation(main^(player.getMainArm()==HumanoidArm.LEFT),partial);angle+=360*Mth.clamp(speed*5,0,1);}}
+        if(player!=null){boolean main=player.getMainHandItem()==stack,off=player.getOffhandItem()==stack;if(main||off){float speed=EquipmentClient.POTATO_CANNON.getAnimation(main^(player.getMainArm()==HumanoidArm.LEFT),partial);angle+=360*Math.clamp(speed*5,0,1);}}
         pose.translate(0,.5f/16,0);pose.rotateDegrees(Axis.ZP,angle%360);pose.translate(0,-.5f/16,0);draw(state,"cog",pose);return state;
     }
 }

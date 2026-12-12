@@ -26,14 +26,15 @@ public final class SchematicTableScreen extends AbstractContainerScreen<Schemati
     @Override public boolean mouseScrolled(double x,double y,double horizontal,double vertical){return getChildAt(x,y).filter(child->child.mouseScrolled(x,y,horizontal,vertical)).isPresent()||super.mouseScrolled(x,y,horizontal,vertical);}
     @Override protected void containerTick(){
         super.containerTick();boolean finished=menu.getSlot(1).hasItem(),busy=menu.owner.isUploading||SchematicsClient.LOADER.isUploading();upload.active=selection!=null&&!busy&&!finished&&menu.getSlot(0).hasItem();
-        if(selection!=null){selection.visible=!busy&&!finished;selection.tick();if(selection.visible)selection.writingTo(label);}
+        if(selection!=null){selection.setVisible(!busy&&!finished);selection.tick();if(selection.isVisible())selection.writingTo(label);}
         if(busy)label.text=Component.literal(SchematicsClient.LOADER.uploadingFile().isEmpty()?menu.owner.uploadingSchematic:SchematicsClient.LOADER.uploadingFile());
         previous=progress;progress=finished?1:busy?progress+((menu.owner.isUploading?menu.owner.uploadingProgress:SchematicsClient.LOADER.progress())-progress)*.5f:0;
     }
-    @Override public void extractBackground(GuiGraphicsExtractor gui,int mouseX,int mouseY,float partial){
-        super.extractBackground(gui,mouseX,mouseY,partial);AllGuiTextures.SCHEMATIC_TABLE.render(gui,leftPos,topPos);AllGuiTextures.PLAYER_INVENTORY.render(gui,leftPos+20,topPos+109);
+    @Override public void extractBackground(GuiGraphicsExtractor gui){
+        float partial=gui.partialTicks();
+        super.extractBackground(gui);AllGuiTextures.SCHEMATIC_TABLE.render(gui,leftPos,topPos);AllGuiTextures.PLAYER_INVENTORY.render(gui,leftPos+20,topPos+109);
         AllGuiTextures.SCHEMATIC_TABLE_PROGRESS.cropped(gui,leftPos+70,topPos+59,(int)(84*(previous+(progress-previous)*partial)),16);
     }
-    @Override protected void extractLabels(GuiGraphicsExtractor gui,int mouseX,int mouseY){var heading=menu.owner.isUploading?Component.translatable("create.gui.schematicTable.uploading"):menu.getSlot(1).hasItem()?Component.translatable("create.gui.schematicTable.finished"):title;gui.text(font,heading,(206-font.width(heading))/2,4,0xFF505050,false);if(selection==null)gui.text(font,Component.translatable("create.gui.schematicTable.noSchematics"),54,28,0xFFD3D3D3,false);gui.text(font,playerInventoryTitle,28,115,0xFF404040,false);}
+    @Override protected void extractLabels(GuiGraphicsExtractor gui){var heading=menu.owner.isUploading?Component.translatable("create.gui.schematicTable.uploading"):menu.getSlot(1).hasItem()?Component.translatable("create.gui.schematicTable.finished"):title;gui.text(font,heading,(206-font.width(heading))/2,4,0xFF505050,false);if(selection==null)gui.text(font,Component.translatable("create.gui.schematicTable.noSchematics"),54,28,0xFFD3D3D3,false);gui.text(font,playerInventoryTitle,28,115,0xFF404040,false);}
     @Override public void removed(){SchematicsClient.LOADER.cancel(true);super.removed();}
 }

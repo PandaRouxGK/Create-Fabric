@@ -1,8 +1,9 @@
 package com.simibubi.create.content.trains.schedule;
 
+import net.minecraft.client.gui.GuiPipeline;
 import com.simibubi.create.Create;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.resources.Identifier;
 
 /** Exact source schedule/editor texture segments extracted through native GUI pipelines. */
@@ -58,9 +59,9 @@ public enum ScheduleTextures {
     public int getWidth() { return width; }
     public int getHeight() { return height; }
     public void render(GuiGraphicsExtractor gui, int x, int y) {
-        gui.blit(RenderPipelines.GUI_TEXTURED, location, x, y, startX, startY, width, height, 256, 256);
+        gui.blit(GuiPipeline.TEXTURED, location, x, y, startX, startY, width, height, 256, 256);
     }
     public void stretched(GuiGraphicsExtractor gui, int x, int y, int width, int height) {
-        gui.blit(RenderPipelines.GUI_TEXTURED, location, x, y, startX, startY, width, height, this.width, this.height, 256, 256);
+        gui.blit(GuiPipeline.TEXTURED, location, x, y, startX, startY, width, height, this.width, this.height, 256, 256);
     }
 }

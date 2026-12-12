@@ -149,8 +149,7 @@ public class ScrollInput extends ScheduleWidget {
 			if (!soundPlayed)
 				Minecraft.getInstance()
 					.getSoundManager()
-					.play(SimpleSoundInstance.forUI(AllSoundEvents.SCROLL_VALUE,
-						1.5f + 0.1f * (state - min) / (max - min)));
+					.play(SimpleSoundInstance.forUI(net.minecraft.core.Holder.direct(AllSoundEvents.SCROLL_VALUE), 1f, 1.5f + 0.1f * (state - min) / (max - min)));
 			soundPlayed = true;
 			onChanged();
 		}

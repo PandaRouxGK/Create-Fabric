@@ -1,5 +1,6 @@
 package com.simibubi.create.infrastructure.gui;
 
+import net.minecraft.client.gui.GuiPipeline;
 import com.simibubi.create.Create;
 import com.simibubi.create.infrastructure.config.AllConfigs;
 import java.util.List;
@@ -12,7 +13,7 @@ import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.PauseScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.TitleScreen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.Component;
 
@@ -26,8 +27,8 @@ public final class OpenCreateMenuButton extends Button {
         setTooltip(Tooltip.create(Component.translatable("create.menu.configure")));
     }
 
-    @Override protected void extractContents(GuiGraphicsExtractor gui, int mouseX, int mouseY, float partialTick) {
-        gui.blit(RenderPipelines.GUI_TEXTURED, Create.asResource("textures/item/goggles.png"),
+    @Override protected void extractContents(GuiGraphicsExtractor gui) {
+        gui.blit(GuiPipeline.TEXTURED, Create.asResource("textures/item/goggles.png"),
             getX() + 2, getY() + 2, 0, 0, 16, 16, 16, 16);
     }
 

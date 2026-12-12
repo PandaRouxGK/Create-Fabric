@@ -30,12 +30,13 @@ public final class SchematicIconButton extends ScheduleWidget {
         action.run();
         return true;
     }
-    @Override protected void extractWidgetRenderState(GuiGraphicsExtractor gui, int mouseX, int mouseY, float partial) {
-        var background = !active ? ScheduleTextures.BUTTON_DISABLED : isHoveredOrFocused()
+    @Override protected void extractWidgetRenderState(GuiGraphicsExtractor gui) {
+        int mouseX = gui.mouseX(), mouseY = gui.mouseY();
+        var background = !active ? ScheduleTextures.BUTTON_DISABLED : (isHovered()||isFocused())
                 ? pressed ? ScheduleTextures.BUTTON_DOWN : ScheduleTextures.BUTTON_HOVER
                 : selected ? ScheduleTextures.BUTTON_GREEN : ScheduleTextures.BUTTON;
         background.render(gui, getX(), getY());
         com.simibubi.create.foundation.gui.IconRenderer.render(icon,gui, getX() + 1, getY() + 1);
-        super.extractWidgetRenderState(gui, mouseX, mouseY, partial);
+        super.extractWidgetRenderState(gui);
     }
 }

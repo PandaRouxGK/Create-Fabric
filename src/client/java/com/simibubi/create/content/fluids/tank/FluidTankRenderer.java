@@ -48,7 +48,7 @@ public final class FluidTankRenderer implements BlockEntityRenderer<FluidTankBlo
         var model=Minecraft.getInstance().getModelManager().getFluidStateModelSet().get(fluid.defaultFluidState());
         int color=net.fabricmc.fabric.api.transfer.v1.client.fluid.FluidVariantRendering.getColor(tank.getTankInventory().getResource(),(net.minecraft.client.renderer.block.BlockAndTintGetter)tank.getLevel(),tank.getBlockPos())|0xFF000000;
         state.translucent=model.layer()==net.minecraft.client.renderer.chunk.ChunkSectionLayer.TRANSLUCENT;
-        state.fluidLight=fluid.is(net.minecraft.tags.FluidTags.LAVA)?net.minecraft.util.LightCoordsUtil.FULL_BRIGHT:state.lightCoords;
+        state.fluidLight=fluid.builtInRegistryHolder().is(net.minecraft.tags.FluidTags.LAVA)?net.minecraft.util.LightCoordsUtil.FULL_BRIGHT:state.lightCoords;
         var mesh=Renderer.get().mutableMesh(); var out=mesh.emitter();
         float min=1f/16+1f/128, max=tank.getWidth()-min, bottom=0.25f+1f/16, top=bottom+fill;
         if(net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariantAttributes.isLighterThanAir(tank.getTankInventory().getResource())){ bottom+=height-fill;top+=height-fill; }

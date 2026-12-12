@@ -93,8 +93,6 @@ public final class VirtualRenderWorld extends Level implements BlockAndTintGette
         owner.registryAccess(),
         owner.level().dimensionTypeRegistration(),
         true,
-        false,
-        0,
         0);
     this.owner = owner;
     host = owner.level();
@@ -275,13 +273,8 @@ public final class VirtualRenderWorld extends Level implements BlockAndTintGette
   }
 
   @Override
-  public Holder<Biome> getNoiseBiome(int x, int y, int z) {
+  public Holder<Biome> getUncachedBiome(int x, int y, int z) {
     return getBiome(new BlockPos(x << 2, y << 2, z << 2));
-  }
-
-  @Override
-  public Holder<Biome> getUncachedNoiseBiome(int x, int y, int z) {
-    return getNoiseBiome(x, y, z);
   }
 
   @Override
@@ -357,11 +350,6 @@ public final class VirtualRenderWorld extends Level implements BlockAndTintGette
   @Override
   public MapItemSavedData getMapData(MapId id) {
     return host.getMapData(id);
-  }
-
-  @Override
-  public String gatherChunkSourceStats() {
-    return source.gatherStats();
   }
 
   @Override

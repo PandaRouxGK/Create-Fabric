@@ -11,7 +11,7 @@ public final class TrainClient {
   public static void register() {
     TrainRelocatorClient.register();
     TrainClientRegistry.installEffects(CarriageClientEffects::forEntity);
-    net.minecraft.client.renderer.entity.EntityRenderers.register(
+    com.simibubi.create.CreateClient.entityRenderer(
         com.simibubi.create.AllEntityTypes.CARRIAGE_CONTRAPTION,
         CarriageContraptionEntityRenderer::new);
     com.simibubi.create.content.contraptions.render.ActorRenderer.REGISTRY.register(

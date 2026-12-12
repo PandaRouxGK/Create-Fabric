@@ -36,7 +36,7 @@ public final class CurvedTrackInteraction {
         if(client.gui.screen()!=null||client.player==null||!client.options.keyAttack.isDown()||!same(attacking,selected)){stop(true);return;}
         attacking=selected;send(selected,CurvedTrackDestroyPacket.Action.HOLD);ticks++;
         if(ticks%4==0&&LoadedLevelAccess.blockEntity(client.level,selected.owner()) instanceof TrackBlockEntity endpoint){
-            var state=endpoint.getBlockState();var sound=state.getSoundType();client.level.playLocalSound(net.minecraft.core.BlockPos.containing(selected.point()),sound.getHitSound(),SoundSource.BLOCKS,(sound.getVolume()+1)/8,sound.getPitch()*.5f,false);
+            var state=endpoint.getBlockState();var sound=com.simibubi.create.foundation.utility.BlockSoundCompat.of(state,client.level);client.level.playLocalSound(net.minecraft.core.BlockPos.containing(selected.point()),com.simibubi.create.foundation.utility.BlockSoundCompat.hitSound(sound),SoundSource.BLOCKS,(sound.volume()+1)/8,sound.pitch()*.5f,false);
             var point=selected.point();client.level.addParticle(new BlockParticleOption(ParticleTypes.BLOCK,state),point.x,point.y,point.z,0,0,0);client.player.swing(InteractionHand.MAIN_HAND,net.minecraft.world.item.component.SwingAnimation.DEFAULT,false);
         }
     }

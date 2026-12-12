@@ -175,8 +175,8 @@ public class CarriageSounds {
 
     volume = Math.min(volume, distanceFactor.getValue() / 800);
 
-    float pitch = Mth.clamp(speedFactor.getValue() * 2 + .25f, .75f, 1.95f) - pitchModifier;
-    //		float pitch2 = Mth.clamp(speedFactor.getValue() * 2, 0.75f, 1.25f) - pitchModifier;
+    float pitch = Math.clamp(speedFactor.getValue() * 2 + .25f, .75f, 1.95f) - pitchModifier;
+    //		float pitch2 = Math.clamp(speedFactor.getValue() * 2, 0.75f, 1.25f) - pitchModifier;
 
     minecartEsqueSound.setPitch(pitch * 1.5f);
 
@@ -233,8 +233,8 @@ public class CarriageSounds {
 
     sharedHonkSound = playIfMissing(mc, sharedHonkSound, continuousSound, true);
     sharedHonkSound.setLocation(soundLocation);
-    float fadeout = Mth.clamp((3 - train.honkTicks) / 3f, 0, 1);
-    float fadein = Mth.clamp((train.honkTicks - 17) / 3f, 0, 1);
+    float fadeout = Math.clamp((3 - train.honkTicks) / 3f, 0, 1);
+    float fadein = Math.clamp((train.honkTicks - 17) / 3f, 0, 1);
     sharedHonkSound.setVolume(1 - fadeout - fadein);
     sharedHonkSound.setPitch(honkPitch);
   }
@@ -316,8 +316,12 @@ public class CarriageSounds {
     }
 
     private final boolean repeatSubtitle;
-    private final WeighedSoundEvents weighedSoundEvents =
-        this.getOrResolve(Minecraft.getInstance().getSoundManager());
+    private final WeighedSoundEvents weighedSoundEvents = resolveWeighedSound();
+
+    private WeighedSoundEvents resolveWeighedSound() {
+      resolveAndSelectSound(Minecraft.getInstance().getSoundManager());
+      return getSoundEvent();
+    }
     private byte subtitleTimer = 0;
 
     protected LoopingSound(SoundEvent soundEvent, SoundSource source) {
@@ -340,7 +344,7 @@ public class CarriageSounds {
 
         if (subtitleTimer == 20) {
           if (weighedSoundEvents != null && getSound() != null)
-            overlay().onPlaySound(this, weighedSoundEvents, getSound().getAttenuationDistance());
+            overlay().onPlaySound(this, weighedSoundEvents, getSound().getAttenuationDistance(), true);
           subtitleTimer = 0;
         }
       }

@@ -33,8 +33,8 @@ public final class RadialWrenchMenu extends Screen {
     @Override public void tick(){ticksOpen++;if(!current())onClose();}
     private void hover(double x,double y){double dx=x-width/2d,dy=y-height/2d;if(dx*dx+dy*dy<=45*45||states.isEmpty())return;double sector=360d/states.size();double angle=Math.toDegrees(Math.atan2(dx,-dy));selectedIndex=(int)Math.floor(((angle+360+sector/2)%360)/sector);}
     private Component label(int index){String value=properties.get(index).label();return switch(value){case "Axis","Facing","Target","Vertical"->Component.translatable("create.wrench_menu.property."+value.toLowerCase(Locale.ROOT));default->Component.literal(value);};}
-    @Override public void extractBackground(GuiGraphicsExtractor gui,int mouseX,int mouseY,float partial){int alpha=(int)(Math.min(1,(ticksOpen+partial)/20f)*160);gui.fill(0,0,width,height,alpha<<24|0x101018);}
-    @Override public void extractRenderState(GuiGraphicsExtractor gui,int mouseX,int mouseY,float partial){
+    @Override public void extractBackground(GuiGraphicsExtractor gui){int mouseX=gui.mouseX(),mouseY=gui.mouseY();float partial=net.minecraft.client.Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false);int alpha=(int)(Math.min(1,(ticksOpen+partial)/20f)*160);gui.fill(0,0,width,height,alpha<<24|0x101018);}
+    @Override public void extractRenderState(GuiGraphicsExtractor gui){int mouseX=gui.mouseX(),mouseY=gui.mouseY();float partial=net.minecraft.client.Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false);
         hover(mouseX,mouseY);int cx=width/2,cy=height/2;
         RadialWrenchGeometry.ring(gui,cx,cy,50,110,states.size(),selectedIndex);
         RadialWrenchGeometry.indicator(gui,cx,cy,mouseX,mouseY);
@@ -49,7 +49,7 @@ public final class RadialWrenchMenu extends Screen {
         gui.centeredText(font,label(propertyIndex),cx,cy+3,0xFFFFFF88);
         if(propertyIndex>0){gui.centeredText(font,"↑",cx,cy-46,0xFFEEEEEE);gui.centeredText(font,label(propertyIndex-1),cx,cy-30,0xFFEEEEEE);}
         if(propertyIndex+1<properties.size()){gui.centeredText(font,label(propertyIndex+1),cx,cy+24,0xFFEEEEEE);gui.centeredText(font,"↓",cx,cy+38,0xFFEEEEEE);}
-        super.extractRenderState(gui,mouseX,mouseY,partial);
+        super.extractRenderState(gui);
     }
     private void submit(){
         if(submitted)return;submitted=true;

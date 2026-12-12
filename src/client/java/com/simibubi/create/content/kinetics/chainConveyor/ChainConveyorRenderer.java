@@ -45,7 +45,7 @@ public final class ChainConveyorRenderer implements BlockEntityRenderer<ChainCon
     public static void register() {
         for (var style : PackageStyles.STYLES) RIGGING.computeIfAbsent(style.getRiggingModel(),id -> ExtraModelKey.create());
         ModelLoadingPlugin.register(context -> RIGGING.forEach((id,key) -> context.addModel(key,SimpleUnbakedExtraModel.blockStateModel(id))));
-        BlockEntityRenderers.register(AllBlockEntityTypes.CHAIN_CONVEYOR,ChainConveyorRenderer::new);
+        com.simibubi.create.CreateClient.blockEntityRenderer(AllBlockEntityTypes.CHAIN_CONVEYOR,ChainConveyorRenderer::new);
     }
     @Override public State createRenderState() { return new State(); }
     @Override public boolean shouldRenderOffScreen() { return true; }
@@ -115,8 +115,8 @@ public final class ChainConveyorRenderer implements BlockEntityRenderer<ChainCon
         }
         var position=physics.previousPosition.lerp(physics.position,partial); var target=physics.previousTarget.lerp(physics.target,partial);
         float yaw=Mth.rotLerp(partial,physics.previousYaw,physics.yaw); var dangle=target.add(0,.5,0).subtract(position).yRot((float)Math.toRadians(-yaw));
-        float zTilt=Mth.clamp(Mth.wrapDegrees((float)Math.toDegrees(Math.atan2(-dangle.x,dangle.y)))/2,-25,25);
-        float xTilt=Mth.clamp(Mth.wrapDegrees((float)Math.toDegrees(Math.atan2(dangle.z,dangle.y)))/2,-25,25);
+        float zTilt=Math.clamp(Mth.wrapDegrees((float)Math.toDegrees(Math.atan2(-dangle.x,dangle.y)))/2,-25,25);
+        float xTilt=Math.clamp(Mth.wrapDegrees((float)Math.toDegrees(Math.atan2(dangle.z,dangle.y)))/2,-25,25);
         var model=new PartialModelRenderState(); var key=PackageRenderer.model(parcel.item); if (key==null) return; AllPartialModels.extract(key,model);
         var rig=new PartialModelRenderState(); AllPartialModels.extract(RIGGING.get(item.style.getRiggingModel()),rig);
         int light=net.minecraft.util.LightCoordsUtil.getLightCoords(conveyor.getLevel(),BlockPos.containing(position));

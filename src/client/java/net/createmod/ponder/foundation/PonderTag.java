@@ -2,6 +2,7 @@
 // See licenses/Ponder-LICENSE.
 package net.createmod.ponder.foundation;
 
+import net.minecraft.client.gui.GuiPipeline;
 import org.jetbrains.annotations.Nullable;
 
 import net.createmod.catnip.gui.element.ScreenElement;
@@ -62,7 +63,7 @@ public class PonderTag implements ScreenElement {
 
   @Override public void render(net.minecraft.client.gui.GuiGraphicsExtractor gui,int x,int y) {
     if(textureIconLocation!=null) { gui.pose().pushMatrix(); gui.pose().translate(x,y); gui.pose().scale(.25f);
-      gui.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED,textureIconLocation,0,0,0,0,64,64,64,64,0xFFFFFFFF); gui.pose().popMatrix(); }
+      gui.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED,textureIconLocation,0,0,0,0,64,64,64,64,0xFFFFFFFF); gui.pose().popMatrix(); }
     else if(!itemIcon.isEmpty()) { gui.pose().pushMatrix(); gui.pose().translate(x-2,y-2); gui.pose().scale(1.25f); gui.item(itemIcon,0,0); gui.pose().popMatrix(); }
   }
 }

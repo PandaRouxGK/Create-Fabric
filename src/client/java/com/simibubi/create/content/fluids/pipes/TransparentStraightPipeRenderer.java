@@ -47,7 +47,7 @@ public final class TransparentStraightPipeRenderer implements BlockEntityRendere
                 for(int i=0;i<4;i++)out.pos(i,p[i][0],p[i][1],p[i][2]).normal(i,face.getStepX(),face.getStepY(),face.getStepZ()).color(i,color);
                 out.uvUnitSquare().nominalFace(face).chunkLayer(model.layer()).materialBake(face.getAxis()==side.getAxis()?model.stillMaterial():model.flowingMaterial(),MutableQuadView.BAKE_NORMALIZED);out.emit();
             }
-            state.streams.add(new Stream(mesh.immutableCopy(),model.layer()==net.minecraft.client.renderer.chunk.ChunkSectionLayer.TRANSLUCENT,fluid.getFluid().is(net.minecraft.tags.FluidTags.LAVA)?net.minecraft.util.LightCoordsUtil.FULL_BRIGHT:state.lightCoords));
+            state.streams.add(new Stream(mesh.immutableCopy(),model.layer()==net.minecraft.client.renderer.chunk.ChunkSectionLayer.TRANSLUCENT,fluid.getFluid().builtInRegistryHolder().is(net.minecraft.tags.FluidTags.LAVA)?net.minecraft.util.LightCoordsUtil.FULL_BRIGHT:state.lightCoords));
         }
     }
     @Override public void submit(State state,PoseStack pose,SubmitNodeCollector collector,CameraRenderState camera){if(!state.bracket.isEmpty())state.bracket.submit(pose,collector,state.lightCoords,OverlayTexture.NO_OVERLAY,0);for(var stream:state.streams)collector.submitBlockModel(pose,ChunkSectionLayerHelper::getMovingBlockRenderType,stream.translucent(),List.of(),stream.mesh(),new int[0],stream.light(),OverlayTexture.NO_OVERLAY,0);}

@@ -78,7 +78,7 @@ public final class LinkedControllerClientHandler{
         LinkedControllerItem.CLIENT_ACTION=LinkedControllerClientHandler::action;
         LecternControllerBlockEntity.CLIENT_SESSION=LinkedControllerClientHandler::lecternState;
         ClientTickEvents.END_CLIENT_TICK.register(LinkedControllerClientHandler::tick);
-        HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT,Create.asResource("controller_bind"),(gui,delta)->{
+        HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT,Create.asResource("controller_bind"),gui->{
             var client=Minecraft.getInstance();if(MODE!=Mode.BIND||client.gui.hud.isHidden())return;
             var title=Component.translatable("create.linked_controller.bind_mode");int y=gui.guiHeight()-64;gui.text(client.font,title,(gui.guiWidth()-client.font.width(title))/2,y,0xFFFFB040,false);
             var labels=controls(client).stream().map(key->key.getTranslatedKeyMessage().getString()).toArray();

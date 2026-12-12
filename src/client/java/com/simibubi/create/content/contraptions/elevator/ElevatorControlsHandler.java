@@ -41,7 +41,7 @@ public final class ElevatorControlsHandler {
         });
         ClientPlayNetworking.registerGlobalReceiver(ElevatorContactEditPacket.Open.TYPE,(packet,context)->{var client=context.client();if(client.level!=null&&client.player!=null&&client.level.getBlockEntity(packet.pos()) instanceof ElevatorContactBlockEntity)client.gui.setScreen(new ElevatorContactScreen(packet));});
         ClientPlayConnectionEvents.DISCONNECT.register((handler,client)->{REQUESTS.clear();hovered=null;});ClientTickEvents.END_CLIENT_TICK.register(client->hovered=find(client));
-        HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT,Create.asResource("elevator_floor_selection"),(graphics,delta)->{
+        HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT,Create.asResource("elevator_floor_selection"),graphics->{
             var client=Minecraft.getInstance();var hover=hovered;if(hover==null||client.gui.hud.isHidden()||client.gui.screen()!=null||!(hover.context().temporaryData instanceof ContraptionControlsMovement.ElevatorFloorSelection selection))return;var cabin=(ElevatorContraption)hover.owner().getContraption();int color=cabin.isTargetUnreachable(selection.currentTargetY)?0xFFEA5C2B:0xFFFBDC7D;graphics.centeredText(client.font,Component.literal(selection.currentShortName+"  "+selection.currentLongName),graphics.guiWidth()/2,graphics.guiHeight()-84,color);
         });
     }

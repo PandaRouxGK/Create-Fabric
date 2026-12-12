@@ -17,7 +17,7 @@ public final class TableClothOverlayRenderer {
         ShoppingListItem.TOOLTIP_BAKE=list->list.bakeEntries(Minecraft.getInstance().level,null);
         ClientPlayNetworking.registerGlobalReceiver(ShopStockPacket.TYPE,(packet,context)->{if(context.client().level!=null&&context.client().level.getBlockEntity(packet.cloth()) instanceof TableClothBlockEntity cloth){var stock=new InventorySummary();for(var item:packet.stock())stock.add(item);cloth.clientStock=stock;}});
         ClientTickEvents.END_CLIENT_TICK.register(client->{if(client.player==null||client.level==null||client.gui.screen()!=null||++age<15)return;age=0;if(client.hitResult instanceof BlockHitResult hit&&client.level.getBlockEntity(hit.getBlockPos()) instanceof TableClothBlockEntity cloth&&cloth.isShop())ClientPlayNetworking.send(new ShopStockPacket.Query(cloth.getBlockPos()));});
-        HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT,Create.asResource("cloth_shop"),(gui,delta)->{
+        HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT,Create.asResource("cloth_shop"),gui->{
             var client=Minecraft.getInstance();if(client.player==null||client.level==null||client.gui.screen()!=null||client.gui.hud.isHidden()||client.player.isSpectator())return;
             var held=client.player.getMainHandItem();var list=ShoppingListItem.getList(held);var lines=new ArrayList<Component>();
             if(client.hitResult instanceof BlockHitResult hit&&client.level.getBlockEntity(hit.getBlockPos()) instanceof TableClothBlockEntity cloth&&cloth.isShop()&&!(cloth.priceTag.mayInteract(client.player)&&cloth.targetsPriceTag(hit))){

@@ -73,7 +73,7 @@ public class SpoutScenes {
 
 		scene.idle(20);
 		FluidStack honey = FluidSceneTransactions.stack(FluidSceneTransactions.still(AllFluids.HONEY), 1000);
-		ItemStack bucket = new ItemStack(AllFluids.HONEY.getBucket());
+		ItemStack bucket = new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(AllFluids.HONEY.getBucket()));
 		scene.overlay().showControls(util.vector().blockSurface(util.grid().at(2, 3, 2), Direction.NORTH), Pointing.RIGHT, 40)
 				.showing((graphics,iconX,iconY) -> com.simibubi.create.foundation.gui.IconRenderer.render(AllIcons.I_MTD_CLOSE,graphics,iconX,iconY))
 				.withItem(bucket);

@@ -35,12 +35,12 @@ public final class SignalScreen extends AbstractContainerScreen<SignalMenu> {
     }
     @Override public void onClose() { send(); super.onClose(); }
     @Override public void removed() { send(); super.removed(); }
-    @Override public void extractBackground(GuiGraphicsExtractor gui, int mouseX, int mouseY, float partial) {
-        super.extractBackground(gui, mouseX, mouseY, partial);
+    @Override public void extractBackground(GuiGraphicsExtractor gui) {
+        super.extractBackground(gui);
         gui.fill(leftPos, topPos, leftPos + imageWidth, topPos + imageHeight, 0xFF343D44);
         gui.fill(leftPos + 2, topPos + 2, leftPos + imageWidth - 2, topPos + 19, 0xFF24292F);
     }
-    @Override protected void extractLabels(GuiGraphicsExtractor gui, int mouseX, int mouseY) {
+    @Override protected void extractLabels(GuiGraphicsExtractor gui) {
         gui.text(font, title, 12, 6, 0xFFF4E6CD, false);
         gui.text(font, Component.translatable("create.track_signal.editor.state." + menu.opening().state().name().toLowerCase(java.util.Locale.ROOT)), 16, 61, 0xFFE4DCCB, false);
         if (menu.opening().target() != null) {

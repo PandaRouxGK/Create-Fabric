@@ -1,12 +1,13 @@
 package com.simibubi.create.content.redstone.thresholdSwitch;
 
+import net.minecraft.client.gui.GuiPipeline;
 import com.simibubi.create.Create;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.*;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.KeyEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 
@@ -26,7 +27,7 @@ public final class ThresholdSwitchScreen extends AbstractContainerScreen<Thresho
     private void clamp(boolean upperChanged){var data=menu.opening();if(data.kind()!=ThresholdSwitchBlockEntity.ThresholdType.ITEM)stacks=false;if(!data.ready())return;upper=Math.clamp(upper,data.min(),data.max());lower=Math.clamp(lower,data.min(),data.max());if(data.max()>data.min()&&upper<=lower){if(upperChanged)lower=(int)Math.max(data.min(),(long)upper-1);else upper=(int)Math.min(data.max(),(long)lower+1);if(upper<=lower){upper=data.max();lower=data.max()-1;}}}
     @Override protected void init(){
         super.init();seenRevision=menu.opening().revision();upperBox=field(91,43,true);lowerBox=field(91,68,false);
-        measure=addRenderableWidget(Button.builder(unitLabel(),button->{stacks=!stacks;changed();refreshFields();button.setMessage(unitLabel());}).bounds(leftPos+154,topPos+43,74,20).build());measure.visible=menu.opening().kind()==ThresholdSwitchBlockEntity.ThresholdType.ITEM;measure.active=menu.opening().ready();
+        measure=addRenderableWidget(Button.builder(unitLabel(),button->{stacks=!stacks;changed();refreshFields();button.setMessage(unitLabel());}).bounds(leftPos+154,topPos+43,74,20).build());measure.setVisible(menu.opening().kind()==ThresholdSwitchBlockEntity.ThresholdType.ITEM);measure.active=menu.opening().ready();
         invert=addRenderableWidget(Button.builder(invertLabel(),button->{inverted=!inverted;changed();button.setMessage(invertLabel());send();}).bounds(leftPos+14,topPos+140,186,20).build());invert.active=menu.opening().ready();
         addRenderableWidget(Button.builder(Component.literal("✓"),button->onClose()).bounds(leftPos+208,topPos+140,20,20).build());
     }
@@ -42,7 +43,8 @@ public final class ThresholdSwitchScreen extends AbstractContainerScreen<Thresho
     @Override public boolean keyPressed(KeyEvent event){if(event.isEscape())return super.keyPressed(event);if(getFocused()instanceof EditBox edit&&edit.canConsumeInput()){edit.keyPressed(event);return true;}if(event.isConfirmation()){onClose();return true;}return super.keyPressed(event);}
     @Override public void onClose(){if(pendingRevision>=0&&dirtyTicks>=0&&menu.opening().ready()){closing=true;return;}send();super.onClose();}
     @Override public void removed(){send();super.removed();}
-    @Override public void extractBackground(GuiGraphicsExtractor gui,int mouseX,int mouseY,float partial){super.extractBackground(gui,mouseX,mouseY,partial);gui.fill(leftPos,topPos,leftPos+imageWidth,topPos+imageHeight,0xFFDFD0AC);gui.fill(leftPos+5,topPos+20,leftPos+237,topPos+132,0xFFB4A78E);gui.blit(RenderPipelines.GUI_TEXTURED,Create.asResource("textures/gui/threshold_switch.png"),leftPos+5,topPos+21,0,153,24,24,256,256);gui.item(menu.opening().target(),leftPos+9,topPos+25);}
-    @Override protected void extractLabels(GuiGraphicsExtractor gui,int mouseX,int mouseY){var data=menu.opening();gui.text(font,title,(imageWidth-font.width(title))/2,6,0xFF3D3C48,false);gui.text(font,Component.translatable("create.threshold_switch.on_at"),14,48,0xFF303030,false);gui.text(font,Component.translatable("create.threshold_switch.off_at"),14,73,0xFF303030,false);if(!data.ready())gui.text(font,Component.translatable("create.threshold_switch.unavailable"),14,104,0xFF592424,false);else{gui.text(font,data.currentText(),14,100,0xFF303030,false);gui.text(font,data.minText().copy().append(" … ").append(data.maxText()),14,114,0xFF303030,false);}gui.text(font,Component.literal((data.raw()?"●":"○")+"  →  "+(data.powered()?"●":"○")),164,80,data.powered()?0xFFB01C12:0xFF454545,false);if(data.kind()==ThresholdSwitchBlockEntity.ThresholdType.FLUID)gui.text(font,Component.translatable("create.schedule.condition.threshold.buckets"),154,48,0xFF303030,false);}
-    public static void register(){net.minecraft.client.gui.screens.MenuScreens.register(ThresholdSwitchMenu.TYPE,ThresholdSwitchScreen::new);net.minecraft.client.renderer.blockentity.BlockEntityRenderers.register(com.simibubi.create.AllBlockEntityTypes.THRESHOLD_SWITCH,ThresholdSwitchRenderer::new);ClientPlayNetworking.registerGlobalReceiver(ThresholdSwitchSnapshotPacket.TYPE,(packet,context)->{var player=context.client().player;if(player!=null&&player.containerMenu instanceof ThresholdSwitchMenu menu&&menu.containerId==packet.containerId()&&menu.opening().pos().equals(packet.opening().pos()))menu.updateSnapshot(packet.opening());});}
+    @Override public void extractBackground(GuiGraphicsExtractor gui){int mouseX=gui.mouseX(),mouseY=gui.mouseY();super.extractBackground(gui);gui.fill(leftPos,topPos,leftPos+imageWidth,topPos+imageHeight,0xFFDFD0AC);gui.fill(leftPos+5,topPos+20,leftPos+237,topPos+132,0xFFB4A78E);gui.blit(GuiPipeline.TEXTURED,Create.asResource("textures/gui/threshold_switch.png"),leftPos+5,topPos+21,0,153,24,24,256,256);gui.item(menu.opening().target(),leftPos+9,topPos+25);}
+    @Override protected void extractLabels(GuiGraphicsExtractor gui){int mouseX=gui.mouseX(),mouseY=gui.mouseY();var data=menu.opening();gui.text(font,title,(imageWidth-font.width(title))/2,6,0xFF3D3C48,false);gui.text(font,Component.translatable("create.threshold_switch.on_at"),14,48,0xFF303030,false);gui.text(font,Component.translatable("create.threshold_switch.off_at"),14,73,0xFF303030,false);if(!data.ready())gui.text(font,Component.translatable("create.threshold_switch.unavailable"),14,104,0xFF592424,false);else{gui.text(font,data.currentText(),14,100,0xFF303030,false);gui.text(font,data.minText().copy().append(" … ").append(data.maxText()),14,114,0xFF303030,false);}gui.text(font,Component.literal((data.raw()?"●":"○")+"  →  "+(data.powered()?"●":"○")),164,80,data.powered()?0xFFB01C12:0xFF454545,false);if(data.kind()==ThresholdSwitchBlockEntity.ThresholdType.FLUID)gui.text(font,Component.translatable("create.schedule.condition.threshold.buckets"),154,48,0xFF303030,false);}
+    // The menu screen and the block entity renderer join the 26.4 client registries in CreateClient.bootstrap*.
+    public static void register(){ClientPlayNetworking.registerGlobalReceiver(ThresholdSwitchSnapshotPacket.TYPE,(packet,context)->{var player=context.client().player;if(player!=null&&player.containerMenu instanceof ThresholdSwitchMenu menu&&menu.containerId==packet.containerId()&&menu.opening().pos().equals(packet.opening().pos()))menu.updateSnapshot(packet.opening());});}
 }

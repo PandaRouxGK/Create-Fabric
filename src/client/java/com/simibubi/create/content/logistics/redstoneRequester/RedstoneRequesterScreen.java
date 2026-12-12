@@ -7,7 +7,7 @@ import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.*;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 
@@ -32,13 +32,13 @@ public final class RedstoneRequesterScreen extends AbstractContainerScreen<Redst
     }
     @Override public void onClose() { ClientPlayNetworking.send(new RedstoneRequesterMenu.Update(menu.containerId,address.getValue(),partial,List.copyOf(amounts)));super.onClose(); }
     @Override public boolean keyPressed(net.minecraft.client.input.KeyEvent event) { if(event.isEscape())return super.keyPressed(event);if(getFocused() instanceof EditBox edit&&edit.canConsumeInput()){edit.keyPressed(event);return true;}return super.keyPressed(event); }
-    @Override public void extractBackground(GuiGraphicsExtractor gui,int mouseX,int mouseY,float delta) { super.extractBackground(gui,mouseX,mouseY,delta);gui.blit(RenderPipelines.GUI_TEXTURED,Create.asResource("textures/gui/requester.png"),leftPos+3,topPos,16,16,232,120,256,256);gui.blit(RenderPipelines.GUI_TEXTURED,Create.asResource("textures/gui/player_inventory.png"),leftPos-3,topPos+124,0,0,176,108,256,256); }
-    @Override protected void extractLabels(GuiGraphicsExtractor gui,int mouseX,int mouseY) { gui.text(font,title,117-font.width(title)/2,4,0xFF3D3C48,false);gui.text(font,playerInventoryTitle,5,130,0xFF303030,false); }
-    @Override protected void extractSlot(GuiGraphicsExtractor gui,net.minecraft.world.inventory.Slot slot,int mouseX,int mouseY) { super.extractSlot(gui,slot,mouseX,mouseY);if(slot.index<9&&!slot.getItem().isEmpty())gui.itemDecorations(font,slot.getItem(),slot.x,slot.y,Integer.toString(amounts.get(slot.index))); }
+    @Override public void extractBackground(GuiGraphicsExtractor gui) { super.extractBackground(gui);gui.blit(GuiPipeline.TEXTURED,Create.asResource("textures/gui/requester.png"),leftPos+3,topPos,16,16,232,120,256,256);gui.blit(GuiPipeline.TEXTURED,Create.asResource("textures/gui/player_inventory.png"),leftPos-3,topPos+124,0,0,176,108,256,256); }
+    @Override protected void extractLabels(GuiGraphicsExtractor gui) { gui.text(font,title,117-font.width(title)/2,4,0xFF3D3C48,false);gui.text(font,playerInventoryTitle,5,130,0xFF303030,false); }
+    @Override public void extractContents(GuiGraphicsExtractor gui) { super.extractContents(gui);for(int i=0;i<9;i++){var slot=menu.getSlot(i);if(slot!=null&&!slot.getItem().isEmpty())gui.itemDecorations(font,slot.getItem(),leftPos+slot.x,topPos+slot.y,Integer.toString(amounts.get(i)));} }
     public EditBox addressBox() { return address; }
     public net.minecraft.world.phys.Vec2 slotPosition(int index) { var slot=menu.getSlot(index);return new net.minecraft.world.phys.Vec2(leftPos+slot.x+8,topPos+slot.y+8); }
     public static void register() {
-        net.minecraft.client.gui.screens.MenuScreens.register(RedstoneRequesterMenu.TYPE,RedstoneRequesterScreen::new);
+        com.simibubi.create.CreateClient.menuScreen(RedstoneRequesterMenu.TYPE,RedstoneRequesterScreen::new);
         ClientPlayNetworking.registerGlobalReceiver(RedstoneRequesterEffectPacket.TYPE,(packet,context)->{if(LoadedLevelAccess.blockEntity(context.client().level,packet.pos()) instanceof RedstoneRequesterBlockEntity requester)requester.playEffect(packet.success());});
     }
 }

@@ -11,7 +11,7 @@ import net.minecraft.world.level.material.Fluid;
 /** Source scene amounts cross the millibucket boundary exactly once; owners use Fabric units. */
 public final class FluidSceneTransactions {
     public static Fluid still(Fluid fluid) {
-        return fluid instanceof FlowingFluid flowing ? flowing.getSource() : fluid;
+        return fluid instanceof FlowingFluid flowing ? flowing.getSource().getType() : fluid;
     }
 
     public static FluidStack stack(Fluid fluid, long millibuckets) {

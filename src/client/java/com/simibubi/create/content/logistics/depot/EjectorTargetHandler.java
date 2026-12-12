@@ -136,7 +136,7 @@ public final class EjectorTargetHandler {
         AttackBlockCallback.EVENT.register((player,level,hand,pos,face)->level.isClientSide()&&hand==InteractionHand.MAIN_HAND&&deselect(pos)?InteractionResult.FAIL:InteractionResult.PASS);
         LevelExtractionEvents.END_EXTRACTION.register(context->{var frame=extract(Minecraft.getInstance());FRAMES.put(context.levelState(),frame);latest=frame;});
         LevelRenderEvents.COLLECT_SUBMITS.register(context->{var frame=FRAMES.get(context.levelState());if(frame!=null)frame.primitives.submit(context.submitNodeCollector(),context.levelState().cameraRenderState,false);});
-        HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT,Create.asResource("ejector_stack_size"),(gui,delta)->{
+        HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT,Create.asResource("ejector_stack_size"),gui->{
             var client=Minecraft.getInstance();if(client.level==null||client.player==null||client.gui.screen()!=null||client.gui.hud.isHidden()||!(client.hitResult instanceof BlockHitResult hit)||!(LoadedLevelAccess.blockEntity(client.level,hit.getBlockPos()) instanceof EjectorBlockEntity ejector)||!EjectorBlock.settingsHit(ejector.getBlockState(),hit.getBlockPos(),hit,ejector))return;
             gui.centeredText(client.font,Component.translatable("create.weighted_ejector.stack_size").append(": ").append(ejector.getMinimumStackSize()==0?"*":Integer.toString(ejector.getMinimumStackSize())),gui.guiWidth()/2,gui.guiHeight()-88,0xFFFBDC7D);
         });
