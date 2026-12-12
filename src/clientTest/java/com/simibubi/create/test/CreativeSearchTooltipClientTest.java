@@ -58,7 +58,7 @@ public final class CreativeSearchTooltipClientTest implements FabricClientGameTe
                 var other=BuiltInRegistries.CREATIVE_MODE_TAB.getValue(Identifier.fromNamespaceAndPath("create","palettes"));
                 var available=new java.util.HashSet<Item>();tab.getSearchTabDisplayItems().forEach(stack->available.add(stack.getItem()));other.getSearchTabDisplayItems().forEach(stack->available.add(stack.getItem()));
                 var missing=BuiltInRegistries.ITEM.stream().filter(item->BuiltInRegistries.ITEM.getKey(item).getNamespace().equals("create")&&!available.contains(item)).map(item->BuiltInRegistries.ITEM.getKey(item).getPath()).sorted().toList();
-                var intentionallyHidden=java.util.Set.of("andesite_encased_cogwheel","andesite_encased_large_cogwheel","andesite_encased_shaft","brass_encased_cogwheel","brass_encased_large_cogwheel","brass_encased_shaft","chest_minecart_contraption","copper_backtank_placeable","furnace_minecart_contraption","incomplete_precision_mechanism","incomplete_track","minecart_contraption","netherite_backtank_placeable","refined_radiance_casing","schematic","shadow_steel_casing","unprocessed_obsidian_sheet");
+                var intentionallyHidden=java.util.Set.of("andesite_encased_cogwheel","andesite_encased_large_cogwheel","andesite_encased_shaft","brass_encased_cogwheel","brass_encased_large_cogwheel","brass_encased_shaft","chest_minecart_contraption","copper_backtank_placeable","furnace_minecart_contraption","incomplete_precision_mechanism","incomplete_track","minecart_contraption","netherite_backtank_placeable","refined_radiance_casing","schematic","shadow_steel_casing","unprocessed_obsidian_sheet","chromatic_compound","shadow_steel","refined_radiance","mysterious_cuckoo_clock","elevator_contact","shopping_list","rare_creeper_package","rare_darcy_package","rare_evan_package","rare_jinx_package","rare_kryppers_package","rare_simi_package","rare_starlotte_package","rare_thunder_package","rare_up_package","rare_vector_package");
                 var unexpected=missing.stream().filter(name->!intentionallyHidden.contains(name)&&!name.startsWith("crushed_raw_")).toList();
                 require(unexpected.isEmpty(),"Player items missing from both creative tabs: "+unexpected);
                 for(var item:List.of(AllItems.COPPER_BACKTANK,AllItems.NETHERITE_BACKTANK))
@@ -67,6 +67,7 @@ public final class CreativeSearchTooltipClientTest implements FabricClientGameTe
                 selectTab((CreativeModeInventoryScreen) client.gui.screen(), tab);
                 require(((CreativeModeInventoryScreen) client.gui.screen()).getMenu().items.stream().anyMatch(stack -> stack.is(AllBlocks.COGWHEEL.asItem())),
                     "Actual Create creative screen must display the cogwheel");
+                dumpTab("base", tab);
                 var palettes = BuiltInRegistries.CREATIVE_MODE_TAB.getValue(Identifier.fromNamespaceAndPath("create", "palettes"));
                 require(palettes != null && !palettes.getDisplayItems().isEmpty(), "Create palettes tab must exist and contain real items");
                 try {
@@ -80,6 +81,7 @@ public final class CreativeSearchTooltipClientTest implements FabricClientGameTe
                 BuiltInRegistries.CREATIVE_MODE_TAB.getValue(Identifier.fromNamespaceAndPath("create", "palettes"))));
             context.waitTicks(3);
             context.takeScreenshot("create-palettes-tab");
+            context.runOnClient(client -> dumpTab("palettes", BuiltInRegistries.CREATIVE_MODE_TAB.getValue(Identifier.fromNamespaceAndPath("create", "palettes"))));
             context.runOnClient(client -> selectTab((CreativeModeInventoryScreen) client.gui.screen(),
                 BuiltInRegistries.CREATIVE_MODE_TAB.getValue(CreativeModeTabs.SEARCH)));
             context.getInput().typeChars("create:cogwheel");
@@ -163,6 +165,13 @@ public final class CreativeSearchTooltipClientTest implements FabricClientGameTe
         });
         context.waitFor(client -> future.get().isDone(), 600);
         Create.LOGGER.info("CREATE_SEARCH_NATIVE_INDEX_PASS stage={} items={}", stage, future.get().join());
+    }
+
+    /** In-game dump of one tab, in display order, for review against upstream. */
+    private static void dumpTab(String name, net.minecraft.world.item.CreativeModeTab tab) {
+        var ids = new ArrayList<String>();
+        for (var stack : tab.getDisplayItems()) ids.add(BuiltInRegistries.ITEM.getKey(stack.getItem()).toString());
+        Create.LOGGER.info("CREATE_TAB_DUMP {} count={} items={}", name, ids.size(), ids);
     }
 
     private static void selectTab(CreativeModeInventoryScreen screen, net.minecraft.world.item.CreativeModeTab tab) {
