@@ -67,6 +67,9 @@ public final class CreativeSearchTooltipClientTest implements FabricClientGameTe
                 selectTab((CreativeModeInventoryScreen) client.gui.screen(), tab);
                 require(((CreativeModeInventoryScreen) client.gui.screen()).getMenu().items.stream().anyMatch(stack -> stack.is(AllBlocks.COGWHEEL.asItem())),
                     "Actual Create creative screen must display the cogwheel");
+                var tabBarOrder=new ArrayList<String>();
+                for(var entry:CreativeModeTabs.tabs())tabBarOrder.add(BuiltInRegistries.CREATIVE_MODE_TAB.getKey(entry)+"["+entry.row()+":"+entry.column()+"]");
+                Create.LOGGER.info("CREATE_TAB_BAR_ORDER {}",tabBarOrder);
                 dumpTab("base", tab);
                 var palettes = BuiltInRegistries.CREATIVE_MODE_TAB.getValue(Identifier.fromNamespaceAndPath("create", "palettes"));
                 require(palettes != null && !palettes.getDisplayItems().isEmpty(), "Create palettes tab must exist and contain real items");
