@@ -52,7 +52,7 @@ public class WhistleGameTests {
     }
     @GameTest(maxTicks=30)public void lowerSneakWrenchRemovesExtensionWithNoItemDrop(GameTestHelper h){
         var whistle=whistle(h);for(int i=0;i<4;i++)WhistleBlock.incrementSize(h.getLevel(),h.absolutePos(P));wrench(h,P.above(),true,0.25);
-        h.runAfterDelay(8,()->{h.assertBlockPresent(Blocks.AIR,P.above());h.assertBlockPresent(Blocks.AIR,P.above(2));h.assertValueEqual(whistle.getPitch(),0,"Base pitch restored");h.assertTrue(Block.getDrops(h.getBlockState(P),h.getLevel(),h.absolutePos(P),whistle).size()==1,"Base still drops one whistle");h.succeed();});
+        h.runAfterDelay(8,()->{h.assertBlockPresent(Blocks.AIR,P.above());h.assertBlockPresent(Blocks.AIR,P.above(2));h.assertValueEqual(whistle.getPitch(),0,"Base pitch restored");h.assertTrue(Block.getDrops(h.getBlockState(P),h.getLevel(),h.absolutePos(P),whistle, null, ItemStack.EMPTY).size()==1,"Base still drops one whistle");h.succeed();});
     }
     @GameTest(maxTicks=30)public void removedTankBreaksWhistleAndItsExtensions(GameTestHelper h){
         whistle(h);for(int i=0;i<3;i++)WhistleBlock.incrementSize(h.getLevel(),h.absolutePos(P));h.setBlock(P.below(),Blocks.AIR);

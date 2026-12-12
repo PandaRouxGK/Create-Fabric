@@ -91,7 +91,7 @@ public class ToolGameTests {
         var state = AllBlocks.GEARBOX.defaultBlockState().setValue(GearboxBlock.AXIS, Direction.Axis.Z);
         var absolute = helper.absolutePos(new BlockPos(2, 2, 2));
         helper.getLevel().setBlockAndUpdate(absolute, state);
-        var drops = net.minecraft.world.level.block.Block.getDrops(state, helper.getLevel(), absolute, helper.getLevel().getBlockEntity(absolute));
+        var drops = net.minecraft.world.level.block.Block.getDrops(state, helper.getLevel(), absolute, helper.getLevel().getBlockEntity(absolute), null, ItemStack.EMPTY);
         helper.assertTrue(drops.size() == 1 && drops.getFirst().is(AllItems.VERTICAL_GEARBOX), "Vertical gearbox drops vertical variant");
         helper.succeed();
     }

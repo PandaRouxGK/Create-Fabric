@@ -37,7 +37,7 @@ public final class NeoForgePlayerStorageGameTests {
         var result = new ServerPlayer(h.getLevel().getServer(),h.getLevel(),new GameProfile(owner.uuid,owner.name.name()),ClientInformation.createDefault());
         var problems = new ProblemReporter.Collector(result.problemPath());
         result.load(TagValueInput.create(problems,h.getLevel().registryAccess(),nativeData));
-        h.assertTrue(problems.isEmpty(),"Actual native player hydrates migrated data without a permissive decoding fallback: "+problems.getReport());
+        h.assertTrue(!problems.hasAnyProblems(),"Actual native player hydrates migrated data without a permissive decoding fallback: "+problems.getReport());
         h.assertTrue(result.getUUID().equals(owner.uuid)&&result.getInventory().getItem(0).is(Items.DIAMOND)&&result.getInventory().getItem(0).getCount()==11
             &&result.getInventory().getItem(35).is(Items.GOLD_INGOT)&&result.getInventory().getItem(35).getCount()==5
             &&result.getItemBySlot(EquipmentSlot.FEET).is(Items.LEATHER_BOOTS)&&result.getItemBySlot(EquipmentSlot.HEAD).is(Items.IRON_HELMET)

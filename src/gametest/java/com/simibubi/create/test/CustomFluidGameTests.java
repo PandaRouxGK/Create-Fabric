@@ -26,7 +26,7 @@ public class CustomFluidGameTests {
     private static final long B=FluidConstants.BUCKET;
     @GameTest public void pairedFluidsHaveOriginalIdsAndWorldSourceStates(GameTestHelper h){
         for(var family:java.util.List.of(AllFluids.POTION_FAMILY,AllFluids.TEA_FAMILY,AllFluids.MILK_FAMILY,AllFluids.HONEY_FAMILY,AllFluids.CHOCOLATE_FAMILY)){
-            h.assertTrue(family.source.isSame(family.flowing)&&family.flowing.isSame(family.source),"Source/flowing identity");
+            h.assertTrue(com.simibubi.create.content.fluids.CreateFlowingFluid.isSame(family.source,family.flowing)&&com.simibubi.create.content.fluids.CreateFlowingFluid.isSame(family.flowing,family.source),"Source/flowing identity");
             h.assertTrue(family.source.defaultFluidState().isSource(),"Source state");h.assertFalse(family.flowing.defaultFluidState().isSource(),"Flowing state");
             h.assertValueEqual(family.source.defaultFluidState().createLegacyBlock().isAir(),family.virtual,"Only placeable fluids have block states");
         }
@@ -44,16 +44,18 @@ public class CustomFluidGameTests {
         var source=new net.minecraft.core.dispenser.BlockSource(h.getLevel(),h.absolutePos(pos),h.getBlockState(pos),h.getBlockEntity(pos,net.minecraft.world.level.block.entity.DispenserBlockEntity.class));
         for(var fluid:new net.minecraft.world.level.material.Fluid[]{AllFluids.HONEY,AllFluids.CHOCOLATE}){
             h.setBlock(pos.east(),Blocks.AIR);
-            var result=DispenserBlock.DISPENSER_REGISTRY.get(fluid.getBucket()).dispense(source,new ItemStack(fluid.getBucket()));
+            var bucket=h.getLevel().registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.ITEM).getValue(fluid.getBucket());
+            var bucketStack=new ItemStack(bucket);
+            var result=net.minecraft.core.dispenser.DispenseBehavior.dispense(((com.simibubi.create.foundation.mixin.accessor.DispenserBlockAccessor)Blocks.DISPENSER).create$callGetDispenseMethods(h.getLevel(),bucketStack),source,bucketStack);
             h.assertTrue(result.is(Items.BUCKET),"Placed fluid returns empty bucket");
-            h.assertTrue(h.getBlockState(pos.east()).getFluidState().getType().isSame(fluid),"Correct source placed by dispenser");
+            h.assertTrue(com.simibubi.create.content.fluids.CreateFlowingFluid.isSame(h.getBlockState(pos.east()).getFluidState().getType(),fluid),"Correct source placed by dispenser");
         }h.succeed();
     }
     @GameTest public void blockedDispenserEjectsFullBucketWithoutPlacingFluid(GameTestHelper h){
         var pos=new BlockPos(3,3,3);h.setBlock(pos,Blocks.DISPENSER.defaultBlockState().setValue(DispenserBlock.FACING,Direction.EAST));h.setBlock(pos.east(),Blocks.STONE);
         var source=new net.minecraft.core.dispenser.BlockSource(h.getLevel(),h.absolutePos(pos),h.getBlockState(pos),h.getBlockEntity(pos,net.minecraft.world.level.block.entity.DispenserBlockEntity.class));
         for(var item:new Item[]{AllItems.HONEY_BUCKET,AllItems.CHOCOLATE_BUCKET}){
-            h.assertTrue(DispenserBlock.DISPENSER_REGISTRY.get(item).dispense(source,new ItemStack(item)).isEmpty(),"Blocked bucket dispensed as item");
+            var blockedStack=new ItemStack(item);h.assertTrue(net.minecraft.core.dispenser.DispenseBehavior.dispense(((com.simibubi.create.foundation.mixin.accessor.DispenserBlockAccessor)Blocks.DISPENSER).create$callGetDispenseMethods(h.getLevel(),blockedStack),source,blockedStack).isEmpty(),"Blocked bucket dispensed as item");
             h.assertItemEntityPresent(item,pos.east(),2);h.assertBlockPresent(Blocks.STONE,pos.east());
         }h.succeed();
     }
@@ -110,7 +112,7 @@ public class CustomFluidGameTests {
     @GameTest(maxTicks=100)public void honeyAndChocolateSpreadWithOriginalTickRate(GameTestHelper h){
         for(int x:new int[]{2,5}){for(var pos:BlockPos.betweenClosed(new BlockPos(x-1,1,1),new BlockPos(x+1,1,5)))h.setBlock(pos,Blocks.STONE);h.setBlock(new BlockPos(x,2,3),x==2?AllBlocks.HONEY:AllBlocks.CHOCOLATE);}
         h.runAfterDelay(10,()->{h.assertBlockPresent(Blocks.AIR,new BlockPos(2,2,2));h.assertBlockPresent(Blocks.AIR,new BlockPos(5,2,2));});
-        h.succeedWhen(()->{h.assertTrue(h.getBlockState(new BlockPos(2,2,2)).getFluidState().getType().isSame(AllFluids.HONEY),"Honey flows");h.assertTrue(h.getBlockState(new BlockPos(5,2,2)).getFluidState().getType().isSame(AllFluids.CHOCOLATE),"Chocolate flows");});
+        h.succeedWhen(()->{h.assertTrue(com.simibubi.create.content.fluids.CreateFlowingFluid.isSame(h.getBlockState(new BlockPos(2,2,2)).getFluidState().getType(),AllFluids.HONEY),"Honey flows");h.assertTrue(com.simibubi.create.content.fluids.CreateFlowingFluid.isSame(h.getBlockState(new BlockPos(5,2,2)).getFluidState().getType(),AllFluids.CHOCOLATE),"Chocolate flows");});
     }
     @GameTest public void fluidAttributeViscositiesAndEmptyingRecipesAreAvailable(GameTestHelper h){
         h.assertValueEqual(FluidVariantAttributes.getViscosity(FluidVariant.of(AllFluids.HONEY),h.getLevel()),2000,"Honey viscosity");h.assertValueEqual(FluidVariantAttributes.getViscosity(FluidVariant.of(AllFluids.CHOCOLATE),h.getLevel()),1500,"Chocolate viscosity");

@@ -497,7 +497,7 @@ public final class CarriagePlayerOwnerGameTests {
                 "Actual PlayerList.remove preserves the exact independent native owner and original NPC UUIDs");
             var problems = new ProblemReporter.Collector();
             var output = TagValueOutput.createWithContext(problems, h.getLevel().registryAccess());
-            h.assertTrue(owner.saveAsPassenger(output) && problems.isEmpty()
+            h.assertTrue(owner.saveAsPassenger(output) && !problems.hasAnyProblems()
                     && output.buildResult().getBooleanOr("IndependentCarriage", false),
                 "The actual independent native owner remains canonically saveable after real logout");
             h.assertTrue(owner.recoverIndependent(), "Actual independent recovery transfers source ownership back");

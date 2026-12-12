@@ -60,7 +60,7 @@ public final class NeoForgeProcessingMigrationGameTests {
     private static void load(GameTestHelper h, BlockEntity be, CompoundTag tag) {
         var problems = new ProblemReporter.Collector();
         be.loadWithComponents(TagValueInput.create(problems, h.getLevel().registryAccess(), tag));
-        h.assertTrue(problems.isEmpty(), "Native typed BE decoder accepted every migrated field: " + problems.getReport());
+        h.assertTrue(!problems.hasAnyProblems(), "Native typed BE decoder accepted every migrated field: " + problems.getReport());
     }
     private static CompoundTag sawSource(boolean applied) {
         var source = base("saw"); var inventory = handler(32);

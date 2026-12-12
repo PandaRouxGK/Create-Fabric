@@ -319,7 +319,7 @@ public final class CarriageNativeGameTests {
     var problems = new ProblemReporter.Collector(owner.problemPath());
     var output = TagValueOutput.createWithContext(problems, owner.registryAccess());
     owner.saveWithoutId(output);
-    if (!problems.isEmpty()) throw new IllegalStateException(problems.getReport());
+    if (problems.hasAnyProblems()) throw new IllegalStateException(problems.getReport());
     var tag = output.buildResult();
     tag.putString("id", EntityType.getKey(owner.getType()).toString());
     return tag;
@@ -360,7 +360,7 @@ public final class CarriageNativeGameTests {
             EntitySpawnReason.LOAD,
             entity -> entity);
     h.assertTrue(
-        problems.isEmpty() && loaded instanceof CarriageContraptionEntity,
+        !problems.hasAnyProblems() && loaded instanceof CarriageContraptionEntity,
         "Native entity factory decodes actual independent body/passengers/cargo");
     var owner = (CarriageContraptionEntity) loaded;
     h.assertTrue(

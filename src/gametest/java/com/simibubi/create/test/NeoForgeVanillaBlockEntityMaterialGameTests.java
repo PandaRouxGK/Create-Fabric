@@ -255,7 +255,7 @@ public final class NeoForgeVanillaBlockEntityMaterialGameTests {
     private static BlockEntity factory(GameTestHelper h,BlockState state,BlockPos pos,CompoundTag input){
         var owner=((EntityBlock)state.getBlock()).newBlockEntity(pos,state);if(owner==null)throw new AssertionError("Actual native block factory returned no owner");
         owner.setLevel(h.getLevel());var problems=new ProblemReporter.Collector();owner.loadWithComponents(TagValueInput.create(problems,h.getLevel().registryAccess(),input));
-        h.assertTrue(problems.isEmpty(),"Actual native factory reports no fallback/dropped typed data");return owner;
+        h.assertTrue(!problems.hasAnyProblems(),"Actual native factory reports no fallback/dropped typed data");return owner;
     }
     private static void sameItem(GameTestHelper h,CompoundTag original,CompoundTag actual){
         h.assertTrue(NeoForgeSaveCodecs.item(original,3955,h.getLevel().registryAccess()).equals(actual),"Native BE retains exact original physical item id/count/components");

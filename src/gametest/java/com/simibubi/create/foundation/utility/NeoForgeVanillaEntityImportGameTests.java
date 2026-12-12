@@ -109,7 +109,7 @@ public final class NeoForgeVanillaEntityImportGameTests {
             var origin = ((NeoForgeEntityProvenanceOwner) original).create$neoForgeSpawnOrigin().orElseThrow();
             h.assertTrue(origin.sourceDataVersion() == 3955 && origin.sourceSpawnType().equals("TRIAL_SPAWNER"), "Original spawn provenance remains historical metadata alongside the actual native LOAD");
             var problems = new ProblemReporter.Collector(original.problemPath()); var output = TagValueOutput.createWithContext(problems, original.registryAccess());
-            h.assertTrue(original.saveAsPassenger(output) && problems.isEmpty(), "Actual admitted native Mob re-saves through real ValueOutput and provenance mixin");
+            h.assertTrue(original.saveAsPassenger(output) && !problems.hasAnyProblems(), "Actual admitted native Mob re-saves through real ValueOutput and provenance mixin");
             var saved = output.buildResult(); original.remove(Entity.RemovalReason.UNLOADED_TO_CHUNK);
             restored = EntityType.loadEntityRecursive(saved, h.getLevel(), new EntitySpawnRequest(EntitySpawnReason.LOAD, false), EntityProcessor.NOP);
             h.assertTrue(restored != null && restored.getUUID().equals(originalId) && h.getLevel().addFreshEntity(restored)
@@ -139,7 +139,7 @@ public final class NeoForgeVanillaEntityImportGameTests {
     }
     private static CompoundTag nativeSave(Entity actual) {
         var problems = new ProblemReporter.Collector(actual.problemPath()); var output = TagValueOutput.createWithContext(problems, actual.registryAccess());
-        if (!actual.saveAsPassenger(output) || !problems.isEmpty()) throw new AssertionError("Actual native entity save: " + problems.getReport()); return output.buildResult();
+        if (!actual.saveAsPassenger(output) || problems.hasAnyProblems()) throw new AssertionError("Actual native entity save: " + problems.getReport()); return output.buildResult();
     }
     private static Horse originalHorse(GameTestHelper h, int progress) {
         var source = positioned(h, equipped()); source.putString("id", "minecraft:horse"); source.putBoolean("NoAI", true); source.putBoolean("Tame", true);

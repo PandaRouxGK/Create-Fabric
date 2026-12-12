@@ -46,7 +46,7 @@ public final class NeoForgeStabilizedContinuationGameTests {
     }
     private static CompoundTag child(CompoundTag root){return root.getListOrEmpty("Passengers").getCompoundOrEmpty(0);}
     private static CompoundTag converted(GameTestHelper h,CompoundTag source){return NeoForgeStandaloneEntityImport.convertTree(source,3955,h.getLevel().registryAccess());}
-    private static CompoundTag save(Entity entity){var problems=new ProblemReporter.Collector(entity.problemPath());var out=TagValueOutput.createWithContext(problems,entity.registryAccess());if(!entity.saveAsPassenger(out)||!problems.isEmpty())throw new AssertionError(problems.getReport());return out.buildResult();}
+    private static CompoundTag save(Entity entity){var problems=new ProblemReporter.Collector(entity.problemPath());var out=TagValueOutput.createWithContext(problems,entity.registryAccess());if(!entity.saveAsPassenger(out)||problems.hasAnyProblems())throw new AssertionError(problems.getReport());return out.buildResult();}
     private static Entity load(GameTestHelper h,CompoundTag tag){return EntityType.loadEntityRecursive(tag,h.getLevel(),new EntitySpawnRequest(EntitySpawnReason.LOAD,false),EntityProcessor.NOP);}
     private static long stock(OrientedContraptionEntity child){long result=0;for(var view:child.getContraption().getStorage().getAllItems())if(!view.isResourceBlank()&&view.getResource().isOf(Items.DIAMOND))result+=view.getAmount();return result;}
     @GameTest public void actualCompleteSourceParentAndCachedMotionBecomeOneCurrentContinuationPlusInertHistory(GameTestHelper h){

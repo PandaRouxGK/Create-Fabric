@@ -84,7 +84,7 @@ public final class NeoForgeComplexMachineBlockEntityImportGameTests {
         var tag=converted(h,type,source,P);var first=BlockEntity.loadStatic(h.absolutePos(P),block.defaultBlockState(),tag,h.getLevel().registryAccess());h.assertTrue(first!=null&&first.getLevel()==null,"Actual registered native factory accepts "+type);
         load(h,first,tag);var second=BlockEntity.loadStatic(first.getBlockPos(),first.getBlockState(),first.saveWithFullMetadata(h.getLevel().registryAccess()),h.getLevel().registryAccess());h.assertTrue(second!=null&&second!=first,"Actual independent native reload accepts "+type);return second;
     }
-    private static void load(GameTestHelper h,BlockEntity owner,CompoundTag tag){var problems=new ProblemReporter.Collector();owner.loadWithComponents(TagValueInput.create(problems,h.getLevel().registryAccess(),tag));h.assertTrue(problems.isEmpty(),"Actual native decoder retained the entire typed payload: "+problems.getReport());}
+    private static void load(GameTestHelper h,BlockEntity owner,CompoundTag tag){var problems=new ProblemReporter.Collector();owner.loadWithComponents(TagValueInput.create(problems,h.getLevel().registryAccess(),tag));h.assertTrue(!problems.hasAnyProblems(),"Actual native decoder retained the entire typed payload: "+problems.getReport());}
     private static void install(GameTestHelper h,BlockEntity owner){h.setBlock(P,owner.getBlockState());owner.setLevel(h.getLevel());h.getLevel().setBlockEntity(owner);}
 
     @GameTest public void allEightComplexSourceTypesPassTheirActualRegisteredNativeFactoriesAndReloads(GameTestHelper h){

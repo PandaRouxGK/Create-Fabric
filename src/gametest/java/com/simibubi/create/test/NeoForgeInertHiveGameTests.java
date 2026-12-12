@@ -51,7 +51,7 @@ public final class NeoForgeInertHiveGameTests {
     private static ListTag realRows(GameTestHelper h,BeehiveBlockEntity hive){return hive.saveWithFullMetadata(h.getLevel().registryAccess()).getListOrEmpty("bees");}
     private static void load(GameTestHelper h,BlockEntity owner,CompoundTag data){
         var problems=new ProblemReporter.Collector();owner.loadWithComponents(TagValueInput.create(problems,h.getLevel().registryAccess(),data));
-        h.assertTrue(problems.isEmpty(),"Actual native hive decoding must not fall back or drop any typed owner: "+problems.getReport());
+        h.assertTrue(!problems.hasAnyProblems(),"Actual native hive decoding must not fall back or drop any typed owner: "+problems.getReport());
     }
     private static BeehiveBlockEntity worldHive(GameTestHelper h,ListTag occupants){
         h.setBlock(SOURCE,Blocks.BEEHIVE);var pos=h.absolutePos(SOURCE);var source=original(pos,occupants);var before=source.copy();

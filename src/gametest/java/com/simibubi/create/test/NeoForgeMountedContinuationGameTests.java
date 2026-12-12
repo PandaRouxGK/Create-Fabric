@@ -53,7 +53,7 @@ public final class NeoForgeMountedContinuationGameTests {
         }h.succeed();
     }
     private static Entity load(GameTestHelper h,CompoundTag actual){return EntityType.loadEntityRecursive(actual,h.getLevel(),new EntitySpawnRequest(EntitySpawnReason.LOAD,false),EntityProcessor.NOP);}
-    private static CompoundTag save(Entity actual){var problems=new ProblemReporter.Collector(actual.problemPath());var output=TagValueOutput.createWithContext(problems,actual.registryAccess());if(!actual.saveAsPassenger(output)||!problems.isEmpty())throw new AssertionError(problems.getReport());return output.buildResult();}
+    private static CompoundTag save(Entity actual){var problems=new ProblemReporter.Collector(actual.problemPath());var output=TagValueOutput.createWithContext(problems,actual.registryAccess());if(!actual.saveAsPassenger(output)||problems.hasAnyProblems())throw new AssertionError(problems.getReport());return output.buildResult();}
     private static long stock(OrientedContraptionEntity actual){long count=0;for(var view:actual.getContraption().getStorage().getAllItems())if(!view.isResourceBlank()&&view.getResource().isOf(Items.DIAMOND))count+=view.getAmount();return count;}
     @GameTest public void actualNativeActorReleaseUsesOriginalCacheOnceAndNativeResaveNeverReplaysInertHistory(GameTestHelper h){
         h.setBlock(P.below(),Blocks.STONE);h.setBlock(P,Blocks.RAIL);var original=source(h,"EMPTY");var cart=(AbstractMinecart)load(h,convert(h,original));h.assertTrue(h.getLevel().tryAddFreshEntityWithPassengers(cart),"Actual native manager admits the genuine original cart and mounted source body once");var root=(OrientedContraptionEntity)cart.getFirstPassenger();var control=MinecartController.get(cart);

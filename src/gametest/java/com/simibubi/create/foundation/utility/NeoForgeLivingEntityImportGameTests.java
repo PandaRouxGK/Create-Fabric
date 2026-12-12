@@ -51,7 +51,7 @@ public final class NeoForgeLivingEntityImportGameTests {
     }
     private static CompoundTag save(Entity actual) {
         var problems = new ProblemReporter.Collector(actual.problemPath()); var output = TagValueOutput.createWithContext(problems, actual.registryAccess());
-        if (!actual.saveAsPassenger(output) || !problems.isEmpty()) throw new AssertionError("Actual native save: " + problems.getReport()); return output.buildResult();
+        if (!actual.saveAsPassenger(output) || problems.hasAnyProblems()) throw new AssertionError("Actual native save: " + problems.getReport()); return output.buildResult();
     }
     private static void refuses(GameTestHelper h, CompoundTag original) {
         var before = original.copy(); boolean rejected = false;

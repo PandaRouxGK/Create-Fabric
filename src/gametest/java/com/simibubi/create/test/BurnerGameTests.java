@@ -101,11 +101,11 @@ public class BurnerGameTests {
         var burner = burner(helper);
         for (var heat : BlazeBurnerBlock.HeatLevel.values()) {
             var state = burner.getBlockState().setValue(BlazeBurnerBlock.HEAT_LEVEL, heat);
-            var filled = Block.getDrops(state, helper.getLevel(), helper.absolutePos(POS), burner);
+            var filled = Block.getDrops(state, helper.getLevel(), helper.absolutePos(POS), burner, null, ItemStack.EMPTY);
             helper.assertTrue(filled.size() == 1 && filled.getFirst().is(heat == BlazeBurnerBlock.HeatLevel.NONE ? AllItems.EMPTY_BLAZE_BURNER : AllItems.BLAZE_BURNER), "Every heat state drops correct burner item");
         }
         var empty = AllBlocks.BLAZE_BURNER.defaultBlockState();
-        var drops = Block.getDrops(empty, helper.getLevel(), helper.absolutePos(POS), burner);
+        var drops = Block.getDrops(empty, helper.getLevel(), helper.absolutePos(POS), burner, null, ItemStack.EMPTY);
         helper.assertTrue(drops.size() == 1 && drops.getFirst().is(AllItems.EMPTY_BLAZE_BURNER), "Empty burner drops empty item"); helper.succeed();
     }
     @GameTest
@@ -149,7 +149,7 @@ public class BurnerGameTests {
         for(var flame:LitBlazeBurnerBlock.FlameType.values()) {
             var state=AllBlocks.LIT_BLAZE_BURNER.defaultBlockState().setValue(LitBlazeBurnerBlock.FLAME_TYPE,flame);h.setBlock(POS,state);
             h.assertTrue(h.getLevel().getBlockEntity(h.absolutePos(POS))==null,"Lit fire needs no captured-blaze block entity");h.assertValueEqual(com.simibubi.create.api.boiler.BoilerHeater.findHeat(h.getLevel(),h.absolutePos(POS),state),0f,"Passive heat only");h.assertValueEqual(state.getAnalogOutputSignal(h.getLevel(),h.absolutePos(POS),Direction.NORTH),flame==LitBlazeBurnerBlock.FlameType.REGULAR?1:2,"Flame comparator level");
-            var drops=Block.getDrops(state,h.getLevel(),h.absolutePos(POS),null);h.assertTrue(drops.size()==1&&drops.getFirst().is(AllItems.EMPTY_BLAZE_BURNER),"Fire drops one empty cage");
+            var drops=Block.getDrops(state,h.getLevel(),h.absolutePos(POS),null, null, ItemStack.EMPTY);h.assertTrue(drops.size()==1&&drops.getFirst().is(AllItems.EMPTY_BLAZE_BURNER),"Fire drops one empty cage");
         } h.succeed();
     }
     @GameTest

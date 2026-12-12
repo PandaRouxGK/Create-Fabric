@@ -41,7 +41,7 @@ public class PotionProcessingGameTests {
             var fluid=PotionFluidHandler.getFluidFromPotionItem(bottle);fluid.setAmount(B);var converted=PotionMixingRecipes.findRecipe(level,input(reagent,fluid,HeatCondition.HEATED));h.assertTrue(converted!=null,"Brewing adapter: "+holder.id());
             var nativeResult=PotionFluidHandler.getFluidFromPotionItem(brewing.assemble(new BrewingInput(bottle,reagent)));
             var output=converted.value().results().getFirst().right().orElseThrow();h.assertValueEqual(output.variant(),nativeResult.variant(),"Native recipe output matches fluid output");h.assertValueEqual(output.amount(),B,"One bucket brewed per reagent");checked++;
-        }h.assertValueEqual(checked,279,"All Minecraft 26.3 brewing recipes covered");h.succeed();
+        }h.assertValueEqual(checked,292,"All Minecraft 26.4 brewing recipes covered");h.succeed();
     }
     @GameTest public void basinBrewRequiresHeatAndFullBucket(GameTestHelper h){
         var fluid=PotionFluid.of(B,new PotionContents(Potions.AWKWARD),BottleType.REGULAR);var reagent=new ItemStack(Items.BLAZE_POWDER);

@@ -79,7 +79,7 @@ public final class PortalTrackGameTests {
         var first=f.firstOwner();h.assertTrue(first!=null&&first.getPortalBinding()!=null&&first.boundLocation!=null,"Actual native source owner was bound");
         var second=f.secondOwner();h.assertTrue(second!=null&&first.getPortalBinding().equals(second.getPortalBinding())&&second.boundLocation.getFirst().equals(f.source().dimension())&&second.boundLocation.getSecond().equals(f.first()),"Actual counterpart has identical pair UUID and reciprocal dimension/position");
     }
-    private static List<ItemStack> drops(ServerLevel level,BlockPos pos){var state=level.getBlockState(pos);return Block.getDrops(state,level,pos,TrackBlockEntityAccess.existing(level,pos));}
+    private static List<ItemStack> drops(ServerLevel level,BlockPos pos){var state=level.getBlockState(pos);return Block.getDrops(state,level,pos,TrackBlockEntityAccess.existing(level,pos), null, ItemStack.EMPTY);}
     private static int tracks(List<ItemStack> stacks){return stacks.stream().filter(stack->stack.is(AllBlocks.TRACK.asItem())).mapToInt(ItemStack::getCount).sum();}
     private static int looseTracks(ServerLevel level,BlockPos pos){return level.getEntitiesOfClass(ItemEntity.class,new AABB(pos).inflate(3)).stream().filter(e->e.getItem().is(AllBlocks.TRACK.asItem())).mapToInt(e->e.getItem().getCount()).sum();}
     private static Map<Long,List<String>> tickets(ServerLevel level){

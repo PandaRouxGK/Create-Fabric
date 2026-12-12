@@ -62,7 +62,7 @@ public final class NeoForgeEntityPayloadImportGameTests {
         var result = EntityType.loadEntityRecursive(current, h.getLevel(), new EntitySpawnRequest(EntitySpawnReason.LOAD, false), EntityProcessor.NOP); h.assertTrue(result != null && h.getLevel().addFreshEntity(result), "Actual native entity LOAD admits one real saved UUID owner"); return result;
     }
     private static CompoundTag save(Entity actual) {
-        var problems = new ProblemReporter.Collector(actual.problemPath()); var output = TagValueOutput.createWithContext(problems, actual.registryAccess()); if (!actual.saveAsPassenger(output) || !problems.isEmpty()) throw new AssertionError("Actual native save: " + problems.getReport()); return output.buildResult();
+        var problems = new ProblemReporter.Collector(actual.problemPath()); var output = TagValueOutput.createWithContext(problems, actual.registryAccess()); if (!actual.saveAsPassenger(output) || problems.hasAnyProblems()) throw new AssertionError("Actual native save: " + problems.getReport()); return output.buildResult();
     }
     @GameTest(structure="create_test:reservoir", maxTicks=160) public void actualFallingContainerRetainsSparseElevenThroughNativeReloadAndOneRealLanding(GameTestHelper h) {
         h.setBlock(new BlockPos(3, 2, 3), Blocks.STONE); var source = falling(h, Blocks.CHEST.defaultBlockState(), chest()); var before = source.copy(); var current = convert(h, source); var payload = current.getCompoundOrEmpty("TileEntityData");

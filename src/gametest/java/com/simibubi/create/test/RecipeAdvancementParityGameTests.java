@@ -35,14 +35,10 @@ public final class RecipeAdvancementParityGameTests {
     }
     private static boolean enabled(GameTestHelper h, JsonObject data) {
         if (!data.has("fabric:load_conditions")) return true;
-        var ops = h.getLevel().registryAccess().createSerializationContext(JsonOps.INSTANCE);
-        var lookup = new RegistryOps.RegistryInfoLookup() {
-            @Override public <T> Optional<HolderGetter<T>> lookup(ResourceKey<? extends Registry<? extends T>> key) {
-                return ops.getter(key);
-            }
-        };
+        var registries = h.getLevel().registryAccess();
+        var ops = registries.createSerializationContext(JsonOps.INSTANCE);
         return ResourceCondition.LIST_CODEC.parse(ops, data.get("fabric:load_conditions")).getOrThrow()
-            .stream().allMatch(condition -> condition.test(lookup));
+            .stream().allMatch(condition -> condition.test(registries));
     }
     private static boolean done(ServerPlayer player, String path) {
         var entry = player.level().getServer().getAdvancements().get(id(path));

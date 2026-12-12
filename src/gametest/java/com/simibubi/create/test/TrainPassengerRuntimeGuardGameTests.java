@@ -318,7 +318,7 @@ public final class TrainPassengerRuntimeGuardGameTests {
                     TagValueOutput.createWithContext(problems, h.getLevel().registryAccess());
                 h.assertTrue(
                     owner.saveAsPassenger(output)
-                        && problems.isEmpty()
+                        && !problems.hasAnyProblems()
                         && output.buildResult().getBooleanOr("IndependentCarriage", false)&&output.buildResult().contains("IndependentPassengers")&&!output.buildResult().contains("Passengers"),
                     "Actual native independent save contains one typed NPC/reference graph without recursive material copies");
                 h.assertTrue(

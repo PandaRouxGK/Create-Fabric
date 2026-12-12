@@ -38,10 +38,10 @@ public final class NeoForgeWorldChunkImportGameTests {
         h.assertTrue(parsed != null && parsed.chunkPos().equals(requested) && source.equals(before), "Actual native chunk parser retains the real source terrain coordinates and untouched original");
         var chest = new ChestBlockEntity(h.absolutePos(new BlockPos(2, 2, 2)), Blocks.CHEST.defaultBlockState()); chest.setLevel(h.getLevel()); var problems = new ProblemReporter.Collector();
         chest.loadWithComponents(TagValueInput.create(problems, h.getLevel().registryAccess(), actual.getListOrEmpty("block_entities").getCompoundOrEmpty(0)));
-        h.assertTrue(problems.isEmpty() && chest.getItem(26).is(Items.DIAMOND) && chest.getItem(26).getCount() == 11 && chest.getItem(26).getHoverName().getString().equals("Original world cargo") && chest.getItem(0).isEmpty(), "The actual native chest factory retains exactly eleven named original diamonds in source byte slot26");
+        h.assertTrue(!problems.hasAnyProblems() && chest.getItem(26).is(Items.DIAMOND) && chest.getItem(26).getCount() == 11 && chest.getItem(26).getHoverName().getString().equals("Original world cargo") && chest.getItem(0).isEmpty(), "The actual native chest factory retains exactly eleven named original diamonds in source byte slot26");
         var saved = chest.saveWithFullMetadata(h.getLevel().registryAccess()); var reloaded = new ChestBlockEntity(chest.getBlockPos(), chest.getBlockState()); reloaded.setLevel(h.getLevel());
         reloaded.loadWithComponents(TagValueInput.create(problems, h.getLevel().registryAccess(), saved));
-        h.assertTrue(problems.isEmpty() && net.minecraft.world.item.ItemStack.matches(chest.getItem(26), reloaded.getItem(26)), "The real native save and fresh factory retain the original material exactly"); h.succeed();
+        h.assertTrue(!problems.hasAnyProblems() && net.minecraft.world.item.ItemStack.matches(chest.getItem(26), reloaded.getItem(26)), "The real native save and fresh factory retain the original material exactly"); h.succeed();
     }
     @GameTest public void wrongRecordDuplicateOwnerAndMismatchedActualStateRefuseBeforeAnyNativeUpgrade(GameTestHelper h) {
         var original = source(h); var requested = ChunkPos.containing(h.absolutePos(new BlockPos(2, 2, 2))); var calls = new AtomicInteger();
