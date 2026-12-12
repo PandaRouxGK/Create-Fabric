@@ -5,4 +5,4 @@ pluginManagement {
     }
 }
 
-rootProject.name = 'create-fabric-26.3'
+rootProject.name = 'create-fabric-26.4'
