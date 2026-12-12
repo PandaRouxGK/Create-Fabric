@@ -15,5 +15,5 @@ public enum AllPaletteStoneTypes {
     AllPaletteStoneTypes(Supplier<Block> base){baseBlock=base;variantTypes=PaletteBlockPattern.STANDARD_RANGE;materialTag=TagKey.create(Registries.ITEM,Create.asResource("stone_types/"+name().toLowerCase(java.util.Locale.ROOT)));}
     public Supplier<Block> getBaseBlock(){return baseBlock;}
     public PalettesVariantEntry getVariants(){return variants;}
-    public static void register(){if(registered)return;registered=true;for(var stone:values())stone.variants=new PalettesVariantEntry(stone.name().toLowerCase(java.util.Locale.ROOT),stone);Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB,Create.asResource("palettes"),FabricCreativeModeTab.builder().title(Component.translatable("itemGroup.create.palettes")).icon(()->new ItemStack(GRANITE.getVariants().registeredBlocks.getFirst())).displayItems((context,output)->{for(var stone:values()){if(stone.ordinal()>=ASURINE.ordinal())output.accept(stone.baseBlock.get());for(var block:stone.variants.registeredBlocks)output.accept(block);for(var block:stone.variants.registeredPartials)output.accept(block);}}).build());}
+    public static void register(){if(registered)return;registered=true;for(var stone:values())stone.variants=new PalettesVariantEntry(stone.name().toLowerCase(java.util.Locale.ROOT),stone);}
 }

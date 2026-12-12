@@ -18,6 +18,14 @@ public final class CreateClient implements ClientModInitializer {
       com.simibubi.create.content.schematics.client.SchematicsClient.QUILL;
   @Override
   public void onInitializeClient() {
+    AllCreativeModeTabs.setItem3DTest(item -> {
+      var state = new net.minecraft.client.renderer.item.ItemStackRenderState();
+      net.minecraft.client.Minecraft.getInstance()
+          .getItemModelResolver()
+          .updateForTopItem(state, new net.minecraft.world.item.ItemStack(item),
+              net.minecraft.world.item.ItemDisplayContext.GUI, null, null, 0);
+      return state.usesBlockLight();
+    });
     com.simibubi.create.infrastructure.config.ClientConfigHooks.register();
     AllKeys.register();
     com.simibubi.create.content.logistics.filter.FilterItemTooltip.setShiftDown(AllKeys::shiftDown);

@@ -49,6 +49,6 @@ public final class AllPaletteBlocks {
  public static final ConnectedGlassPaneBlock INDUSTRIAL_IRON_WINDOW_PANE=pane("industrial_iron_window",INDUSTRIAL_IRON_WINDOW);
  public static final ConnectedGlassPaneBlock WEATHERED_IRON_WINDOW_PANE=pane("weathered_iron_window",WEATHERED_IRON_WINDOW);
  public static Map<String,Block> blocks(){return Collections.unmodifiableMap(BLOCKS);}
- public static void register(){if(registered)return;registered=true;CreativeModeTabEvents.modifyOutputEvent(ResourceKey.create(Registries.CREATIVE_MODE_TAB,Create.asResource("palettes"))).register(output->BLOCKS.values().forEach(output::accept));CreativeModeTabEvents.modifyOutputEvent(ResourceKey.create(Registries.CREATIVE_MODE_TAB,Create.asResource("base"))).register(output->{AllBlocks.COPPER_SHINGLES.blocks().forEach(output::accept);AllBlocks.COPPER_TILES.blocks().forEach(output::accept);output.accept(AllBlocks.WEATHERED_IRON_BLOCK);});}
+ public static void register(){if(registered)return;registered=true;}
  private AllPaletteBlocks(){}
 }

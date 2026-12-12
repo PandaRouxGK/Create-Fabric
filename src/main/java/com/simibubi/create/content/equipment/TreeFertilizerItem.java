@@ -26,5 +26,5 @@ public final class TreeFertilizerItem extends Item {
   try(var dream=TreeFertilizerSimulation.open(server,soil)){simulation=dream;starts.forEach(dream::setBlock);bonemealable.performBonemeal(server,dream.random,TreeFertilizerSimulation.ORIGIN,staged(state),BonemealSource.INTERACTION);placements=dream.placements();}
   simulation.replay(placements,sapling,player);if(player!=null&&!player.isCreative())context.getItemInHand().shrink(1);return InteractionResult.SUCCESS;
  }
- public static void register(){net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents.modifyOutputEvent(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.CREATIVE_MODE_TAB,Create.asResource("base"))).register(output->output.accept(AllItems.TREE_FERTILIZER));}
+ public static void register(){}
 }

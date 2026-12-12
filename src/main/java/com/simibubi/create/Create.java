@@ -91,6 +91,7 @@ public final class Create implements ModInitializer {
         .add(AllBlocks.CARDBOARD_BLOCK, 100, 20);
     net.fabricmc.fabric.api.registry.FlammableBlockRegistry.getDefaultInstance().add(AllBlocks.BOUND_CARDBOARD_BLOCK,100,20);
     AllItems.register();
+    AllCreativeModeTabs.register();
     com.simibubi.create.impl.registry.CreateDataMapsImpl.register();
     AllStructureProcessorTypes.register();
     AllSchematicStateFilters.registerDefaults();
