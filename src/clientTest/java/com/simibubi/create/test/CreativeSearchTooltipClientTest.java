@@ -67,6 +67,14 @@ public final class CreativeSearchTooltipClientTest implements FabricClientGameTe
                 selectTab((CreativeModeInventoryScreen) client.gui.screen(), tab);
                 require(((CreativeModeInventoryScreen) client.gui.screen()).getMenu().items.stream().anyMatch(stack -> stack.is(AllBlocks.COGWHEEL.asItem())),
                     "Actual Create creative screen must display the cogwheel");
+                var threeDimensional=new ArrayList<String>();
+                for(var stack:tab.getDisplayItems()){
+                    var renderState=new net.minecraft.client.renderer.item.ItemStackRenderState();
+                    client.getItemModelResolver().updateForTopItem(renderState,stack.copy(),
+                        net.minecraft.world.item.ItemDisplayContext.GUI,null,null,0);
+                    if(renderState.usesBlockLight())threeDimensional.add(BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath());
+                }
+                Create.LOGGER.info("CREATE_TAB_3D size={} items={}",threeDimensional.size(),threeDimensional);
                 var tabBarOrder=new ArrayList<String>();
                 for(var entry:CreativeModeTabs.tabs())tabBarOrder.add(BuiltInRegistries.CREATIVE_MODE_TAB.getKey(entry)+"["+entry.row()+":"+entry.column()+"]");
                 Create.LOGGER.info("CREATE_TAB_BAR_ORDER {}",tabBarOrder);
