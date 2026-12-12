@@ -1,5 +1,6 @@
 package com.simibubi.create.content.contraptions.chassis;
 
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import com.simibubi.create.AllBlockEntityTypes;
 import com.simibubi.create.api.contraption.BlockMovementChecks;
 import com.simibubi.create.foundation.utility.LoadedLevelAccess;
@@ -16,7 +17,7 @@ import net.minecraft.world.level.redstone.Orientation;
 /** A rising-edge toggle latch. POWERED tracks input, while EXTENDED survives the falling edge. */
 public class StickerBlock extends DirectionalBlock implements EntityBlock {
     public static final BooleanProperty POWERED=BlockStateProperties.POWERED,EXTENDED=BlockStateProperties.EXTENDED;
-    public StickerBlock(Properties properties){super(properties.strength(1.5f,6).requiresCorrectToolForDrops().sound(SoundType.STONE).noOcclusion().isRedstoneConductor((state,level,pos)->false));registerDefaultState(defaultBlockState().setValue(FACING,Direction.NORTH).setValue(POWERED,false).setValue(EXTENDED,false));}
+    public StickerBlock(Properties properties){super(properties.strength(1.5f,6).requiresCorrectToolForDrops().sound(BlockSoundSets.STONE).noOcclusion().isRedstoneConductor((state,level,pos)->false));registerDefaultState(defaultBlockState().setValue(FACING,Direction.NORTH).setValue(POWERED,false).setValue(EXTENDED,false));}
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> builder){builder.add(FACING,POWERED,EXTENDED);}
     @Override public BlockState getStateForPlacement(BlockPlaceContext context){var facing=context.getNearestLookingDirection();if(context.getPlayer()==null||!context.getPlayer().isShiftKeyDown())facing=facing.getOpposite();return defaultBlockState().setValue(FACING,facing).setValue(POWERED,LoadedLevelAccess.getBestNeighborSignal(context.getLevel(),context.getClickedPos())>0);}
     @Override protected void neighborChanged(BlockState state,Level level,BlockPos pos,Block block,Orientation orientation,boolean moving){

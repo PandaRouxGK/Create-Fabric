@@ -71,7 +71,7 @@ public final class CarriagePassengerSnapshots {
         if(actual instanceof Player||!actual.getType().canSerialize()||ACTIVE.get()!=null)throw new IllegalStateException("One actual serializable native NPC snapshot required");
         var problems=new ProblemReporter.Collector(actual.problemPath());var output=TagValueOutput.createWithContext(problems,actual.registryAccess());boolean saved;
         ACTIVE.set(new Frame(actual));try{saved=actual.saveAsPassenger(output);}finally{ACTIVE.remove();}
-        var payload=output.buildResult();if(!saved||!problems.isEmpty()||payload.contains("Passengers")||!actual.getUUID().equals(payload.read("UUID",UUIDUtil.CODEC).orElse(null)))throw new IllegalStateException("Actual flat native NPC serializer refused or omitted identity: "+problems.getReport());return payload;
+        var payload=output.buildResult();if(!saved||problems.hasAnyProblems()||payload.contains("Passengers")||!actual.getUUID().equals(payload.read("UUID",UUIDUtil.CODEC).orElse(null)))throw new IllegalStateException("Actual flat native NPC serializer refused or omitted identity: "+problems.getReport());return payload;
     }
     private CarriagePassengerSnapshots(){}
 }

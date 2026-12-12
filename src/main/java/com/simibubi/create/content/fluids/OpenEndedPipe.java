@@ -1,5 +1,6 @@
 package com.simibubi.create.content.fluids;
 
+import com.simibubi.create.content.fluids.CreateFlowingFluid;
 import java.util.*;
 import com.simibubi.create.foundation.fluid.FluidStack;
 import com.simibubi.create.content.fluids.pipes.VanillaFluidTargets;
@@ -24,7 +25,7 @@ public final class OpenEndedPipe extends FlowSource {
     @Override public void whileFlowPresent(net.minecraft.world.level.Level world,boolean pulling){
         if(pulling||!loaded())return;var transport=FluidPropagator.getPipe(world,location.getPos());var flow=transport==null?null:transport.getFlow(location.getFace());
         if(flow==null||flow.fluid.isEmpty()||flow.fluid.variant().getFluid().defaultFluidState().createLegacyBlock().isAir())return;var other=WorldFluidEdit.state(world,location.getConnectedPos()).getFluidState();
-        if(!other.isEmpty()&&other.getType() instanceof FlowingFluid fluid&&fluid.getSource()!=flow.fluid.variant().getFluid())FluidReactions.handlePipeSpillCollision(world,location.getConnectedPos(),flow.fluid.variant().getFluid(),other);
+        if(!other.isEmpty()&&other.getType() instanceof FlowingFluid&&CreateFlowingFluid.still(other.getType())!=flow.fluid.variant().getFluid())FluidReactions.handlePipeSpillCollision(world,location.getConnectedPos(),flow.fluid.variant().getFluid(),other);
     }
     public OpenEndedPipe(BlockFace location){super(location);}
     public net.minecraft.world.level.Level getWorld(){return world;}
@@ -52,7 +53,7 @@ public final class OpenEndedPipe extends FlowSource {
         if(!state.canBeReplaced()&&!state.hasProperty(BlockStateProperties.WATERLOGGED))return false;
         if(!(fluid.getFluid() instanceof FlowingFluid))return false;
         if(fluid.getFluid().defaultFluidState().createLegacyBlock().isAir())return true;
-        if(!old.isEmpty()&&(!(old.getType() instanceof FlowingFluid flowing)||flowing.getSource()!=fluid.getFluid()))return false;
+        if(!old.isEmpty()&&(!(old.getType() instanceof FlowingFluid)||CreateFlowingFluid.still(old.getType())!=fluid.getFluid()))return false;
         return !old.isSource()&&(!state.hasProperty(BlockStateProperties.WATERLOGGED)||fluid.isOf(Fluids.WATER));
     }
     private final class EndStorage extends SnapshotParticipant<Snapshot> implements Storage<FluidVariant>{
@@ -73,7 +74,7 @@ public final class OpenEndedPipe extends FlowSource {
             long moved=Math.min(max,Math.max(0,FluidConstants.BUCKET-amount));if(moved==0)return 0;updateSnapshots(tx);variant=fluid;amount+=moved;
             if(amount==FluidConstants.BUCKET){
                 var pos=location.getConnectedPos();var expected=WorldFluidEdit.state(world,pos);
-                boolean evaporate=fluid.getFluid().is(net.minecraft.tags.FluidTags.WATER)&&world.environmentAttributes().getValue(net.minecraft.world.attribute.EnvironmentAttributes.WATER_EVAPORATES,pos);
+                boolean evaporate=fluid.getFluid().builtInRegistryHolder().is(net.minecraft.tags.FluidTags.WATER)&&world.environmentAttributes().getValue(net.minecraft.world.attribute.EnvironmentAttributes.WATER_EVAPORATES,pos);
                 var replacement=evaporate?expected:expected.hasProperty(BlockStateProperties.WATERLOGGED)?expected.setValue(BlockStateProperties.WATERLOGGED,true):fluid.getFluid().defaultFluidState().createLegacyBlock();
                 if(com.simibubi.create.infrastructure.config.AllConfigs.server().fluids.pipesPlaceFluidSourceBlocks.get())WorldFluidEdit.stage(world,pos,replacement,evaporate,tx);
                 variant=FluidVariant.blank();amount=0;
@@ -84,7 +85,7 @@ public final class OpenEndedPipe extends FlowSource {
         @Override public long extract(FluidVariant fluid,long max,TransactionContext tx){
             StoragePreconditions.notBlankNotNegative(fluid,max);if(max==0||!loaded())return 0;
             if(amount==0){var source=worldFluid();if(source.isEmpty()||!source.variant().equals(fluid))return 0;updateSnapshots(tx);variant=fluid;amount=source.getAmount();var expected=WorldFluidEdit.state(world,location.getConnectedPos());WorldFluidEdit.stage(world,location.getConnectedPos(),drainedState(expected),false,tx);
-                String award=expected.hasProperty(BlockStateProperties.LEVEL_HONEY)&&fluid.getFluid().isSame(com.simibubi.create.AllFluids.HONEY)?"honey_drain":expected.getFluidState().isSource()&&fluid.getFluid().isSame(Fluids.WATER)?"water_supply":null;
+                String award=expected.hasProperty(BlockStateProperties.LEVEL_HONEY)&&CreateFlowingFluid.isSame(fluid.getFluid(),com.simibubi.create.AllFluids.HONEY)?"honey_drain":expected.getFluidState().isSource()&&CreateFlowingFluid.isSame(fluid.getFluid(),Fluids.WATER)?"water_supply":null;
                 if(award!=null)WorldFluidEdit.onAcceptedApply(world,location.getConnectedPos(),()->com.simibubi.create.foundation.advancement.GameplayAdvancements.awardAt(world,location.getPos(),award),award.equals("water_supply"),tx);}
             if(!variant.equals(fluid))return 0;updateSnapshots(tx);long moved=Math.min(max,amount);amount-=moved;if(amount==0)variant=FluidVariant.blank();return moved;
         }

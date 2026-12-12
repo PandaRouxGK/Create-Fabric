@@ -67,7 +67,7 @@ public class RollerBlockEntity extends com.simibubi.create.foundation.blockEntit
     @Override protected void write(ValueOutput out, boolean clientPacket) { super.write(out, clientPacket);  out.putInt("ScrollValue", mode.ordinal()); }
     @Override protected void read(ValueInput in, boolean clientPacket) { super.read(in, clientPacket);  mode = RollingMode.values()[Math.clamp(in.getIntOr("ScrollValue", 0), 0, 2)]; }
     @Override public ClientboundBlockEntityDataPacket getUpdatePacket() { return ClientboundBlockEntityDataPacket.create(this); }
-    @Override public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    @Override public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
         var out = TagValueOutput.createWithContext(net.minecraft.util.ProblemReporter.DISCARDING, registries); write(out, true); return out.buildResult();
     }
     @Override protected void addNativeBehaviours(java.util.List<com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour> behaviours) {

@@ -62,7 +62,7 @@ public final class TrackPlacement {
         if(actualTarget.getOptionalValue(TrackBlock.HAS_BE).orElse(false)&&!(targetOwner instanceof TrackBlockEntity))return info.withMessage("unloaded");
         for(var vector:List.of(connecting.axis(),connecting.normal(),connecting.end()))if(!Double.isFinite(vector.x)||!Double.isFinite(vector.y)||!Double.isFinite(vector.z))return info.withMessage("original_missing");
         if(((ITrackBlock)state2.getBlock()).getTrackAxes(level,pos2,state2).stream().noneMatch(axis->axis.lengthSqr()>1e-12))return info.withMessage("original_missing");
-        int maxLength=Mth.clamp(maxTrackPlacementLength,16,128);var lookVec=player.getLookAngle();
+        int maxLength=Math.clamp(maxTrackPlacementLength,16,128);var lookVec=player.getLookAngle();
 		ITrackBlock track = (ITrackBlock) state2.getBlock();
 		Pair<Vec3, AxisDirection> nearestTrackAxis = track.getNearestTrackAxis(level, pos2, state2, lookVec);
 		Vec3 axis2 = nearestTrackAxis.getFirst()

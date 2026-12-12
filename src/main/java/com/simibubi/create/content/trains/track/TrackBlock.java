@@ -1,5 +1,6 @@
 package com.simibubi.create.content.trains.track;
 
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import com.simibubi.create.AllBlockEntityTypes;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.content.trains.graph.TrackNodeLocation;
@@ -30,11 +31,11 @@ public class TrackBlock extends Block implements EntityBlock,SimpleWaterloggedBl
     public static final BooleanProperty HAS_BE=BooleanProperty.create("turn"),WATERLOGGED=BlockStateProperties.WATERLOGGED;
     private final TrackMaterial material;
     public TrackBlock(Properties properties,TrackMaterial material){
-        super(properties.strength(.8f).sound(SoundType.METAL).noOcclusion().forceSolidOn().pushReaction(PushReaction.IMMOVEABLE));this.material=material;
+        super(properties.strength(.8f).sound(BlockSoundSets.METAL).noOcclusion().forceSolidOn().pushReaction(PushReaction.IMMOVEABLE));this.material=material;
         registerDefaultState(defaultBlockState().setValue(SHAPE,TrackShape.ZO).setValue(HAS_BE,false).setValue(WATERLOGGED,false));
     }
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> builder){builder.add(SHAPE,HAS_BE,WATERLOGGED);}
-    @Override protected FluidState getFluidState(BlockState state){return state.getValue(WATERLOGGED)?Fluids.WATER.getSource(false):super.getFluidState(state);}
+    @Override protected FluidState getFluidState(BlockState state){return state.getValue(WATERLOGGED)?Fluids.WATER.getSource():super.getFluidState(state);}
     @Override protected BlockState updateShape(BlockState state,LevelReader level,ScheduledTickAccess ticks,BlockPos pos,Direction side,BlockPos next,BlockState neighbor,RandomSource random){
         if(state.getValue(WATERLOGGED))ticks.scheduleTick(pos,Fluids.WATER,Fluids.WATER.getTickDelay(level));
         if(state.getValue(SHAPE).isPortal()&&side==TrackPortalConnection.facing(state)){

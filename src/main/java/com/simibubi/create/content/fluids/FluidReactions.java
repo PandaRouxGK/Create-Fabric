@@ -21,7 +21,7 @@ public final class FluidReactions {
     public static void handlePipeSpillCollision(Level world,BlockPos pos,Fluid fluid,FluidState other){
         var target=fluid==Fluids.WATER&&other.is(net.minecraft.tags.FluidTags.LAVA)?other.isSource()?Blocks.OBSIDIAN:Blocks.COBBLESTONE
                 :fluid==Fluids.LAVA&&other.is(net.minecraft.tags.FluidTags.WATER)?other.isSource()?Blocks.STONE:Blocks.COBBLESTONE:null;
-        var custom=fluid==Fluids.LAVA?com.simibubi.create.AllFluids.getLavaInteraction(other):other.getType()==Fluids.FLOWING_LAVA?com.simibubi.create.AllFluids.getLavaInteraction(fluid.defaultFluidState()):null;
+        var custom=fluid==Fluids.LAVA?com.simibubi.create.AllFluids.getLavaInteraction(other):other.getType()==Fluids.LAVA?com.simibubi.create.AllFluids.getLavaInteraction(fluid.defaultFluidState()):null;
         var event=new com.simibubi.create.api.event.PipeCollisionEvent.Spill(world,pos,other.getType(),fluid,custom!=null?custom:target==null?null:target.defaultBlockState());com.simibubi.create.api.event.PipeCollisionEvent.SPILL.invoker().collide(event);if(event.getState()!=null)world.setBlockAndUpdate(pos,event.getState());
     }
     public static void reactWorldLava(Level level,BlockPos pos){

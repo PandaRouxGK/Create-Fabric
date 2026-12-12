@@ -1,5 +1,6 @@
 package com.simibubi.create.content.kinetics.base;
 
+import com.simibubi.create.foundation.utility.BlockSoundCompat;
 import com.simibubi.create.Create;
 import com.simibubi.create.foundation.utility.BlockHelper;
 import net.minecraft.core.*;
@@ -48,7 +49,7 @@ public abstract class BlockBreakingKineticBlockEntity extends KineticBlockEntity
         if (!canBreak(state, hardness)) { clearProgress(); ticksUntilNextProgress = 20; return; }
         float speed = getBreakSpeed();
         destroyProgress += Math.clamp(hardness == 0 ? 10 : (int) (speed / hardness), 1, 10 - destroyProgress);
-        level.playSound(null, worldPosition, state.getSoundType().getHitSound(), SoundSource.BLOCKS, 0.25f, 1);
+        level.playSound(null, worldPosition, BlockSoundCompat.hitSound(state, level), SoundSource.BLOCKS, 0.25f, 1);
         if (destroyProgress >= 10) {
             onBlockBroken(state); clearProgress(); ticksUntilNextProgress = -1; setChanged(); return;
         }

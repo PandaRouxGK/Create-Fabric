@@ -187,7 +187,7 @@ public final class FunnelBlockEntity extends com.simibubi.create.foundation.bloc
         flapSequence=sequence;flapInward=inward;receivedFlap=true;
     }
     @Override public ClientboundBlockEntityDataPacket getUpdatePacket(){return ClientboundBlockEntityDataPacket.create(this);}
-    @Override public CompoundTag getUpdateTag(HolderLookup.Provider registries){return super.getUpdateTag(registries);}
+    @Override public CompoundTag getUpdateTag(HolderGetter.Provider registries){return super.getUpdateTag(registries);}
     private final com.simibubi.create.content.kinetics.belt.behaviour.DirectBeltInputBehaviour directBeltInput = com.simibubi.create.content.kinetics.belt.behaviour.DirectBeltInputBehaviour.createNative(this);
     @Override protected void addNativeBehaviours(java.util.List<com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour> behaviours) {
         super.addNativeBehaviours(behaviours);

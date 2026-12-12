@@ -13,7 +13,7 @@ abstract class LivingEntityFluidMixin {
     @WrapOperation(method={"travelInFluid","travelFlying(Lnet/minecraft/world/phys/Vec3;FFF)V","aiStep"},at=@At(value="INVOKE",target="Lnet/minecraft/world/entity/LivingEntity;isInWater()Z"))
     private boolean create$fluidMovement(LivingEntity entity,Operation<Boolean> original){return original.call(entity)||FluidPhysics.immersed(entity);}
 
-    @WrapOperation(method="aiStep",at=@At(value="INVOKE",target="Lnet/minecraft/world/entity/LivingEntity;getFluidHeight(Lnet/minecraft/tags/TagKey;)D"))
+    @WrapOperation(method="isFluidDeepEnoughToSwim",at=@At(value="INVOKE",target="Lnet/minecraft/world/entity/LivingEntity;getFluidHeight(Lnet/minecraft/tags/TagKey;)D"))
     private double create$jumpHeight(LivingEntity entity,TagKey<Fluid> tag,Operation<Double> original){
         double height=original.call(entity,tag);return tag==FluidTags.WATER?Math.max(height,entity.getFluidHeight(FluidPhysics.PLACEABLE)):height;
     }

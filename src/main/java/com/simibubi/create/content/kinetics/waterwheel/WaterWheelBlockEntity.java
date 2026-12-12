@@ -72,7 +72,7 @@ public class WaterWheelBlockEntity extends com.simibubi.create.content.kinetics.
         }
     }
 
-    private static boolean lavaAt(Level level,BlockPos pos,BlockPos offset){var target=pos.offset(offset);return level.isLoaded(target)&&level.getFluidState(target).getType().isSame(net.minecraft.world.level.material.Fluids.LAVA);}
+    private static boolean lavaAt(Level level,BlockPos pos,BlockPos offset){var target=pos.offset(offset);return level.isLoaded(target)&&com.simibubi.create.content.fluids.CreateFlowingFluid.isSame(level.getFluidState(target).getType(),net.minecraft.world.level.material.Fluids.LAVA);}
     private static int scoreAt(Level level, BlockPos pos, BlockPos offset, Direction.Axis axis) {
         var target = pos.offset(offset);
         if (!level.isLoaded(target)) return 0;

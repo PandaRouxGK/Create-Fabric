@@ -220,7 +220,7 @@ public final class CrushingWheelControllerBlockEntity extends com.simibubi.creat
         processingEntity = null; processingUUID = in.read("Entity", UUIDUtil.CODEC).orElse(null);
     }
     @Override public ClientboundBlockEntityDataPacket getUpdatePacket() { return ClientboundBlockEntityDataPacket.create(this); }
-    @Override public net.minecraft.nbt.CompoundTag getUpdateTag(HolderLookup.Provider registries) { return super.getUpdateTag(registries); }
+    @Override public net.minecraft.nbt.CompoundTag getUpdateTag(HolderGetter.Provider registries) { return super.getUpdateTag(registries); }
     private final com.simibubi.create.content.kinetics.belt.behaviour.DirectBeltInputBehaviour directBeltInput = com.simibubi.create.content.kinetics.belt.behaviour.DirectBeltInputBehaviour.createNative(this);
     @Override protected void addNativeBehaviours(java.util.List<com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour> behaviours) {
         super.addNativeBehaviours(behaviours);

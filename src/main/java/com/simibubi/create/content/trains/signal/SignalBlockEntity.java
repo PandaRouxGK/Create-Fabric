@@ -225,7 +225,7 @@ public final class SignalBlockEntity extends com.simibubi.create.foundation.bloc
   }
 
   @Override
-  public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+  public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
     return super.getUpdateTag(registries);
   }
 

@@ -64,8 +64,7 @@ final class RadialWrenchWorld implements LevelReader,ScheduledTickAccess {
     @Override public int getMinY(){return level.getMinY();}
     @Override public int getHeight(Heightmap.Types type,int x,int z){var chunk=getChunk(x>>4,z>>4,ChunkStatus.FULL,false);return chunk==null?getMinY():chunk.getHeight(type,x&15,z&15)+1;}
     @Override public int getSkyDarken(){return level.getSkyDarken();}
-    @Override public BiomeManager getBiomeManager(){return level.getBiomeManager().withDifferentSource(this);}
-    @Override public Holder<Biome> getUncachedNoiseBiome(int x,int y,int z){var chunk=getChunk(x>>2,z>>2,ChunkStatus.FULL,false);return chunk==null?registryAccess().lookupOrThrow(Registries.BIOME).getOrThrow(Biomes.PLAINS):chunk.getNoiseBiome(x,y,z);}
+    @Override public Holder<Biome> getUncachedBiome(int x,int y,int z){var chunk=getChunk(x>>2,z>>2,ChunkStatus.FULL,false);return chunk==null?registryAccess().lookupOrThrow(Registries.BIOME).getOrThrow(Biomes.PLAINS):chunk.getBiome(x,y,z);}
     @Override public boolean isClientSide(){return false;}
     @Override public int getSeaLevel(){return level.getSeaLevel();}
     @Override public DimensionType dimensionType(){return level.dimensionType();}

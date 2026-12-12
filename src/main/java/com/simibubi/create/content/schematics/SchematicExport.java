@@ -26,8 +26,14 @@ public final class SchematicExport {
             if(!LoadedEntityAccess.isReady(level,x,z))throw new IOException("Native schematic source terrain/entities are not fully ready");
             try{LoadedEntityAccess.requireGlueQueriesReady(level,new BlockPos(x<<4,origin.getY(),z<<4),glueQueries);}catch(com.simibubi.create.content.contraptions.AssemblyException unavailable){throw new IOException("Native schematic glue query has incomplete visible entity storage",unavailable);}
         }
-        var template=new StructureTemplate();template.fillFromWorld(level,origin,size,true,List.of(Blocks.AIR));var tag=template.save(new CompoundTag());
+        var serverLevel=serverLevel(level);if(serverLevel==null)throw new IOException("Native schematic export needs the server level of this world");
+        var template=StructureTemplate.createFromWorld(serverLevel,origin,size,"",true,List.of(Blocks.AIR));var tag=template.save(new CompoundTag());
         SchematicAndQuillItem.replaceStructureVoidWithAir(tag);SchematicAndQuillItem.clampGlueBoxes(level,new AABB(Vec3.atLowerCornerOf(origin),Vec3.atLowerCornerOf(origin.offset(size))),tag);return tag;
+    }
+    /** 26.4 builds a structure template from a server level only, so a client level resolves through the integrated server. */
+    private static net.minecraft.server.level.ServerLevel serverLevel(Level level){
+        if(level instanceof net.minecraft.server.level.ServerLevel server)return server;
+        var integrated=GlobalRegistryAccess.getServer();return integrated==null?null:integrated.getLevel(level.dimension());
     }
     @Nullable public static SchematicExportResult saveSchematic(Path directory,String requested,boolean overwrite,Level level,BlockPos first,BlockPos second){
         try{

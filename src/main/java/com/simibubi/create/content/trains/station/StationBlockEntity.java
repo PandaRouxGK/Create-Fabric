@@ -1,5 +1,6 @@
 package com.simibubi.create.content.trains.station;
 
+import net.minecraft.core.HolderGetter;
 import com.mojang.serialization.Codec;
 import com.simibubi.create.AllBlockEntityTypes;
 import com.simibubi.create.content.decoration.slidingDoor.DoorControl;
@@ -38,7 +39,7 @@ public final class StationBlockEntity extends com.simibubi.create.foundation.blo
 
   private StationTrainAssembly.Status trainAssemblyStatus=StationTrainAssembly.Status.NOT_CHECKED;
   private com.simibubi.create.content.contraptions.AssemblyException trainAssemblyFailure;
-  private HolderLookup.Provider loadedRegistries;
+  private HolderGetter.Provider loadedRegistries;
   public StationTrainAssembly.Status trainAssemblyStatus(){return trainAssemblyStatus;}
   public com.simibubi.create.content.contraptions.AssemblyException trainAssemblyFailure(){return trainAssemblyFailure;}
   public boolean tryAssemble(Player player){
@@ -621,7 +622,7 @@ public final class StationBlockEntity extends com.simibubi.create.foundation.blo
     out.putInt("DisassembledTrainColor",lastDisassembledMapColorIndex);
     out.putInt("FailedCarriageIndex",failedCarriageIndex);
     out.putString("TrainAssemblyStatus",trainAssemblyStatus.name());
-    if(trainAssemblyFailure!=null){var failure=new CompoundTag();com.simibubi.create.content.contraptions.AssemblyException.write(failure,level==null?Objects.requireNonNull(loadedRegistries,"Actual decoded station registries required"):level.registryAccess(),trainAssemblyFailure);out.store("TrainAssemblyFailure",CompoundTag.CODEC,failure);}
+    if(trainAssemblyFailure!=null){var failure=new CompoundTag();com.simibubi.create.content.contraptions.AssemblyException.write(failure,level==null?fullLookup(Objects.requireNonNull(loadedRegistries,"Actual decoded station registries required")):level.registryAccess(),trainAssemblyFailure);out.store("TrainAssemblyFailure",CompoundTag.CODEC,failure);}
     super.write(out, clientPacket);
   }
 
@@ -636,14 +637,14 @@ public final class StationBlockEntity extends com.simibubi.create.foundation.blo
     failedCarriageIndex=in.getIntOr("FailedCarriageIndex",-1);
     if(failedCarriageIndex < -1)throw new IllegalArgumentException("Invalid saved failed carriage index");
     trainAssemblyStatus=StationTrainAssembly.Status.valueOf(in.getStringOr("TrainAssemblyStatus","NOT_CHECKED"));
-    trainAssemblyFailure=com.simibubi.create.content.contraptions.AssemblyException.read(in.read("TrainAssemblyFailure",CompoundTag.CODEC).orElseGet(CompoundTag::new),in.lookup());
+    trainAssemblyFailure=com.simibubi.create.content.contraptions.AssemblyException.read(in.read("TrainAssemblyFailure",CompoundTag.CODEC).orElseGet(CompoundTag::new),fullLookup(in.lookup()));
     
   
         super.read(in, clientPacket);
     }
 
   @Override
-  public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+  public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
     var tag = super.getUpdateTag(registries);
     tag.remove("AssemblyEntryIntent");tag.remove("DisassembledTrainId");
     return tag;
@@ -669,4 +670,7 @@ public final class StationBlockEntity extends com.simibubi.create.foundation.blo
         ids.add("long_train");
         ids.add("conductor");
     }
+
+  /** The value input hands out a HolderGetter.Provider; the legacy assembly NBT codec still needs the full lookup. */
+  private static HolderLookup.Provider fullLookup(HolderGetter.Provider registries){if(registries instanceof HolderLookup.Provider full)return full;throw new IllegalStateException("Actual decoded station registries must provide registry lookups");}
 }

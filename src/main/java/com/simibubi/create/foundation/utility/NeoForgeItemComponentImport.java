@@ -126,7 +126,7 @@ public final class NeoForgeItemComponentImport {
                         if (!entity.contains("id")) {
                             var item = actualItem == null ? null : net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(actualItem);
                             if (!(item instanceof net.minecraft.world.item.SpawnEggItem)) throw invalid("Original entity component has no actual containing egg type");
-                            var actualType = net.minecraft.world.item.SpawnEggItem.getType(new net.minecraft.world.item.ItemStack(item));
+                            var actualType = net.minecraft.world.item.component.TypedEntityData.getType(new net.minecraft.world.item.ItemStack(item));
                             if (actualType == null) throw invalid("Original egg has no registered entity type");
                             entity.putString("id", net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(actualType).toString());
                         }
@@ -304,7 +304,7 @@ public final class NeoForgeItemComponentImport {
                     if (!(item instanceof net.minecraft.world.item.SpawnEggItem)) throw invalid("Original entity component has no actual containing entity type");
                     // A real registered egg determines its real default type. This temporary type
                     // probe carries no original components, UUID or material ownership.
-                    var actualType = net.minecraft.world.item.SpawnEggItem.getType(new net.minecraft.world.item.ItemStack(item));
+                    var actualType = net.minecraft.world.item.component.TypedEntityData.getType(new net.minecraft.world.item.ItemStack(item));
                     if (actualType == null) throw invalid("Original egg has no native default entity type");
                     entity.putString("id", net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(actualType).toString());
                 }

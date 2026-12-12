@@ -72,7 +72,7 @@ public final class DeployerOutputRecovery extends SavedData {
                     var problems=new ProblemReporter.Collector();
                     var decoded=EntityType.loadEntityRecursive(TagValueInput.create(problems,target.registryAccess(),receipt.serialized),target,EntitySpawnReason.LOAD,entity->entity);
                     if(!current(level))return;
-                    if(!problems.isEmpty()||!(decoded instanceof ItemEntity||decoded instanceof PackageEntity)||!decoded.getUUID().equals(id))
+                    if(problems.hasAnyProblems()||!(decoded instanceof ItemEntity||decoded instanceof PackageEntity)||!decoded.getUUID().equals(id))
                         throw new IllegalStateException("Invalid saved actual Deployer output entity: "+problems.getReport());
                     receipt.pending=decoded;receipt.serialized=null;setDirty();
                 }

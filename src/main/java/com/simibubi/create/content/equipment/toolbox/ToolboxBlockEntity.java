@@ -64,7 +64,7 @@ ToolboxHandler.onLoad(box);if(!level.isClientSide()){if(box.uniqueId==null){box.
     @Override protected void read(ValueInput in, boolean clientPacket){in.read("Inventory",ToolboxInventory.SAVED_INVENTORY_CODEC).ifPresent(inventory::copyFrom);uniqueId=in.read("UniqueId",UUIDUtil.CODEC).orElse(null);customName=in.read("CustomName",ComponentSerialization.CODEC).orElse(null);openCount=Math.max(0,in.getIntOr("OpenCount",0));
         super.read(in, clientPacket);
     }
-    @Override public CompoundTag getUpdateTag(HolderLookup.Provider registries){var tag=super.getUpdateTag(registries);tag.putInt("OpenCount",openCount);return tag;}
+    @Override public CompoundTag getUpdateTag(HolderGetter.Provider registries){var tag=super.getUpdateTag(registries);tag.putInt("OpenCount",openCount);return tag;}
     @Override public ClientboundBlockEntityDataPacket getUpdatePacket(){return ClientboundBlockEntityDataPacket.create(this);}
     @Override protected void applyImplicitComponents(DataComponentGetter components){super.applyImplicitComponents(components);setUniqueId(components.get(AllDataComponents.TOOLBOX_UUID));readInventory(components.get(AllDataComponents.TOOLBOX_INVENTORY));customName=components.get(DataComponents.CUSTOM_NAME);}
     @Override protected void collectImplicitComponents(DataComponentMap.Builder components){super.collectImplicitComponents(components);if(uniqueId==null&&(level==null||!level.isClientSide()))uniqueId=UUID.randomUUID();if(uniqueId!=null)components.set(AllDataComponents.TOOLBOX_UUID,uniqueId);components.set(AllDataComponents.TOOLBOX_INVENTORY,inventory.frozenCopy());if(customName!=null)components.set(DataComponents.CUSTOM_NAME,customName);}

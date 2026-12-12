@@ -30,6 +30,6 @@ public class StickerBlockEntity extends com.simibubi.create.foundation.blockEnti
         if(next!=target){if(next==0&&target==1&&isAttachedToBlock())playSound(false);target=next;}
     }
     private void playSound(boolean attach){level.playLocalSound(worldPosition,AllSoundEvents.SLIME_ADDED,SoundSource.BLOCKS,.35f,attach?.75f:.2f,false);}
-    @Override public CompoundTag getUpdateTag(HolderLookup.Provider registries){return super.getUpdateTag(registries);}
+    @Override public CompoundTag getUpdateTag(HolderGetter.Provider registries){return super.getUpdateTag(registries);}
     @Override public ClientboundBlockEntityDataPacket getUpdatePacket(){return ClientboundBlockEntityDataPacket.create(this);}
 }

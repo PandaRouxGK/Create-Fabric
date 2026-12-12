@@ -41,5 +41,5 @@ public abstract class PackagePortBlockEntity extends com.simibubi.create.foundat
     @Override protected void write(ValueOutput out, boolean clientPacket){super.write(out, clientPacket);inventory.write(out);out.putString("AddressFilter",addressFilter);out.putBoolean("AcceptsPackages",acceptsPackages);if(target!=null)out.store("Target",PackagePortTarget.CODEC,target);}
     @Override protected void read(ValueInput in, boolean clientPacket){super.read(in, clientPacket);inventory.read(in);addressFilter=in.getStringOr("AddressFilter","");acceptsPackages=in.getBooleanOr("AcceptsPackages",true);target=in.read("Target",PackagePortTarget.CODEC).orElse(null);}
     @Override public ClientboundBlockEntityDataPacket getUpdatePacket(){return ClientboundBlockEntityDataPacket.create(this);}
-    @Override public CompoundTag getUpdateTag(HolderLookup.Provider registries){return super.getUpdateTag(registries);}
+    @Override public CompoundTag getUpdateTag(HolderGetter.Provider registries){return super.getUpdateTag(registries);}
 }

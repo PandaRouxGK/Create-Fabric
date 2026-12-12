@@ -1,5 +1,6 @@
 package com.simibubi.create.content.fluids.transfer;
 
+import com.simibubi.create.content.fluids.CreateFlowingFluid;
 import com.simibubi.create.foundation.fluid.FluidStack;
 import net.fabricmc.fabric.api.transfer.v1.fluid.*;
 import net.minecraft.world.item.*;
@@ -23,7 +24,7 @@ public final class GenericItemFilling {
 
     public static Result preview(ItemStack stack, FluidStack available) {
         if (stack.isEmpty() || available.isEmpty() || stack.is(Items.MILK_BUCKET)) return null;
-        if (stack.is(Items.GLASS_BOTTLE) && available.variant().getFluid().isSame(Fluids.WATER))
+        if (stack.is(Items.GLASS_BOTTLE) && CreateFlowingFluid.isSame(available.variant().getFluid(),Fluids.WATER))
             return new Result(BOTTLE, PotionContents.createItemStack(Items.POTION, Potions.WATER));
         if(stack.is(Items.GLASS_BOTTLE)&&available.variant().isOf(com.simibubi.create.AllFluids.POTION))return new Result(BOTTLE,com.simibubi.create.content.fluids.potion.PotionFluidHandler.fillBottle(available.variant()));
         if(stack.is(Items.GLASS_BOTTLE)&&available.variant().isOf(com.simibubi.create.AllFluids.TEA))return new Result(BOTTLE,new ItemStack(com.simibubi.create.AllItems.BUILDERS_TEA));

@@ -1,5 +1,6 @@
 package com.simibubi.create.content.logistics.packager;
 
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import com.simibubi.create.*;
 import com.simibubi.create.content.logistics.box.PackageItem;
 import com.simibubi.create.foundation.utility.LoadedLevelAccess;
@@ -19,7 +20,7 @@ import net.minecraft.world.phys.BlockHitResult;
 public class PackagerBlock extends BaseEntityBlock {
     public static final EnumProperty<Direction> FACING=BlockStateProperties.FACING;
     public static final BooleanProperty POWERED=BlockStateProperties.POWERED,LINKED=BooleanProperty.create("linked");
-    public PackagerBlock(Properties properties){super(properties.strength(3,6).requiresCorrectToolForDrops().noOcclusion().isRedstoneConductor((state,level,pos)->false).mapColor(net.minecraft.world.level.material.MapColor.TERRACOTTA_BLUE).sound(SoundType.NETHERITE_BLOCK));var state=defaultBlockState().setValue(FACING,Direction.NORTH).setValue(POWERED,false);if(state.hasProperty(LINKED))state=state.setValue(LINKED,false);registerDefaultState(state);}
+    public PackagerBlock(Properties properties){super(properties.strength(3,6).requiresCorrectToolForDrops().noOcclusion().isRedstoneConductor((state,level,pos)->false).mapColor(net.minecraft.world.level.material.MapColor.TERRACOTTA_BLUE).sound(BlockSoundSets.NETHERITE_BLOCK));var state=defaultBlockState().setValue(FACING,Direction.NORTH).setValue(POWERED,false);if(state.hasProperty(LINKED))state=state.setValue(LINKED,false);registerDefaultState(state);}
     @Override public void setPlacedBy(net.minecraft.world.level.Level level,net.minecraft.core.BlockPos pos,net.minecraft.world.level.block.state.BlockState state,net.minecraft.world.entity.LivingEntity placer,net.minecraft.world.item.ItemStack stack){super.setPlacedBy(level,pos,state,placer,stack);if(com.simibubi.create.foundation.utility.LoadedLevelAccess.blockEntity(level,pos) instanceof PackagerBlockEntity device)device.sourceAdvancements.place(placer);}
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> builder){builder.add(FACING,POWERED,LINKED);}
     @Override protected RenderShape getRenderShape(BlockState state){return RenderShape.MODEL;}

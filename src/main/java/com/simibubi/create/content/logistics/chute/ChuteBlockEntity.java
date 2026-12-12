@@ -201,7 +201,7 @@ public class ChuteBlockEntity extends com.simibubi.create.foundation.blockEntity
     }
     private static float finite(float value){return Float.isFinite(value)?value:0;}
     @Override public ClientboundBlockEntityDataPacket getUpdatePacket(){return ClientboundBlockEntityDataPacket.create(this);}
-    @Override public CompoundTag getUpdateTag(HolderLookup.Provider registries){return super.getUpdateTag(registries);}
+    @Override public CompoundTag getUpdateTag(HolderGetter.Provider registries){return super.getUpdateTag(registries);}
     @Override public boolean addToGoggleTooltip(List<Component> tooltip,boolean sneaking){tooltip.add(Component.translatable("create.tooltip.chute.header"));if(pull==0&&push==0)tooltip.add(Component.translatable("create.tooltip.chute.no_fans_attached"));if(pull!=0)tooltip.add(Component.translatable("create.tooltip.chute.fans_"+(pull>0?"pull_up":"push_down")));if(push!=0)tooltip.add(Component.translatable("create.tooltip.chute.fans_"+(push>0?"push_up":"pull_down")));tooltip.add(Component.translatable("create.tooltip.chute.items_move_"+(getItemMotion()<0?"down":"up")));if(!item.isEmpty())tooltip.add(Component.translatable("create.tooltip.chute.contains",item.getHoverName(),item.getCount()));return true;}
     private final com.simibubi.create.content.kinetics.belt.behaviour.DirectBeltInputBehaviour directBeltInput = com.simibubi.create.content.kinetics.belt.behaviour.DirectBeltInputBehaviour.createNative(this);
     @Override protected void addNativeBehaviours(java.util.List<com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour> behaviours) {

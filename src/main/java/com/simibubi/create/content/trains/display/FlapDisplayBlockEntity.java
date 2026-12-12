@@ -1,5 +1,7 @@
 package com.simibubi.create.content.trains.display;
 
+import com.simibubi.create.foundation.utility.BlockSoundCompat;
+import com.simibubi.create.foundation.utility.DyeHelper;
 import com.simibubi.create.*;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import com.simibubi.create.foundation.utility.*;
@@ -32,7 +34,7 @@ public final class FlapDisplayBlockEntity extends KineticBlockEntity {
 
         KineticBlockEntity.tick(level,pos,state,entity);entity.isRunning=entity.isSpeedRequirementFulfilled();if(!level.isClientSide()){if(Math.floorMod(level.getGameTime()+pos.asLong(),10)==0)entity.updateControllerStatus();return;}
         if(!entity.isRunning||!entity.isController)return;int active=0;for(var layout:entity.getLines())for(var section:layout.getSections())active+=section.tick(Math.abs(entity.getSpeed())>128,level.getRandom());if(active==0)return;
-        float volume=Math.clamp(active/20f,.25f,1.5f),background=Math.clamp(active/40f,.25f,1);var middle=pos.relative(entity.getDirection().getClockWise(),entity.xSize/2).below(entity.ySize/2);level.playLocalSound(middle.getX(),middle.getY(),middle.getZ(),AllSoundEvents.SCROLL_VALUE,SoundSource.BLOCKS,volume,.56f,false);level.playLocalSound(middle.getX(),middle.getY(),middle.getZ(),SoundEvents.CALCITE_HIT,SoundSource.BLOCKS,.35f*background,1.95f,false);
+        float volume=Math.clamp(active/20f,.25f,1.5f),background=Math.clamp(active/40f,.25f,1);var middle=pos.relative(entity.getDirection().getClockWise(),entity.xSize/2).below(entity.ySize/2);level.playLocalSound(middle.getX(),middle.getY(),middle.getZ(),AllSoundEvents.SCROLL_VALUE,SoundSource.BLOCKS,volume,.56f,false);level.playLocalSound(middle.getX(),middle.getY(),middle.getZ(),BlockSoundCompat.hitSound(SoundEvents.CALCITE).value(),SoundSource.BLOCKS,.35f*background,1.95f,false);
     
         }
     }

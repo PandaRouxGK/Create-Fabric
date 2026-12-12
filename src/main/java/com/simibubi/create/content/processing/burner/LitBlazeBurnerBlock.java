@@ -1,5 +1,6 @@
 package com.simibubi.create.content.processing.burner;
 
+import com.simibubi.create.foundation.utility.BlockSoundCompat;
 import com.simibubi.create.*;
 import java.util.Locale;
 import net.minecraft.core.*;
@@ -41,7 +42,7 @@ public final class LitBlazeBurnerBlock extends Block {
             return InteractionResult.SUCCESS;
         }
         if(state.getValue(FLAME_TYPE)==FlameType.REGULAR&&stack.is(ItemTags.SOUL_FIRE_BASE_BLOCKS)) {
-            level.playSound(player,pos,SoundEvents.SOUL_SAND_PLACE,SoundSource.BLOCKS,1,level.getRandom().nextFloat()*0.4f+0.8f);
+            level.playSound(player,pos,BlockSoundCompat.placeSound(net.minecraft.sounds.SoundEvents.SOUL_SAND),SoundSource.BLOCKS,1,level.getRandom().nextFloat()*0.4f+0.8f);
             if(!level.isClientSide())level.setBlockAndUpdate(pos,state.setValue(FLAME_TYPE,FlameType.SOUL));
             return InteractionResult.SUCCESS;
         }

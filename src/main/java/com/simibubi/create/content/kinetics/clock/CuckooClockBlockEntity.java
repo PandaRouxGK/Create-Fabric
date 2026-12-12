@@ -1,4 +1,5 @@
 package com.simibubi.create.content.kinetics.clock;
+import com.simibubi.create.foundation.utility.BlockSoundCompat;
 import com.simibubi.create.AllBlockEntityTypes;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import com.simibubi.create.foundation.damageTypes.CreateDamageSources;
@@ -39,7 +40,7 @@ clock.tick();
 KineticBlockEntity.tick(level,worldPosition,getBlockState(),this);tickClock();
         }
     }
- @Override public CompoundTag getUpdateTag(HolderLookup.Provider registries){var tag=super.getUpdateTag(registries);if(sendAnimationUpdate&&animationType!=null)tag.putString("Animation",animationType.name());sendAnimationUpdate=false;return tag;}
+ @Override public CompoundTag getUpdateTag(HolderGetter.Provider registries){var tag=super.getUpdateTag(registries);if(sendAnimationUpdate&&animationType!=null)tag.putString("Animation",animationType.name());sendAnimationUpdate=false;return tag;}
  @Override protected void read(ValueInput input, boolean clientPacket){super.read(input, clientPacket);if(level!=null&&level.isClientSide())input.getString("Animation").ifPresent(name->{try{animationType=Animation.valueOf(name);}catch(IllegalArgumentException invalid){animationType=Animation.NONE;}animationProgress.startWithValue(0);});}
  private Vec3 offsetRandomly(Vec3 vector,float radius){var random=level.getRandom();return new Vec3(vector.x+(random.nextFloat()-.5f)*2*radius,vector.y+(random.nextFloat()-.5f)*2*radius,vector.z+(random.nextFloat()-.5f)*2*radius);}
 	private void tickClock() {
@@ -123,7 +124,7 @@ KineticBlockEntity.tick(level,worldPosition,getBlockState(),this);tickClock();
 						playSound(SoundEvents.CHEST_OPEN, 1 / 16f, 2f);
 					if (value == phase) {
 						if (animationType == Animation.PIG)
-							playSound(SoundEvents.PIG_SOUNDS.get(net.minecraft.world.entity.animal.pig.PigSoundVariants.SoundSet.CLASSIC).adultSounds().ambientSound().value(), 1 / 4f, 1f);
+							playSound(BlockSoundCompat.event(SoundEvents.PIG_SOUNDS.get(net.minecraft.world.entity.animal.pig.PigSoundVariants.SoundSet.CLASSIC).adultSounds().ambientSound()), 1 / 4f, 1f);
 						else
 							playSound(SoundEvents.CREEPER_HURT, 1 / 4f, 3f);
 					}

@@ -47,7 +47,7 @@ public final class FactoryPanelMenu extends AbstractContainerMenu {
         if(inventory.player.level().isClientSide()){
             owner=new FactoryPanelBlockEntity(position.pos(),AllBlocks.FACTORY_GAUGE.defaultBlockState());owner.setLevel(inventory.player.level());owner.loadWithComponents(net.minecraft.world.level.storage.TagValueInput.create(net.minecraft.util.ProblemReporter.DISCARDING,inventory.player.registryAccess(),opening.state));
         }else owner=(FactoryPanelBlockEntity)LoadedLevelAccess.blockEntity(inventory.player.level(),position.pos());
-        sample.setItem(0,panel().getFilter().copy());addSlot(new Slot(sample,0,184,48){@Override public boolean mayPlace(ItemStack stack){return false;}@Override public boolean mayPickup(Player player){return false;}});addStandardInventorySlots(inventory,242,100);
+        sample.setItem(0,panel().getFilter().copy());addSlot(new Slot(sample,0,184,48,Slot.Section.CONTAINER){@Override public boolean mayPlace(ItemStack stack){return false;}@Override public boolean mayPickup(Player player){return false;}});addStandardInventorySlots(inventory,242,100);
         for(int index=0;index<values.length;index++)for(int half=0;half<2;half++){final int i=index,shift=half*16;addDataSlot(new DataSlot(){@Override public int get(){int value=inventory.player.level().isClientSide()?values[i]:switch(i){case 0->panel().getLevelInStorage();case 1->panel().getPromised();case 2->panel().getUnloadedLinks();case 3->panel().count;default->panel().upTo?1:0;};return value>>>shift&0xFFFF;}@Override public void set(int value){values[i]=values[i]&~(0xFFFF<<shift)|(value&0xFFFF)<<shift;}});}
     }
     public FactoryPanelBehaviour panel() { return owner.panels.get(position.slot()); }

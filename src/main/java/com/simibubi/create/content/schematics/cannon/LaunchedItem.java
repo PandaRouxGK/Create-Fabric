@@ -1,5 +1,6 @@
 package com.simibubi.create.content.schematics.cannon;
 
+import com.simibubi.create.foundation.utility.BlockSoundCompat;
 import com.simibubi.create.*;
 import com.simibubi.create.content.kinetics.belt.*;
 import com.simibubi.create.content.kinetics.belt.item.BeltConnectorItem;
@@ -80,16 +81,16 @@ public abstract class LaunchedItem {
     protected final void handoff(com.simibubi.create.content.schematics.requirement.ItemRequirement requirement){prepareHandoff(requirement).apply();}
     protected final void handoffAll(){if(!paidOriginals.isEmpty()){paidOriginals=List.of();custodyRevision++;}}
     protected abstract boolean place(Level level);
-    public CompoundTag serializeNBT(HolderLookup.Provider registries){return serializeNBT(registries,true);}
+    public CompoundTag serializeNBT(HolderGetter.Provider registries){return serializeNBT(registries,true);}
     public void write(ValueOutput out,boolean privateData){
         out.putInt("TotalTicks",totalTicks);out.putInt("TicksLeft",ticksRemaining);out.store("Stack",ItemStack.OPTIONAL_CODEC,stack);out.store("Target",BlockPos.CODEC,target);out.store("JobId",UUIDUtil.CODEC,jobId);out.putBoolean("Completed",completed);out.putBoolean("PaymentRecorded",paymentRecorded);out.putBoolean("Retired",retired);if(privateData&&!paidOriginals.isEmpty())out.store("PaidOriginals",ItemStack.OPTIONAL_CODEC.listOf(),paidOriginals);
         if(this instanceof ForBlockState block){if(block.publishedState!=null)out.store("PublishedState",CompoundTag.CODEC,NbtUtils.writeBlockState(block.publishedState));out.store("BlockState",CompoundTag.CODEC,NbtUtils.writeBlockState(block.state));if(block.data!=null){var data=block.data.copy();data.remove("x");data.remove("y");data.remove("z");data.remove("id");out.store("Data",CompoundTag.CODEC,data);}}
         if(this instanceof ForBelt belt){out.putInt("Length",belt.length);out.putBoolean("BeltPublicationStarted",belt.publicationStarted);out.putIntArray("Casing",Arrays.stream(belt.casings).mapToInt(Enum::ordinal).toArray());}
         if(this instanceof ForEntity launched){if(launched.entity!=null){var entityData=out.child("Entity");if(!launched.entity.save(entityData))throw new IllegalArgumentException("Owned native schematic entity refuses durable saving");NbtUtils.addCurrentDataVersion(entityData);}else if(launched.deferredTag!=null)out.store("Entity",CompoundTag.CODEC,launched.deferredTag);}
     }
-    public CompoundTag serializeNBT(HolderLookup.Provider registries,boolean privateData){var out=TagValueOutput.createWithContext(ProblemReporter.DISCARDING,registries);write(out,privateData);return out.buildResult();}
-    protected void readNBT(CompoundTag tag,HolderLookup.Provider registries,HolderGetter<Block> blocks){target=tag.read("Target",BlockPos.CODEC).orElseThrow(()->new IllegalArgumentException("Missing actual schematic launch target"));totalTicks=tag.getIntOr("TotalTicks",-1);ticksRemaining=tag.getIntOr("TicksLeft",-1);if(totalTicks<0||ticksRemaining<0||ticksRemaining>totalTicks)throw new IllegalArgumentException("Invalid native launch duration");stack=tag.read("Stack",ItemStack.OPTIONAL_CODEC,registries.createSerializationContext(NbtOps.INSTANCE)).orElse(ItemStack.EMPTY);jobId=tag.read("JobId",UUIDUtil.CODEC).orElseGet(UUID::randomUUID);var data=tag.read("PaidOriginals",ItemStack.OPTIONAL_CODEC.listOf(),registries.createSerializationContext(NbtOps.INSTANCE));if(tag.contains("PaidOriginals")&&data.isEmpty())throw new IllegalArgumentException("Malformed original paid schematic launch custody");paidOriginals=data.orElse(List.of()).stream().filter(item->!item.isEmpty()).map(ItemStack::copy).toList();paymentRecorded=tag.getBooleanOr("PaymentRecorded",true);retired=tag.getBooleanOr("Retired",false);if(retired&&!paidOriginals.isEmpty())throw new IllegalArgumentException("Retired schematic launch still claims original custody");completed=tag.getBooleanOr("Completed",false);if(completed&&!paidOriginals.isEmpty())throw new IllegalArgumentException("Completed native schematic launch still claims paid original custody");}
-    public static LaunchedItem fromNBT(CompoundTag tag,HolderLookup.Provider registries,HolderGetter<Block> blocks){LaunchedItem job=tag.contains("Length")?new ForBelt():tag.contains("BlockState")?new ForBlockState():new ForEntity();job.readNBT(tag,registries,blocks);return job;}
+    public CompoundTag serializeNBT(HolderGetter.Provider registries,boolean privateData){var out=TagValueOutput.createWithContext(ProblemReporter.DISCARDING,registries);write(out,privateData);return out.buildResult();}
+    protected void readNBT(CompoundTag tag,HolderGetter.Provider registries,HolderGetter<Block> blocks){target=tag.read("Target",BlockPos.CODEC).orElseThrow(()->new IllegalArgumentException("Missing actual schematic launch target"));totalTicks=tag.getIntOr("TotalTicks",-1);ticksRemaining=tag.getIntOr("TicksLeft",-1);if(totalTicks<0||ticksRemaining<0||ticksRemaining>totalTicks)throw new IllegalArgumentException("Invalid native launch duration");stack=tag.read("Stack",ItemStack.OPTIONAL_CODEC,registries.createSerializationContext(NbtOps.INSTANCE)).orElse(ItemStack.EMPTY);jobId=tag.read("JobId",UUIDUtil.CODEC).orElseGet(UUID::randomUUID);var data=tag.read("PaidOriginals",ItemStack.OPTIONAL_CODEC.listOf(),registries.createSerializationContext(NbtOps.INSTANCE));if(tag.contains("PaidOriginals")&&data.isEmpty())throw new IllegalArgumentException("Malformed original paid schematic launch custody");paidOriginals=data.orElse(List.of()).stream().filter(item->!item.isEmpty()).map(ItemStack::copy).toList();paymentRecorded=tag.getBooleanOr("PaymentRecorded",true);retired=tag.getBooleanOr("Retired",false);if(retired&&!paidOriginals.isEmpty())throw new IllegalArgumentException("Retired schematic launch still claims original custody");completed=tag.getBooleanOr("Completed",false);if(completed&&!paidOriginals.isEmpty())throw new IllegalArgumentException("Completed native schematic launch still claims paid original custody");}
+    public static LaunchedItem fromNBT(CompoundTag tag,HolderGetter.Provider registries,HolderGetter<Block> blocks){LaunchedItem job=tag.contains("Length")?new ForBelt():tag.contains("BlockState")?new ForBlockState():new ForEntity();job.readNBT(tag,registries,blocks);return job;}
     public static class ForBlockState extends LaunchedItem {
         public BlockState state;public CompoundTag data;
         protected BlockState publishedState;
@@ -105,7 +106,7 @@ public abstract class LaunchedItem {
             @Override public void partialDataAccepted(BlockEntity actual){handoff(com.simibubi.create.content.schematics.SchematicPublication.installedAdditional(materialState,source,actual));}
         };}
         @Override protected boolean place(Level level){return retainsPublishedBase(level)&&SchematicPlacement.placeBlock(level,state,target,stack,data,publication(state,level));}
-        @Override protected void readNBT(CompoundTag tag,HolderLookup.Provider registries,HolderGetter<Block> blocks){super.readNBT(tag,registries,blocks);var encoded=tag.getCompound("BlockState").orElseThrow(()->new IllegalArgumentException("Missing actual launch block state"));var id=net.minecraft.resources.Identifier.tryParse(encoded.getStringOr("id",""));if(id==null||!net.minecraft.core.registries.BuiltInRegistries.BLOCK.containsKey(id))throw new IllegalArgumentException("Paid launch references an unavailable actual block");state=NbtUtils.readBlockState(blocks,encoded);publishedState=tag.getCompound("PublishedState").map(value->{var identity=net.minecraft.resources.Identifier.tryParse(value.getStringOr("id",""));if(identity==null||!net.minecraft.core.registries.BuiltInRegistries.BLOCK.containsKey(identity))throw new IllegalArgumentException("Actual published schematic base requires an unavailable block");return NbtUtils.readBlockState(blocks,value);}).orElse(null);data=tag.getCompound("Data").map(CompoundTag::copy).orElse(null);}
+        @Override protected void readNBT(CompoundTag tag,HolderGetter.Provider registries,HolderGetter<Block> blocks){super.readNBT(tag,registries,blocks);var encoded=tag.getCompound("BlockState").orElseThrow(()->new IllegalArgumentException("Missing actual launch block state"));var id=net.minecraft.resources.Identifier.tryParse(encoded.getStringOr("id",""));if(id==null||!net.minecraft.core.registries.BuiltInRegistries.BLOCK.containsKey(id))throw new IllegalArgumentException("Paid launch references an unavailable actual block");state=NbtUtils.readBlockState(blocks,encoded);publishedState=tag.getCompound("PublishedState").map(value->{var identity=net.minecraft.resources.Identifier.tryParse(value.getStringOr("id",""));if(identity==null||!net.minecraft.core.registries.BuiltInRegistries.BLOCK.containsKey(identity))throw new IllegalArgumentException("Actual published schematic base requires an unavailable block");return NbtUtils.readBlockState(blocks,value);}).orElse(null);data=tag.getCompound("Data").map(CompoundTag::copy).orElse(null);}
     }
     public static final class ForBelt extends ForBlockState {
         public int length;public BeltBlockEntity.CasingType[] casings;
@@ -127,7 +128,7 @@ public abstract class LaunchedItem {
             for(int i=0;i<length;i++)chain.add(target.offset(offset.multiply(i)));
             return chain;
         }
-        @Override protected void readNBT(CompoundTag tag,HolderLookup.Provider registries,HolderGetter<Block> blocks){
+        @Override protected void readNBT(CompoundTag tag,HolderGetter.Provider registries,HolderGetter<Block> blocks){
             super.readNBT(tag,registries,blocks);publicationStarted=tag.getBooleanOr("BeltPublicationStarted",publishedState!=null);length=tag.getIntOr("Length",0);
             var values=tag.getIntArray("Casing").orElse(new int[0]);if(length<2||values.length!=length)throw new IllegalArgumentException("Invalid native belt launch length/casing map");
             casings=new BeltBlockEntity.CasingType[length];for(int i=0;i<length;i++){int ordinal=values[i];if(ordinal<0||ordinal>=BeltBlockEntity.CasingType.values().length)throw new IllegalArgumentException("Invalid native belt casing");casings[i]=BeltBlockEntity.CasingType.values()[ordinal];}validate();
@@ -207,7 +208,7 @@ public abstract class LaunchedItem {
             }
             // Every real segment is present before its one source shaft receipt crosses into world custody.
             handoffAll();publicationStarted=true;publishedState=LoadedLevelAccess.blockState(level,target);publicationChanged();
-            if(!finishPublished(level,chain))return false;level.playSound(null,target,net.minecraft.sounds.SoundEvents.WOOL_PLACE,net.minecraft.sounds.SoundSource.BLOCKS,.5f,1);return true;
+            if(!finishPublished(level,chain))return false;level.playSound(null,target,BlockSoundCompat.placeSound(net.minecraft.sounds.SoundEvents.WOOL),net.minecraft.sounds.SoundSource.BLOCKS,.5f,1);return true;
         }
     }
 
@@ -223,6 +224,6 @@ public abstract class LaunchedItem {
             if(entity.getType().onlyOpCanSetNbt())return false;var existing=server.getEntity(entity.getUUID());if(existing!=null)return existing.getType()==entity.getType()&&existing.entityTags().contains(marker());
             try{return server.addFreshEntity(entity);}finally{var published=server.getEntity(entity.getUUID());if(published!=null&&published.getType()==entity.getType()&&published.entityTags().contains(marker()))handoffAll();}
         }
-        @Override protected void readNBT(CompoundTag tag,HolderLookup.Provider registries,HolderGetter<Block> blocks){super.readNBT(tag,registries,blocks);entity=null;deferredTag=tag.getCompound("Entity").map(CompoundTag::copy).orElseThrow(()->new IllegalArgumentException("Missing actual native launched entity data"));}
+        @Override protected void readNBT(CompoundTag tag,HolderGetter.Provider registries,HolderGetter<Block> blocks){super.readNBT(tag,registries,blocks);entity=null;deferredTag=tag.getCompound("Entity").map(CompoundTag::copy).orElseThrow(()->new IllegalArgumentException("Missing actual native launched entity data"));}
     }
 }

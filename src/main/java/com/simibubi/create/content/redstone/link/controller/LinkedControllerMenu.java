@@ -23,7 +23,7 @@ public final class LinkedControllerMenu extends AbstractContainerMenu{
         super(TYPE,id);this.inventory=inventory;this.controller=controller;this.ownerSlot=ownerSlot;
         var samples=LinkedControllerItem.getFrequencyItems(controller);for(int slot=0;slot<samples.size();slot++)ghosts.setItem(slot,samples.get(slot));
         addStandardInventorySlots(inventory,8,131);
-        for(int slot=0;slot<12;slot++){int column=slot/2,row=slot%2;addSlot(new Slot(ghosts,slot,12+column*24+(column>3?11:0),34+row*18){
+        for(int slot=0;slot<12;slot++){int column=slot/2,row=slot%2;addSlot(new Slot(ghosts,slot,12+column*24+(column>3?11:0),34+row*18,Slot.Section.CONTAINER){
             @Override public boolean mayPlace(ItemStack stack){return false;}@Override public boolean mayPickup(Player player){return false;}@Override public boolean isFake(){return true;}
         });}
     }

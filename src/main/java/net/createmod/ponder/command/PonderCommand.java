@@ -1,6 +1,8 @@
 // Ponder1.0.82 command semantics, MIT; native26.3 permission sets and typed S2C.
 package net.createmod.ponder.command;
 
+import net.minecraft.server.permissions.Permissions;
+import net.minecraft.server.permissions.PermissionCheck;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.builder.ArgumentBuilder;
 import java.util.Collection;
@@ -15,14 +17,14 @@ import net.minecraft.server.level.ServerPlayer;
 
 public final class PonderCommand {
     static ArgumentBuilder<CommandSourceStack,?> register(){
-        return Commands.literal("ponder").requires(Commands.hasPermission(Commands.LEVEL_ALL))
+        return Commands.literal("ponder").requires(Commands.hasPermission(PermissionCheck.AlwaysPass.INSTANCE))
             .executes(ctx->openScene("ponder:tags",List.of(ctx.getSource().getPlayerOrException())))
             .then(Commands.literal("reload").executes(ctx->{ServerPlayNetworking.send(ctx.getSource().getPlayerOrException(),PonderActionPayload.reload());return Command.SINGLE_SUCCESS;}))
             .then(Commands.literal("index").executes(ctx->openScene("ponder:index",List.of(ctx.getSource().getPlayerOrException()))))
             .then(Commands.literal("tags").executes(ctx->openScene("ponder:tags",List.of(ctx.getSource().getPlayerOrException()))))
             .then(Commands.argument("scene",IdentifierArgument.id())
                 .executes(ctx->openScene(IdentifierArgument.getId(ctx,"scene").toString(),List.of(ctx.getSource().getPlayerOrException())))
-                .then(Commands.argument("targets",EntityArgument.players()).requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                .then(Commands.argument("targets",EntityArgument.players()).requires(Commands.hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_GAMEMASTER)))
                     .executes(ctx->openScene(IdentifierArgument.getId(ctx,"scene").toString(),EntityArgument.getPlayers(ctx,"targets")))));
     }
     private static int openScene(String scene,Collection<? extends ServerPlayer> players){

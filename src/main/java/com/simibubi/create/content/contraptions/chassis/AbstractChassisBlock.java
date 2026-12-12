@@ -1,5 +1,6 @@
 package com.simibubi.create.content.contraptions.chassis;
 
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import com.simibubi.create.*;
 import com.simibubi.create.api.contraption.transformable.TransformableBlock;
 import com.simibubi.create.content.contraptions.StructureTransform;
@@ -24,7 +25,7 @@ import net.minecraft.world.phys.BlockHitResult;
 /** Chassis glue is a face setting, separate from an explicit Super Glue entity. */
 public abstract class AbstractChassisBlock extends RotatedPillarBlock implements EntityBlock,TransformableBlock {
     public static final TagKey<Item> SLIMEBALLS=TagKey.create(Registries.ITEM,Identifier.fromNamespaceAndPath("c","slimeballs"));
-    protected AbstractChassisBlock(Properties properties){super(properties.strength(2).sound(SoundType.WOOD));}
+    protected AbstractChassisBlock(Properties properties){super(properties.strength(2).sound(BlockSoundSets.WOOD));}
     public abstract BooleanProperty getGlueableSide(BlockState state,Direction face);
     public boolean glueAllowedOnSide(BlockGetter level,BlockPos pos,BlockState state,Direction side){return true;}
     /** Used by both native glue input paths to defer exactly the same permitted face interaction. */

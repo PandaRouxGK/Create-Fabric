@@ -1,5 +1,7 @@
 package com.simibubi.create.infrastructure.command;
 
+import net.minecraft.server.permissions.Permissions;
+import net.minecraft.server.permissions.PermissionCheck;
 import com.mojang.brigadier.builder.ArgumentBuilder;
 import com.mojang.brigadier.exceptions.*;
 import com.simibubi.create.content.contraptions.minecart.CouplingHandler;
@@ -19,7 +21,7 @@ public final class CouplingCommand {
     private static final DynamicCommandExceptionType TWO_CARTS=new DynamicCommandExceptionType(count->Component.literal("Your selector targeted "+count+" entities. You can only couple 2 Minecarts at a time."));
     public static void register(){CommandRegistrationCallback.EVENT.register((dispatcher,registries,environment)->dispatcher.register(Commands.literal("create").then(tree())));}
     public static ArgumentBuilder<CommandSourceStack,?> tree(){
-        return Commands.literal("coupling").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+        return Commands.literal("coupling").requires(Commands.hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_GAMEMASTER)))
             .then(Commands.literal("add")
                 .then(Commands.argument("cart1",EntityArgument.entity()).then(Commands.argument("cart2",EntityArgument.entity()).executes(ctx->add(ctx.getSource(),EntityArgument.getEntity(ctx,"cart1"),EntityArgument.getEntity(ctx,"cart2")))))
                 .then(Commands.argument("carts",EntityArgument.entities()).executes(ctx->{var values=List.copyOf(EntityArgument.getEntities(ctx,"carts"));if(values.size()!=2)throw TWO_CARTS.create(values.size());return add(ctx.getSource(),values.get(0),values.get(1));})))

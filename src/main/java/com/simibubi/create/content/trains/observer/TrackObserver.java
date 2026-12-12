@@ -48,10 +48,10 @@ public final class TrackObserver extends SingleBlockEntityEdgePoint {
   @Override public void write(CompoundTag tag,HolderLookup.Provider registries,DimensionPalette dimensions){
     super.write(tag,registries,dimensions);tag.putInt("Activated",activated);tag.store("Filter",ItemStack.OPTIONAL_CODEC,registries.createSerializationContext(NbtOps.INSTANCE),filter.item());if(currentTrain!=null)tag.store("TrainId",UUIDUtil.CODEC,currentTrain);
   }
-  @Override public void write(FriendlyByteBuf buffer,DimensionPalette dimensions){super.write(buffer,dimensions);buffer.writeNbt((CompoundTag)CODEC.encodeStart(buffer instanceof net.minecraft.network.RegistryFriendlyByteBuf nativeBuffer?nativeBuffer.registryAccess().createSerializationContext(NbtOps.INSTANCE):NbtOps.INSTANCE,this).getOrThrow());}
+  @Override public void write(FriendlyByteBuf buffer,DimensionPalette dimensions){super.write(buffer,dimensions);buffer.writeNbt((CompoundTag)CODEC.encodeStart(buffer instanceof net.minecraft.network.RegistryFriendlyByteBuf nativeBuffer?nativeBuffer.registries().createSerializationContext(NbtOps.INSTANCE):NbtOps.INSTANCE,this).getOrThrow());}
   @Override public void read(FriendlyByteBuf buffer,DimensionPalette dimensions){
     super.read(buffer,dimensions);var encoded=buffer.readNbt(NbtAccounter.create(1048576));if(!(encoded instanceof CompoundTag compound))throw new IllegalArgumentException("Actual observer payload requires a compound");
-    var decoded=CODEC.parse(buffer instanceof net.minecraft.network.RegistryFriendlyByteBuf nativeBuffer?nativeBuffer.registryAccess().createSerializationContext(NbtOps.INSTANCE):NbtOps.INSTANCE,compound).getOrThrow();
+    var decoded=CODEC.parse(buffer instanceof net.minecraft.network.RegistryFriendlyByteBuf nativeBuffer?nativeBuffer.registries().createSerializationContext(NbtOps.INSTANCE):NbtOps.INSTANCE,compound).getOrThrow();
     if(!id.equals(decoded.id)||position!=decoded.position||(!edgeLocation.getFirst().equals(decoded.edgeLocation.getFirst())||!edgeLocation.getSecond().equals(decoded.edgeLocation.getSecond())))throw new IllegalArgumentException("Native observer payload geometry changed");
     restoreOwner(decoded.owner());activated=decoded.activated;filter=decoded.filter;currentTrain=decoded.currentTrain;
   }

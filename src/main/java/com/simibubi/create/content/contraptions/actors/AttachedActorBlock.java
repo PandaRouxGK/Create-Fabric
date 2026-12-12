@@ -25,7 +25,7 @@ public abstract class AttachedActorBlock extends HorizontalDirectionalBlock impl
     }
     @Override protected boolean canSurvive(BlockState state,LevelReader level,BlockPos pos){var facing=state.getValue(FACING);var support=pos.relative(facing.getOpposite());return Block.isFaceFull(LoadedLevelAccess.blockState(level,support).getCollisionShape(level,support),facing);}
     @Override protected VoxelShape getShape(BlockState state,BlockGetter level,BlockPos pos,CollisionContext context){return switch(state.getValue(FACING)){case NORTH->box(0,2,13,16,14,16);case SOUTH->box(0,2,0,16,14,3);case EAST->box(0,2,0,3,14,16);case WEST->box(13,2,0,16,14,16);default->Shapes.empty();};}
-    @Override protected FluidState getFluidState(BlockState state){return state.getValue(WATERLOGGED)?Fluids.WATER.getSource(false):Fluids.EMPTY.defaultFluidState();}
+    @Override protected FluidState getFluidState(BlockState state){return state.getValue(WATERLOGGED)?Fluids.WATER.getSource():Fluids.EMPTY.defaultFluidState();}
     @Override protected BlockState updateShape(BlockState state,LevelReader level,ScheduledTickAccess ticks,BlockPos pos,Direction side,BlockPos next,BlockState neighbor,RandomSource random){if(state.getValue(WATERLOGGED))ticks.scheduleTick(pos,Fluids.WATER,Fluids.WATER.getTickDelay(level));return state;}
     @Override protected BlockState rotate(BlockState state,Rotation rotation){return state.setValue(FACING,rotation.rotate(state.getValue(FACING)));}
     @Override protected BlockState mirror(BlockState state,Mirror mirror){return state.rotate(mirror.getRotation(state.getValue(FACING)));}

@@ -136,7 +136,7 @@ public final class PressingWorldOutputRecovery extends SavedData {
                     var previous=entries;var problems=new ProblemReporter.Collector();
                     var decoded=EntityType.loadEntityRecursive(TagValueInput.create(problems,target.registryAccess(),receipt.serialized),target,EntitySpawnReason.LOAD,entity->entity);
                     if(!canonical(level)||entries!=previous)return;
-                    if(!problems.isEmpty()||!(decoded instanceof ItemEntity item)||!item.getUUID().equals(id))
+                    if(problems.hasAnyProblems()||!(decoded instanceof ItemEntity item)||!item.getUUID().equals(id))
                         throw new IllegalStateException("Invalid saved actual pressing output endpoint: "+problems.getReport());
                     receipt.pending=item;receipt.serialized=null;setDirty();
                 }

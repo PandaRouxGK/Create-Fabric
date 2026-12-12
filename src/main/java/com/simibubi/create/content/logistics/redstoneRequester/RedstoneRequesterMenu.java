@@ -41,7 +41,7 @@ public final class RedstoneRequesterMenu extends AbstractContainerMenu {
         }else owner=(RedstoneRequesterBlockEntity)LoadedLevelAccess.blockEntity(inventory.player.level(),opening.pos);
         Arrays.fill(amounts,1);
         var stacks=owner.encodedRequest.stacks();for(int i=0;i<Math.min(9,stacks.size());i++){ghosts.setItem(i,stacks.get(i).stack.copyWithCount(1));amounts[i]=Math.max(stacks.get(i).count,1);}
-        for(int i=0;i<9;i++)addSlot(new Slot(ghosts,i,27+20*i,28){@Override public boolean mayPlace(ItemStack stack){return false;}@Override public boolean mayPickup(Player player){return false;}});
+        for(int i=0;i<9;i++)addSlot(new Slot(ghosts,i,27+20*i,28,Slot.Section.CONTAINER){@Override public boolean mayPlace(ItemStack stack){return false;}@Override public boolean mayPickup(Player player){return false;}});
         addStandardInventorySlots(inventory,5,142);
     }
     public RedstoneRequesterBlockEntity owner() { return owner; }

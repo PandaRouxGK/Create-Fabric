@@ -40,7 +40,7 @@ public class FluidPipeBlockEntity extends com.simibubi.create.foundation.blockEn
     }
     public void updateNetwork(){needsPropagation=true;}
     @Override protected void read(ValueInput in, boolean clientPacket){super.read(in, clientPacket);needsPropagation=true;}
-    @Override public CompoundTag getUpdateTag(HolderLookup.Provider registries){return super.getUpdateTag(registries);}
+    @Override public CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registries){return super.getUpdateTag(registries);}
     @Override public ClientboundBlockEntityDataPacket getUpdatePacket(){return ClientboundBlockEntityDataPacket.create(this);}
     @Override protected void addNativeBehaviours(java.util.List<com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour> behaviours) {
         if (transport != null) behaviours.add(transport);

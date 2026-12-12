@@ -10,11 +10,11 @@ import java.util.Optional;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditions;
 import net.minecraft.resources.Identifier;
-import net.minecraft.resources.RegistryOps;
+import net.minecraft.core.HolderGetter;
 
 /** Source entry conditions evaluated by registered native Fabric conditions against this reload's lookup. */
 final class BlazeFuelConditions {
-    static Optional<JsonElement> unwrap(JsonElement value, RegistryOps.RegistryInfoLookup lookup) {
+    static Optional<JsonElement> unwrap(JsonElement value, HolderGetter.Provider lookup) {
         if (!value.isJsonObject()) return Optional.of(value);
         var object = value.getAsJsonObject();
         var conditions = new ArrayList<ResourceCondition>();

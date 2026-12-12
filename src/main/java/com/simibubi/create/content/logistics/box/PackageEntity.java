@@ -1,5 +1,6 @@
 package com.simibubi.create.content.logistics.box;
 
+import com.simibubi.create.foundation.utility.BlockSoundCompat;
 import com.simibubi.create.AllDataComponents;
 import com.simibubi.create.AllEntityTypes;
 import com.simibubi.create.content.logistics.chute.ChuteBlock;
@@ -250,9 +251,9 @@ public class PackageEntity extends LivingEntity {
     }
 
     @Override
-    protected void onInsideBlock(BlockState state) {
-        super.onInsideBlock(state);
-        if (!isAlive()) {
+    protected void onInsideBlock(BlockState state, java.util.function.BooleanSupplier insideShape) {
+        super.onInsideBlock(state, insideShape);
+        if (!insideShape.getAsBoolean() || !isAlive()) {
             return;
         }
         if (state.getBlock() == Blocks.WATER || state.hasProperty(BlockStateProperties.WATERLOGGED) && state.getValue(
@@ -395,7 +396,7 @@ public class PackageEntity extends LivingEntity {
 
     @Override
     public Fallsounds getFallSounds() {
-        return new Fallsounds(SoundEvents.CHISELED_BOOKSHELF_FALL, SoundEvents.CHISELED_BOOKSHELF_FALL);
+        return new Fallsounds(BlockSoundCompat.fallSound(net.minecraft.sounds.SoundEvents.CHISELED_BOOKSHELF).value(), BlockSoundCompat.fallSound(net.minecraft.sounds.SoundEvents.CHISELED_BOOKSHELF).value());
     }
 
     @Override

@@ -70,7 +70,7 @@ public final class SharedDepotBlockMethods {
         var depot = get(level, pos); if (depot == null) return 0;
         int max = depot.getConfiguredMaxStackSize();
         float fraction = (float) depot.getPresentStackSize() / (max == 0 ? 64 : max);
-        return Mth.clamp(Mth.floor(fraction * 14) + (fraction > 0 ? 1 : 0), 0, 15);
+        return Math.clamp(Mth.floor(fraction * 14) + (fraction > 0 ? 1 : 0), 0, 15);
     }
     private SharedDepotBlockMethods() {}
 }

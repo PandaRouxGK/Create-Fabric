@@ -85,7 +85,7 @@ public final class NetherPortalFramePlan {
         boolean fallback=best==-1;var writes=new ArrayList<Write>();
         if(fallback){
             int lower=Math.max(level.getMinY()+1,70),upper=ceiling-9;if(upper<lower)return Optional.empty();
-            chosen=border.clampToBounds(new BlockPos(search.getX()-along.getStepX(),Mth.clamp(search.getY(),lower,upper),search.getZ()-along.getStepZ()));
+            chosen=border.clampToBounds(new BlockPos(search.getX()-along.getStepX(),Math.clamp(search.getY(),lower,upper),search.getZ()-along.getStepZ()));
             var across=along.getClockWise();for(int depth=-1;depth<2;depth++)for(int width=0;width<2;width++)for(int height=-1;height<3;height++)writes.add(new Write(offset(chosen,along,across,width,height,depth),height<0?Blocks.OBSIDIAN.defaultBlockState():Blocks.AIR.defaultBlockState(),Block.UPDATE_ALL));
         }
         var across=along.getClockWise();for(int width=-1;width<3;width++)for(int height=-1;height<4;height++)if(width==-1||width==2||height==-1||height==3)writes.add(new Write(offset(chosen,along,across,width,height,0),Blocks.OBSIDIAN.defaultBlockState(),Block.UPDATE_ALL));

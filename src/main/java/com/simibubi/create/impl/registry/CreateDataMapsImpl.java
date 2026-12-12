@@ -64,16 +64,11 @@ public final class CreateDataMapsImpl {
 
     private static final class Loader extends SimpleReloadListener<FuelMaps> {
         private final HolderGetter<Item> items;
-        private final RegistryOps.RegistryInfoLookup conditions;
+        private final HolderGetter.Provider conditions;
 
         Loader(HolderLookup.Provider registries) {
             items = registries.lookupOrThrow(Registries.ITEM);
-            var ops = registries.createSerializationContext(JsonOps.INSTANCE);
-            conditions = new RegistryOps.RegistryInfoLookup() {
-                @Override public <T> Optional<HolderGetter<T>> lookup(ResourceKey<? extends Registry<? extends T>> key) {
-                    return ops.getter(key);
-                }
-            };
+            conditions = registries;
         }
 
         @Override protected FuelMaps prepare(SharedState state) {

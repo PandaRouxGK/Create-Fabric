@@ -192,7 +192,10 @@ public class LayeredOreFeature implements Feature {
 		if (shouldSkipAirCheck(pRandom, pConfig.discardChanceOnAirExposure))
 			return true;
 
-		return !net.minecraft.world.level.levelgen.feature.AbstractOreFeature.isAdjacentToAir(pAdjacentStateAccessor, pMatablePos);
+		for (var direction : net.minecraft.core.Direction.values())
+			if (pAdjacentStateAccessor.apply(pMatablePos.relative(direction)).isAir())
+				return false;
+		return true;
 	}
 
 	protected boolean shouldSkipAirCheck(RandomSource pRandom, float pChance) {

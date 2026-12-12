@@ -196,7 +196,7 @@ public final class ChainConveyorBlockEntity extends KineticBlockEntity implement
         if (!connections.contains(offset) || other == null || other.looping.size() >= capacity() || !canAcceptMorePackages()
                 || !PackageItem.isPackage(parcel.item) || contains(parcel) || !Float.isFinite(parcel.chainPosition)) return false;
         parcel.owner = this; parcel.reversed = isReversed();
-        parcel.chainPosition = Mth.clamp(parcel.chainPosition,0,stats(offset,parcel.reversed).chainLength());
+        parcel.chainPosition = Math.clamp(parcel.chainPosition,0,stats(offset,parcel.reversed).chainLength());
         travelling.computeIfAbsent(offset.immutable(), ignored -> new ArrayList<>()).add(parcel);
         updatePosition(parcel,offset); notifyUpdate(); return true;
     }
@@ -328,7 +328,7 @@ public final class ChainConveyorBlockEntity extends KineticBlockEntity implement
     private Vec3 getPackagePosition(float position, BlockPos offset, boolean reverse) {
         if (offset == null || offset.equals(BlockPos.ZERO)) return Vec3.atBottomCenterOf(worldPosition).add(rotate(.875,position)).add(0,6/16d,0);
         var stats = stats(offset,reverse);
-        return stats.start().add(stats.end().subtract(stats.start()).normalize().scale(Mth.clamp(position,0,stats.chainLength())));
+        return stats.start().add(stats.end().subtract(stats.start()).normalize().scale(Math.clamp(position,0,stats.chainLength())));
     }
     private static Vec3 rotate(double radius, float degrees) { double radians = Math.toRadians(degrees); return new Vec3(Math.sin(radians)*radius,0,Math.cos(radians)*radius); }
     private void updatePosition(ChainConveyorPackage parcel, BlockPos offset) {

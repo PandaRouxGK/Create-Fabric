@@ -1,4 +1,5 @@
 package com.simibubi.create.content.logistics.packagePort.frogport;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import com.simibubi.create.AllBlockEntityTypes;
 import com.simibubi.create.foundation.utility.LoadedLevelAccess;
 import net.minecraft.core.*;
@@ -15,7 +16,7 @@ import net.minecraft.world.phys.*;
 import net.minecraft.world.phys.shapes.*;
 public final class FrogportBlock extends BaseEntityBlock {
     private static final VoxelShape SHAPE=Shapes.or(box(0,0,0,16,4,16),box(2,2,2,14,14,14));
-    public FrogportBlock(Properties properties){super(properties.strength(3,6).requiresCorrectToolForDrops().sound(SoundType.NETHERITE_BLOCK).mapColor(net.minecraft.world.level.material.MapColor.TERRACOTTA_BLUE).noOcclusion());}
+    public FrogportBlock(Properties properties){super(properties.strength(3,6).requiresCorrectToolForDrops().sound(BlockSoundSets.NETHERITE_BLOCK).mapColor(net.minecraft.world.level.material.MapColor.TERRACOTTA_BLUE).noOcclusion());}
     @Override public BlockEntity newBlockEntity(BlockPos pos,BlockState state){return new FrogportBlockEntity(pos,state);}
     @Override public <T extends BlockEntity>BlockEntityTicker<T> getTicker(Level level,BlockState state,BlockEntityType<T> type){return createTickerHelper(type,AllBlockEntityTypes.PACKAGE_FROGPORT,(l,p,s,port)->port.tick());}
     @Override protected VoxelShape getShape(BlockState state,BlockGetter level,BlockPos pos,CollisionContext context){return SHAPE;}

@@ -716,7 +716,7 @@ public class Carriage {
     var output = TagValueOutput.createWithContext(problems, entity.registryAccess());
     // Native front entities are globally owned and intentionally not also saved by the chunk.
     entity.saveWithoutId(output);
-    if (!problems.isEmpty())
+    if (problems.hasAnyProblems())
       throw new IllegalStateException(
           "Actual carriage body could not be persisted: " + problems.getReport());
     var snapshot = output.buildResult();
@@ -881,7 +881,7 @@ public class Carriage {
       else if (!leadingIsCurrent && leadingDiff < trailingDiff && trailingDiff > 1) cutoff = 0;
       else
         cutoff =
-            (float) Mth.clamp(1 - (leadingIsCurrent ? leadingDiff : trailingDiff), 0, 1)
+            (float) Math.clamp(1 - (leadingIsCurrent ? leadingDiff : trailingDiff), 0, 1)
                 * (leadingIsCurrent ? 1 : -1);
     }
 
@@ -1055,7 +1055,7 @@ public class Carriage {
       var loaded =
           EntityType.create(input, server, new EntitySpawnRequest(EntitySpawnReason.LOAD, false))
               .orElse(null);
-      if (!problems.isEmpty() || !(loaded instanceof CarriageContraptionEntity front)) {
+      if (problems.hasAnyProblems() || !(loaded instanceof CarriageContraptionEntity front)) {
         train.invalid = true;
         return;
       }

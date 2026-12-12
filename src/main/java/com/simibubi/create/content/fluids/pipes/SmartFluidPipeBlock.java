@@ -58,7 +58,7 @@ public final class SmartFluidPipeBlock extends BaseEntityBlock implements IAxisP
         if(!level.isClientSide()&&level.getBlockEntity(pos) instanceof SmartFluidPipeBlockEntity pipe)pipe.filtering.applyPlayerSample(player,InteractionHand.MAIN_HAND);return InteractionResult.SUCCESS;
     }
     @Override protected RenderShape getRenderShape(BlockState state){return RenderShape.MODEL;}
-    @Override protected FluidState getFluidState(BlockState state){return state.getValue(WATERLOGGED)?Fluids.WATER.getSource(false):Fluids.EMPTY.defaultFluidState();}
+    @Override protected FluidState getFluidState(BlockState state){return state.getValue(WATERLOGGED)?Fluids.WATER.getSource():Fluids.EMPTY.defaultFluidState();}
     @Override protected BlockState updateShape(BlockState state,LevelReader level,ScheduledTickAccess ticks,BlockPos pos,Direction side,BlockPos next,BlockState neighbor,RandomSource random){if(state.getValue(WATERLOGGED))ticks.scheduleTick(pos,Fluids.WATER,Fluids.WATER.getTickDelay(level));return state;}
     @Override protected void neighborChanged(BlockState state,Level level,BlockPos pos,Block neighbor,Orientation orientation,boolean moved){if(level.getBlockEntity(pos) instanceof SmartFluidPipeBlockEntity pipe)pipe.updateNetwork();}
     @Override protected void affectNeighborsAfterRemoval(BlockState state,ServerLevel level,BlockPos pos,boolean moved){for(var side:Direction.values()){var pipe=FluidPropagator.getPipe(level,pos.relative(side));if(pipe!=null)FluidPropagator.propagateChangedPipe(level,pos.relative(side),pipe.blockEntity.getBlockState());}}

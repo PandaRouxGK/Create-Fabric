@@ -322,7 +322,7 @@ public final class EjectorBlockEntity extends KineticBlockEntity implements Bloc
             else {
                 lidProgress.updateChaseTarget(0); lidProgress.updateChaseSpeed(0);
                 if (lidProgress.getValue() == 0 && (!level.isClientSide() || isVirtual())) { state = State.CHARGED; lidProgress.setValue(0); sync(); }
-                lidProgress.setValue(Mth.clamp(lidProgress.getValue() - getWindUpSpeed(), 0, 1));
+                lidProgress.setValue(Math.clamp(lidProgress.getValue() - getWindUpSpeed(), 0, 1));
                 int rate = (int) (1 / (getWindUpSpeed() * 5)) + 1;
                 if ((int) level.getGameTime() % rate == 0 && !level.isClientSide())
                     level.playSound(null, worldPosition, SoundEvents.WOODEN_BUTTON_CLICK_OFF, SoundSource.BLOCKS, .125f, 1.5f - lidProgress.getValue());

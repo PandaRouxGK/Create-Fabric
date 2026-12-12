@@ -21,7 +21,7 @@ public final class SchematicAndQuillItem extends Item {
         var entities=tag.getListOrEmpty("entities").copy();entities.removeIf(value->value instanceof CompoundTag entity&&entity.getCompound("nbt").map(nbt->nbt.getStringOr("id","").equals(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(AllEntityTypes.SUPER_GLUE).toString())).orElse(false));
         for(var glue:SuperGlueEntity.collectCropped(level,bounds)){
             var relative=glue.position().subtract(bounds.minX,bounds.minY,bounds.minZ);var problems=new ProblemReporter.Collector(glue.problemPath());var output=TagValueOutput.createWithContext(problems,level.registryAccess());
-            if(!glue.save(output)||!problems.isEmpty())throw new IllegalStateException("Native cropped glue serialization failed: "+problems.getReport());
+            if(!glue.save(output)||problems.hasAnyProblems())throw new IllegalStateException("Native cropped glue serialization failed: "+problems.getReport());
             var entry=new CompoundTag();entry.put("pos",doubles(relative.x,relative.y,relative.z));var pos=BlockPos.containing(relative);entry.put("blockPos",integers(pos.getX(),pos.getY(),pos.getZ()));entry.put("nbt",output.buildResult());entities.add(entry);
         }
         tag.put("entities",entities);

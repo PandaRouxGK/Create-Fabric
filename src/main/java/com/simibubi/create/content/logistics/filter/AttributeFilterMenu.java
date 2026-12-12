@@ -30,7 +30,7 @@ public final class AttributeFilterMenu extends AbstractContainerMenu {
     public AttributeFilterMenu(int id,Inventory inventory,ItemStack filter,int ownerSlot){
         super(TYPE,id);this.inventory=inventory;this.filter=filter;this.ownerSlot=ownerSlot;selected=new ArrayList<>(filter.getOrDefault(AllDataComponents.ATTRIBUTE_FILTER_MATCHED_ATTRIBUTES,List.of()));options.set(0,filter.getOrDefault(AllDataComponents.ATTRIBUTE_FILTER_WHITELIST_MODE,AttributeFilterWhitelistMode.WHITELIST_DISJ).ordinal());addDataSlots(options);addStandardInventorySlots(inventory,51,107);
         ghosts.setItem(1,new ItemStack(Items.NAME_TAG));
-        for(int i=0;i<2;i++)addSlot(new Slot(ghosts,i,16,27+i*35){@Override public boolean mayPlace(ItemStack stack){return false;}@Override public boolean mayPickup(Player player){return false;}@Override public boolean isFake(){return true;}});
+        for(int i=0;i<2;i++)addSlot(new Slot(ghosts,i,16,27+i*35,Slot.Section.CONTAINER){@Override public boolean mayPlace(ItemStack stack){return false;}@Override public boolean mayPickup(Player player){return false;}@Override public boolean isFake(){return true;}});
     }
     public static void register(){AttributeFilterNetworking.register();}
     public AttributeFilterWhitelistMode mode(){return AttributeFilterWhitelistMode.values()[Math.clamp(options.get(0),0,2)];}
@@ -45,9 +45,9 @@ public final class AttributeFilterMenu extends AbstractContainerMenu {
     }
     private static boolean same(ItemAttribute first,ItemAttribute second,Player player){return ItemAttribute.saveStatic(first,player.registryAccess()).equals(ItemAttribute.saveStatic(second,player.registryAccess()));}
     public boolean addAttribute(Player player,int index,boolean inverted){
-        return addAttribute(player,index,inverted,revision);
+        return addAttribute(player,index,inverted,-1);
     }
-    public boolean addAttribute(Player player,int index,boolean inverted,int expectedRevision){if(!stillValid(player)||player.level().isClientSide())return false;refresh();if(expectedRevision!=revision||index<0||index>=available.size())return false;var attribute=available.get(index);if(selected.stream().anyMatch(entry->same(entry.attribute(),attribute,player)))return false;selected.add(new ItemAttributeEntry(attribute,inverted));save();broadcastChanges();return true;}
+    public boolean addAttribute(Player player,int index,boolean inverted,int expectedRevision){if(!stillValid(player)||player.level().isClientSide())return false;refresh();if(expectedRevision!=-1&&expectedRevision!=revision||index<0||index>=available.size())return false;var attribute=available.get(index);if(selected.stream().anyMatch(entry->same(entry.attribute(),attribute,player)))return false;selected.add(new ItemAttributeEntry(attribute,inverted));save();broadcastChanges();return true;}
     @Override public boolean clickMenuButton(Player player,int button){
         if(!stillValid(player)||button<0||button>3)return false;if(button==3)selected.clear();else options.set(0,button);save();broadcastChanges();return true;
     }

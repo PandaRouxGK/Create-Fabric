@@ -46,7 +46,7 @@ public final class WhistleBlockEntity extends com.simibubi.create.foundation.blo
         super.read(in, clientPacket);
     }
     @Override public ClientboundBlockEntityDataPacket getUpdatePacket(){return ClientboundBlockEntityDataPacket.create(this);}
-    @Override public CompoundTag getUpdateTag(HolderLookup.Provider registries){return super.getUpdateTag(registries);}
+    @Override public CompoundTag getUpdateTag(HolderGetter.Provider registries){return super.getUpdateTag(registries);}
     @Override protected void addNativeAdvancementIds(java.util.List<String> ids) {
         ids.clear();
         ids.add("steam_whistle");

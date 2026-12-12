@@ -1,5 +1,6 @@
 package com.simibubi.create.content.kinetics.base;
 
+import com.simibubi.create.foundation.utility.BlockSoundCompat;
 import com.simibubi.create.api.behaviour.movement.MovementBehaviour;
 import com.simibubi.create.content.contraptions.AbstractContraptionEntity;
 import com.simibubi.create.content.contraptions.behaviour.MovementContext;
@@ -33,7 +34,7 @@ public class BlockBreakingMovementBehaviour implements MovementBehaviour {
         var source=getDamageSource(level);if(source==null&&!throwsEntities(level))return;
         for(var entity:level.getEntitiesOfClass(Entity.class,new AABB(pos))){
             if(entity instanceof ItemEntity||entity instanceof AbstractContraptionEntity||context.contraption.entity!=null&&(entity.isPassengerOfSameVehicle(context.contraption.entity)||context.contraption.entity.hasIndirectPassenger(entity)))continue;
-            if(source!=null&&level instanceof ServerLevel server)entity.hurtServer(server,source,(float)Mth.clamp(6*Math.pow(context.relativeMotion.length(),.4)+1,2,10));
+            if(source!=null&&level instanceof ServerLevel server)entity.hurtServer(server,source,(float)Math.clamp(6*Math.pow(context.relativeMotion.length(),.4)+1,2,10));
             if(throwsEntities(level)&&level.isClientSide()==(entity instanceof Player))throwEntity(context,entity);
         }
     }
@@ -59,7 +60,7 @@ public class BlockBreakingMovementBehaviour implements MovementBehaviour {
         var state=LoadedLevelAccess.blockState(level,pos);int progress=data.getIntOr("Progress",0),id=data.getIntOr("BreakerId",0);
         if(!canBreak(level,pos,state)){cancelStall(context);return;}
         float hardness=state.getDestroySpeed(level,pos),speed=getBlockBreakingSpeed(context);
-        progress+=Mth.clamp(hardness==0?10:(int)(speed/hardness),1,10-progress);level.playSound(null,pos,state.getSoundType().getHitSound(),SoundSource.NEUTRAL,.25f,1);
+        progress+=Math.clamp(hardness==0?10:(int)(speed/hardness),1,10-progress);level.playSound(null,pos,BlockSoundCompat.hitSound(state, level),SoundSource.NEUTRAL,.25f,1);
         if(progress>=10){
             // Do not break the lower block while an unknown/unloaded falling-block column continues above it.
             var original=pos;var above=pos.above();while(true){if(!LoadedLevelAccess.isLoaded(level,above)){context.stall=true;return;}var next=LoadedLevelAccess.blockState(level,above);if(!(next.getBlock() instanceof FallingBlock))break;pos=above;above=above.above();}
@@ -70,7 +71,7 @@ public class BlockBreakingMovementBehaviour implements MovementBehaviour {
         level.destroyBlockProgress(id,pos,progress);data.putInt("Progress",progress);data.putInt("TicksUntilNextProgress",(int)(hardness/speed));
     }
     protected void destroyBlock(MovementContext context,BlockPos pos){if(context.world instanceof ServerLevel server)BlockHelper.destroyBlock(server,pos,1,stack->collectOrDropItem(context,stack));}
-    protected float getBlockBreakingSpeed(MovementContext context){return Mth.clamp(Math.abs(context.getAnimationSpeed())/500f,1/128f,16);}
+    protected float getBlockBreakingSpeed(MovementContext context){return Math.clamp(Math.abs(context.getAnimationSpeed())/500f,1/128f,16);}
     protected boolean shouldDestroyStartBlock(BlockState state){return true;}
     public boolean canBreak(Level level,BlockPos pos,BlockState state){return BlockBreakingKineticBlockEntity.isBreakable(state,state.getDestroySpeed(level,pos));}
     protected void onBlockBroken(MovementContext context,BlockPos pos,BlockState state){if(state.getBlock() instanceof FallingBlock){context.data.putInt("WaitingTicks",10);context.data.store("LastPos",BlockPos.CODEC,pos);context.stall=true;}}

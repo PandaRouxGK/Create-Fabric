@@ -7,12 +7,37 @@ import java.util.function.Supplier;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.material.MapColor;
 
 public final class DyeHelper {
 	public record Colors(int first,int second){public Integer getFirst(){return first;}public Integer getSecond(){return second;}}
 
 	public static ItemLike getWoolOfDye(DyeColor color) {
 		return WOOL_TABLE.getOrDefault(color, () -> Blocks.WOOL.pick(DyeColor.WHITE)).get();
+	}
+
+	/**
+	 * DyeColor lost its own map color in 26.4, so the block color of a dye is listed here.
+	 */
+	public static MapColor getMapColor(DyeColor color) {
+		return switch (color) {
+			case WHITE -> MapColor.SNOW;
+			case ORANGE -> MapColor.COLOR_ORANGE;
+			case MAGENTA -> MapColor.COLOR_MAGENTA;
+			case LIGHT_BLUE -> MapColor.COLOR_LIGHT_BLUE;
+			case YELLOW -> MapColor.COLOR_YELLOW;
+			case LIME -> MapColor.COLOR_LIGHT_GREEN;
+			case PINK -> MapColor.COLOR_PINK;
+			case GRAY -> MapColor.COLOR_GRAY;
+			case LIGHT_GRAY -> MapColor.COLOR_LIGHT_GRAY;
+			case CYAN -> MapColor.COLOR_CYAN;
+			case PURPLE -> MapColor.COLOR_PURPLE;
+			case BLUE -> MapColor.COLOR_BLUE;
+			case BROWN -> MapColor.COLOR_BROWN;
+			case GREEN -> MapColor.COLOR_GREEN;
+			case RED -> MapColor.COLOR_RED;
+			case BLACK -> MapColor.COLOR_BLACK;
+		};
 	}
 
 	public static Colors getDyeColors(DyeColor color){

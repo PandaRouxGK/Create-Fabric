@@ -27,7 +27,7 @@ public final class FilterMenu extends AbstractContainerMenu {
         super(TYPE,id);this.inventory=inventory;this.filter=filter;this.ownerSlot=ownerSlot;
         var items=ListFilterItem.getFilterItems(filter);for(int i=0;i<items.size();i++)ghosts.setItem(i,items.get(i));options.set(0,filter.getOrDefault(AllDataComponents.FILTER_ITEMS_BLACKLIST,false)?1:0);options.set(1,filter.getOrDefault(AllDataComponents.FILTER_ITEMS_RESPECT_NBT,false)?1:0);addDataSlots(options);
         addStandardInventorySlots(inventory,38,121);
-        for(int i=0;i<ListFilterItem.SLOTS;i++)addSlot(new Slot(ghosts,i,23+i%9*18,25+i/9*18){
+        for(int i=0;i<ListFilterItem.SLOTS;i++)addSlot(new Slot(ghosts,i,23+i%9*18,25+i/9*18,Slot.Section.CONTAINER){
             @Override public boolean mayPlace(ItemStack stack){return false;}
             @Override public boolean mayPickup(Player player){return false;}
             @Override public boolean isFake(){return true;}

@@ -47,6 +47,6 @@ public class SlidingDoorBlockEntity extends com.simibubi.create.foundation.block
     }
     @Override protected void write(ValueOutput out, boolean clientPacket){super.write(out, clientPacket);out.putBoolean("DeferredDoorUpdate",deferUpdate);}
     @Override protected void read(ValueInput input, boolean clientPacket){super.read(input, clientPacket);deferUpdate=input.getBooleanOr("DeferredDoorUpdate",true);}
-    @Override public CompoundTag getUpdateTag(HolderLookup.Provider registries){return super.getUpdateTag(registries);}
+    @Override public CompoundTag getUpdateTag(HolderGetter.Provider registries){return super.getUpdateTag(registries);}
     @Override public ClientboundBlockEntityDataPacket getUpdatePacket(){return ClientboundBlockEntityDataPacket.create(this);}
 }

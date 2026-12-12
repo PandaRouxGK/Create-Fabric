@@ -1,5 +1,6 @@
 package com.simibubi.create.content.fluids.potion;
 
+import com.simibubi.create.content.fluids.CreateFlowingFluid;
 import com.mojang.datafixers.util.Either;
 import com.simibubi.create.*;
 import com.simibubi.create.content.processing.basin.*;
@@ -35,8 +36,8 @@ public final class PotionMixingRecipes {
         for(var fluid:input.fluids()){
             if(fluid.amount()<FluidConstants.BUCKET)continue;
             var variant=fluid.variant();ItemStack bottle;
-            if(variant.getFluid().isSame(Fluids.WATER))bottle=PotionContents.createItemStack(Items.POTION,Potions.WATER);
-            else if(variant.getFluid().isSame(AllFluids.POTION))bottle=PotionFluidHandler.fillBottle(variant);else continue;
+            if(CreateFlowingFluid.isSame(variant.getFluid(),Fluids.WATER))bottle=PotionContents.createItemStack(Items.POTION,Potions.WATER);
+            else if(CreateFlowingFluid.isSame(variant.getFluid(),AllFluids.POTION))bottle=PotionFluidHandler.fillBottle(variant);else continue;
             for(var item:input.items()){
                 if(item.isEmpty())continue;
                 for(var holder:index.reagents.getOrDefault(item.getItem(),List.of())){

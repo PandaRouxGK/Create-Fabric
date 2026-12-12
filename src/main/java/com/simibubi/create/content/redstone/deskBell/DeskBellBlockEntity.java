@@ -45,6 +45,6 @@ public final class DeskBellBlockEntity extends com.simibubi.create.foundation.bl
         receivedDing=true;pressTimer=timer;dingSequence=next;
         originalDingPending=clientPacket&&in.getBooleanOr("Ding",false);consumeOriginalDing();
     }
-    @Override public CompoundTag getUpdateTag(HolderLookup.Provider registries) { return super.getUpdateTag(registries); }
+    @Override public CompoundTag getUpdateTag(HolderGetter.Provider registries) { return super.getUpdateTag(registries); }
     @Override public ClientboundBlockEntityDataPacket getUpdatePacket() { return ClientboundBlockEntityDataPacket.create(this); }
 }

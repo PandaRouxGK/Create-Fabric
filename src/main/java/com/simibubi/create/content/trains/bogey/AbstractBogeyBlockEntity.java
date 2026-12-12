@@ -29,6 +29,6 @@ public abstract class AbstractBogeyBlockEntity extends com.simibubi.create.found
     private void markUpdated(){setChanged();if(level!=null&&!level.isClientSide())level.sendBlockUpdated(worldPosition,getBlockState(),getBlockState(),3);}
     @Override protected void saveAdditional(ValueOutput out){super.saveAdditional(out);out.store(BOGEY_DATA_KEY,CompoundTag.CODEC,getBogeyData());}
     @Override protected void loadAdditional(ValueInput in){super.loadAdditional(in);bogeyData=in.read(BOGEY_DATA_KEY,CompoundTag.CODEC).map(CompoundTag::copy).orElseGet(this::createBogeyData);getBogeyData();}
-    @Override public CompoundTag getUpdateTag(HolderLookup.Provider registries){return super.getUpdateTag(registries);}
+    @Override public CompoundTag getUpdateTag(HolderGetter.Provider registries){return super.getUpdateTag(registries);}
     @Override public ClientboundBlockEntityDataPacket getUpdatePacket(){return ClientboundBlockEntityDataPacket.create(this);}
 }

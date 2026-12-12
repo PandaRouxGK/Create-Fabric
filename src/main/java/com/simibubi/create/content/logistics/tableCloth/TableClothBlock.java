@@ -1,5 +1,6 @@
 package com.simibubi.create.content.logistics.tableCloth;
 
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import com.simibubi.create.*;
 import com.simibubi.create.content.logistics.redstoneRequester.AutoRequestData;
 import com.simibubi.create.foundation.utility.LoadedLevelAccess;
@@ -21,7 +22,7 @@ public final class TableClothBlock extends BaseEntityBlock implements com.simibu
     public static final BooleanProperty HAS_BE=BooleanProperty.create("entity");
     private static final VoxelShape OUTLINE=box(-1,-9,-1,17,1,17),COLLISION=box(0,0,0,16,1,16);
     private final DyeColor color;
-    public TableClothBlock(Properties properties,DyeColor color){super(color==null?properties.requiresCorrectToolForDrops():properties.strength(.1f).sound(SoundType.WOOL).ignitedByLava().mapColor(color.getMapColor()));this.color=color;registerDefaultState(defaultBlockState().setValue(HAS_BE,false));}
+    public TableClothBlock(Properties properties,DyeColor color){super(color==null?properties.requiresCorrectToolForDrops():properties.strength(.1f).sound(BlockSoundSets.WOOL).ignitedByLava().mapColor(com.simibubi.create.foundation.utility.DyeHelper.getMapColor(color)));this.color=color;registerDefaultState(defaultBlockState().setValue(HAS_BE,false));}
     public DyeColor getColor(){return color;}
     @Override public BlockState getStateForPlacement(BlockPlaceContext context){return defaultBlockState().setValue(HAS_BE,context.getItemInHand().has(AllDataComponents.AUTO_REQUEST_DATA));}
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> builder){builder.add(HAS_BE);}

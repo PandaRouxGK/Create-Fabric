@@ -57,7 +57,7 @@ public final class FlapDisplayBlock extends HorizontalKineticBlock implements IC
     @Override protected void affectNeighborsAfterRemoval(BlockState state,ServerLevel level,BlockPos pos,boolean moved){
         super.affectNeighborsAfterRemoval(state,level,pos,moved);if(moved)return;for(var side:Direction.values())if(side.getAxis()==getConnectionAxis(state)){var next=pos.relative(side);if(!available(level,next))continue;var adjacent=LoadedLevelAccess.blockState(level,next);if(canConnect(state,adjacent)){var updated=updateColumn(level,next,adjacent);if(updated!=adjacent)level.setBlock(next,updated,Block.UPDATE_ALL);level.scheduleTick(next,this,1);}}
     }
-    @Override protected FluidState getFluidState(BlockState state){return state.getValue(WATERLOGGED)?Fluids.WATER.getSource(false):super.getFluidState(state);}
+    @Override protected FluidState getFluidState(BlockState state){return state.getValue(WATERLOGGED)?Fluids.WATER.getSource():super.getFluidState(state);}
     @Override protected VoxelShape getShape(BlockState state,BlockGetter level,BlockPos pos,CollisionContext context){return state.getValue(HORIZONTAL_FACING).getAxis()==Direction.Axis.X?box(3,0,0,13,16,16):box(0,0,3,16,16,13);}
     @Override protected InteractionResult useItemOn(ItemStack stack,BlockState state,Level level,BlockPos pos,Player player,InteractionHand hand,BlockHitResult hit){return interact(stack,state,level,pos,player,hand,hit);}
     @Override protected InteractionResult useWithoutItem(BlockState state,Level level,BlockPos pos,Player player,BlockHitResult hit){return interact(ItemStack.EMPTY,state,level,pos,player,InteractionHand.MAIN_HAND,hit);}

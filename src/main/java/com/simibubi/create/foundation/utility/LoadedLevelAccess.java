@@ -31,7 +31,7 @@ public final class LoadedLevelAccess {
     }
     /** Equivalent to Level.setBlock(..., UPDATE_CLIENTS | UPDATE_KNOWN_SHAPE), without its loading lookup. */
     public static boolean setBlockQuiet(Level level,BlockPos pos,BlockState state){
-        if(!level.isInValidBounds(pos)||level.isClientSide()||level.isDebug())return false;
+        if(!level.isInValidBounds(pos)||level.isClientSide()||level.getServer()!=null&&level.getServer().getWorldData().isDebugWorld())return false;
         var full=level.getChunkSource().getChunkNow(pos.getX()>>4,pos.getZ()>>4);
         if(full==null)return false;
         // LevelChunk performs heightmaps, lighting, block/entity callbacks and dirty tracking.

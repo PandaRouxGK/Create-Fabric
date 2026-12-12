@@ -1,5 +1,6 @@
 package com.simibubi.create.content.decoration.bracket;
 
+import com.simibubi.create.foundation.utility.BlockSoundCompat;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 import com.simibubi.create.foundation.utility.LoadedLevelAccess;
 import net.minecraft.core.Direction;
@@ -23,7 +24,7 @@ public class BracketBlockItem extends BlockItem {
         if(suitable.isEmpty()&&player!=null)suitable=block.getSuitableBracket(state,Direction.orderedByNearest(player)[0].getOpposite());
         if(suitable.isEmpty())return InteractionResult.SUCCESS;
         var previous=behaviour.getBracket();var next=suitable.get();if(previous==next)return InteractionResult.SUCCESS;
-        level.playSound(null,pos,next.getSoundType().getPlaceSound(),SoundSource.BLOCKS,.75f,1);
+        level.playSound(null,pos,BlockSoundCompat.placeSound(next, level),SoundSource.BLOCKS,.75f,1);
         behaviour.applyBracket(next);
         if(player==null||!player.isCreative()){
             context.getItemInHand().shrink(1);

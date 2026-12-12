@@ -1,5 +1,6 @@
 package com.simibubi.create.content.kinetics.belt.item;
 
+import com.simibubi.create.foundation.utility.BlockSoundCompat;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllDataComponents;
 import com.simibubi.create.foundation.advancement.AllAdvancements;
@@ -82,7 +83,7 @@ public final class BeltConnectorItem extends Item {
         }
         BeltBlock.initBelt(level, first);
         chain.forEach(pos -> level.updateNeighborsAt(pos, AllBlocks.BELT));
-        level.playSound(null, first, SoundEvents.WOOL_PLACE, SoundSource.BLOCKS, 0.5f, 1);
+        level.playSound(null, first, BlockSoundCompat.placeSound(net.minecraft.sounds.SoundEvents.WOOL), SoundSource.BLOCKS, 0.5f, 1);
         return true;
     }
     @Override public InteractionResult useOn(UseOnContext context) {

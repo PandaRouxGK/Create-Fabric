@@ -28,7 +28,7 @@ public final class NozzleBlockEntity extends com.simibubi.create.foundation.bloc
         if (changed && level != null && !level.isClientSide()) level.sendBlockUpdated(worldPosition,getBlockState(),getBlockState(),Block.UPDATE_CLIENTS);
     }
     @Override public net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket getUpdatePacket() { return net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket.create(this); }
-    @Override public net.minecraft.nbt.CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {return super.getUpdateTag(registries);}
+    @Override public net.minecraft.nbt.CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registries) {return super.getUpdateTag(registries);}
     @Override protected void read(net.minecraft.world.level.storage.ValueInput input, boolean clientPacket) {
         super.read(input, clientPacket); float value = input.getFloatOr("Range",0); range = Float.isFinite(value) ? Math.max(0,value) : 0;
         pushing = input.getBooleanOr("Pushing",false);

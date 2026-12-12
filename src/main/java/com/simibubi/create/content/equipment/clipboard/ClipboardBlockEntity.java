@@ -31,6 +31,6 @@ entity.updateWrittenState();
     @Override public void setComponents(DataComponentMap components){super.setComponents(components);setChanged();}
     @Override protected void write(ValueOutput output, boolean clientPacket){super.write(output, clientPacket);if(lastEdit!=null)output.store("LastEdit",UUIDUtil.CODEC,lastEdit);}
     @Override protected void read(ValueInput input, boolean clientPacket){super.read(input, clientPacket);lastEdit=input.read("LastEdit",UUIDUtil.CODEC).orElse(null);input.read("components",DataComponentMap.CODEC).ifPresent(this::setComponents);}
-    @Override public CompoundTag getUpdateTag(HolderLookup.Provider registries){var tag=super.getUpdateTag(registries);tag.store("components",DataComponentMap.CODEC,registries.createSerializationContext(net.minecraft.nbt.NbtOps.INSTANCE),components());return tag;}
+    @Override public CompoundTag getUpdateTag(HolderGetter.Provider registries){var tag=super.getUpdateTag(registries);tag.store("components",DataComponentMap.CODEC,registries.createSerializationContext(net.minecraft.nbt.NbtOps.INSTANCE),components());return tag;}
     @Override public ClientboundBlockEntityDataPacket getUpdatePacket(){return ClientboundBlockEntityDataPacket.create(this);}
 }

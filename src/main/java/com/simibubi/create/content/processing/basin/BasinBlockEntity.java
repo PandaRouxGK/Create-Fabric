@@ -1,5 +1,6 @@
 package com.simibubi.create.content.processing.basin;
 
+import net.minecraft.core.HolderGetter;
 import com.simibubi.create.AllBlockEntityTypes;
 import com.simibubi.create.content.processing.recipe.HeatCondition;
 import com.simibubi.create.foundation.fluid.ProcessingFluidStorage;
@@ -352,7 +353,7 @@ public final class BasinBlockEntity extends com.simibubi.create.foundation.block
         input.read("DisabledSpoutput", Direction.CODEC.listOf()).orElse(List.of()).stream().filter(side -> side.getAxis().isHorizontal()).forEach(disabledOutputs::add);
     }
     @Override public ClientboundBlockEntityDataPacket getUpdatePacket() { return ClientboundBlockEntityDataPacket.create(this); }
-    @Override public CompoundTag getUpdateTag(HolderLookup.Provider registries) { return super.getUpdateTag(registries); }
+    @Override public CompoundTag getUpdateTag(HolderGetter.Provider registries) { return super.getUpdateTag(registries); }
     private final com.simibubi.create.content.kinetics.belt.behaviour.DirectBeltInputBehaviour directBeltInput = com.simibubi.create.content.kinetics.belt.behaviour.DirectBeltInputBehaviour.createNative(this);
     @Override protected void addNativeBehaviours(java.util.List<com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour> behaviours) {
         super.addNativeBehaviours(behaviours);

@@ -33,7 +33,7 @@ public abstract class AbstractBogeyBlock<T extends AbstractBogeyBlockEntity> ext
     public static void registerStandardBogey(Identifier id){if(BOGEYS.contains(id))throw new IllegalArgumentException("Duplicate bogey block "+id);BOGEYS.add(id);}
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> builder){builder.add(AXIS,WATERLOGGED);}
     @Override protected BlockState updateShape(BlockState state,LevelReader reader,ScheduledTickAccess ticks,BlockPos pos,Direction direction,BlockPos next,BlockState neighbor,net.minecraft.util.RandomSource random){if(state.getValue(WATERLOGGED))ticks.scheduleTick(pos,Fluids.WATER,Fluids.WATER.getTickDelay(reader));return state;}
-    @Override protected FluidState getFluidState(BlockState state){return state.getValue(WATERLOGGED)?Fluids.WATER.getSource(false):super.getFluidState(state);}
+    @Override protected FluidState getFluidState(BlockState state){return state.getValue(WATERLOGGED)?Fluids.WATER.getSource():super.getFluidState(state);}
     public EnumSet<Direction> getStickySurfaces(BlockGetter world,BlockPos pos,BlockState state){return state.getValue(AXIS)==Direction.Axis.X?EnumSet.of(Direction.EAST,Direction.WEST):EnumSet.of(Direction.NORTH,Direction.SOUTH);}
     public abstract TrackMaterial.TrackType getTrackType(BogeyStyle style);
     public Set<TrackMaterial.TrackType> getValidPathfindingTypes(BogeyStyle style){return Set.of(getTrackType(style));}

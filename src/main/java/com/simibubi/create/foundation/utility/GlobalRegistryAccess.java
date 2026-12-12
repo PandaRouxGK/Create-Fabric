@@ -12,6 +12,7 @@ public final class GlobalRegistryAccess {
     private static final ThreadLocal<RegistryAccess> QUERY=new ThreadLocal<>();
     public static Supplier<RegistryAccess> CLIENT_REGISTRIES=()->null;
     @Nullable public static RegistryAccess get(){var scope=QUERY.get();if(scope!=null)return scope;var client=CLIENT_REGISTRIES.get();if(client!=null)return client;var current=server;return current==null?null:current.registryAccess();}
+    @Nullable public static MinecraftServer getServer(){return server;}
     public static RegistryAccess getOrThrow(){var access=get();if(access==null)throw new IllegalStateException("Could not get actual RegistryAccess");return access;}
     public static <T>T with(RegistryAccess access,Supplier<T> query){var previous=QUERY.get();QUERY.set(access);try{return query.get();}finally{if(previous==null)QUERY.remove();else QUERY.set(previous);}}
     private static boolean registered;

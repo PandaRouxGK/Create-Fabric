@@ -52,7 +52,7 @@ public final class NeoForgeClientBlockEntityImport {
         if(view==null||!view.getType().isValid(actualState))throw invalid("Invalid actual native client-view factory");
         var problems=new ProblemReporter.Collector();
         view.loadWithComponents(TagValueInput.create(problems,registries,converted));
-        if(!problems.isEmpty())throw invalid("Actual native client-view decoder rejected typed source snapshot: "+problems.getReport());
+        if(problems.hasAnyProblems())throw invalid("Actual native client-view decoder rejected typed source snapshot: "+problems.getReport());
         // This real registered factory has no level, no tick and no publication. Only its
         // native client protocol is retained; the original/converted full owner is untouched.
         var result=view.getUpdateTag(registries).copy();

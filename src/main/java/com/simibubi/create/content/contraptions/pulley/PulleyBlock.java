@@ -32,7 +32,7 @@ public class PulleyBlock extends HorizontalAxisKineticBlock {
     private abstract static class RopeBlockBase extends Block implements SimpleWaterloggedBlock {
         RopeBlockBase(Properties properties){super(properties.pushReaction(PushReaction.IMMOVEABLE).noOcclusion());registerDefaultState(defaultBlockState().setValue(BlockStateProperties.WATERLOGGED,false));}
         @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> builder){builder.add(BlockStateProperties.WATERLOGGED);}
-        @Override protected FluidState getFluidState(BlockState state){return state.getValue(BlockStateProperties.WATERLOGGED)?Fluids.WATER.getSource(false):Fluids.EMPTY.defaultFluidState();}
+        @Override protected FluidState getFluidState(BlockState state){return state.getValue(BlockStateProperties.WATERLOGGED)?Fluids.WATER.getSource():Fluids.EMPTY.defaultFluidState();}
         @Override protected boolean isPathfindable(BlockState state,PathComputationType type){return false;}
         @Override protected ItemStack getCloneItemStack(LevelReader level,BlockPos pos,BlockState state,boolean includeData){return new ItemStack(AllBlocks.ROPE_PULLEY);}
         @Override public BlockState getStateForPlacement(BlockPlaceContext context){return defaultBlockState().setValue(BlockStateProperties.WATERLOGGED,LoadedLevelAccess.blockState(context.getLevel(),context.getClickedPos()).getFluidState().getType()==Fluids.WATER);}

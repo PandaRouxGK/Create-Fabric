@@ -42,6 +42,6 @@ public abstract class BrassDiodeBlockEntity extends com.simibubi.create.foundati
     @Override protected void read(ValueInput in, boolean clientPacket){maxState=in.getIntOr("ScrollValue",defaultMaxState);state=in.getIntOr("State",0);initializedInput=false;
         super.read(in, clientPacket);
     }
-    @Override public CompoundTag getUpdateTag(HolderLookup.Provider registries){return super.getUpdateTag(registries);}
+    @Override public CompoundTag getUpdateTag(HolderGetter.Provider registries){return super.getUpdateTag(registries);}
     @Override public ClientboundBlockEntityDataPacket getUpdatePacket(){return ClientboundBlockEntityDataPacket.create(this);}
 }

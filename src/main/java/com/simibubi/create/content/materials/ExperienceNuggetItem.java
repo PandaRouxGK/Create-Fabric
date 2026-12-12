@@ -1,5 +1,6 @@
 package com.simibubi.create.content.materials;
 
+import com.simibubi.create.foundation.utility.BlockSoundCompat;
 import net.minecraft.sounds.*;
 import net.minecraft.world.*;
 import net.minecraft.world.entity.ExperienceOrb;
@@ -13,7 +14,7 @@ public final class ExperienceNuggetItem extends Item {
     @Override public boolean isFoil(ItemStack stack) { return true; }
     @Override public InteractionResult use(Level level, Player player, InteractionHand hand) {
         var stack = player.getItemInHand(hand);
-        if (level.isClientSide()) { level.playSound(player, player.blockPosition(), SoundEvents.AMETHYST_BLOCK_BREAK, SoundSource.PLAYERS, 0.5f, 1); return InteractionResult.SUCCESS; }
+        if (level.isClientSide()) { level.playSound(player, player.blockPosition(), BlockSoundCompat.breakSound(net.minecraft.sounds.SoundEvents.AMETHYST_BLOCK), SoundSource.PLAYERS, 0.5f, 1); return InteractionResult.SUCCESS; }
         int used = player.isShiftKeyDown() ? 1 : stack.getCount(), total = used * 3, maxOrbs = used == 1 ? 1 : 5;
         int perOrb = Math.max(1, 1 + total / maxOrbs);
         for (int i = 0; i < maxOrbs; i++) {

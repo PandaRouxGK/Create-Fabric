@@ -1,5 +1,6 @@
 package com.simibubi.create.content.kinetics.deployer;
 
+import com.simibubi.create.foundation.utility.BlockSoundCompat;
 import com.simibubi.create.*;
 import com.simibubi.create.foundation.advancement.AllAdvancements;
 import com.simibubi.create.foundation.advancement.CreateAdvancement;
@@ -33,7 +34,7 @@ public final class ManualApplicationRecipe {
         var found=find(level,new ItemApplicationRecipe.Input(new ItemStack(state.getBlock()),held));if(found.isEmpty())return InteractionResult.PASS;if(level.isClientSide())return InteractionResult.SUCCESS;
         var recipe=found.get();var main=recipe.results().getFirst();var output=main.rollOutput(level.getRandom());var replacement=output.getItem() instanceof BlockItem block?block.getBlock().withPropertiesOf(state):Blocks.AIR.defaultBlockState();
         level.destroyBlock(pos,false);boolean placed=level.setBlock(pos,replacement,Block.UPDATE_ALL);
-        level.playSound(null,pos,SoundEvents.COPPER_BREAK,SoundSource.PLAYERS,1,1.45f);
+        level.playSound(null,pos,BlockSoundCompat.breakSound(net.minecraft.sounds.SoundEvents.COPPER),SoundSource.PLAYERS,1,1.45f);
         int start=main.item() instanceof BlockItem?1:0;for(int i=start;i<recipe.results().size();i++)Block.popResource(level,pos,recipe.results().get(i).rollOutput(level.getRandom()));
         if(!recipe.keepHeldItem()&&!player.isCreative()&&!held.has(net.minecraft.core.component.DataComponents.UNBREAKABLE)){
             if(held.isDamageableItem())held.hurtAndBreak(1,player,hand);

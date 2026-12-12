@@ -207,7 +207,7 @@ public class ScheduleRuntime {
 		markDirty();
 		reset();
 		this.schedule = schedule;
-		currentEntry = Mth.clamp(schedule.savedProgress, 0, schedule.entries.size() - 1);
+		currentEntry = Math.clamp(schedule.savedProgress, 0, schedule.entries.size() - 1);
 		paused = false;
 		isAutoSchedule = auto;
 		train.status.newSchedule();
@@ -271,7 +271,7 @@ public class ScheduleRuntime {
 				if (predictionTicks.size() > current && train.navigation.distanceStartedAt != 0) {
 					float predictedTime = predictionTicks.get(current);
 					if (predictedTime > 0) {
-						predictedTime *= Mth
+						predictedTime *= Math
 							.clamp(train.navigation.distanceToDestination / train.navigation.distanceStartedAt, 0, 1);
 						timeRemaining = (timeRemaining + (int) predictedTime) / 2;
 					}

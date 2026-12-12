@@ -10,6 +10,6 @@ import org.spongepowered.asm.mixin.injection.*;
 /** Replace only the landing particle's material, preserving native fall-power/count/position calculation. */
 @Mixin(LivingEntity.class)
 public abstract class StickerLandingParticlesMixin {
-    @ModifyArg(method="checkFallDamage(DZLnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/core/BlockPos;)V",at=@At(value="INVOKE",target="Lnet/minecraft/core/particles/BlockParticleOption;<init>(Lnet/minecraft/core/particles/ParticleType;Lnet/minecraft/world/level/block/state/BlockState;)V"),index=1)
+    @ModifyArg(method="checkFallDamage(ZLnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/core/BlockPos;)V",at=@At(value="INVOKE",target="Lnet/minecraft/core/particles/BlockParticleOption;<init>(Lnet/minecraft/core/particles/ParticleType;Lnet/minecraft/world/level/block/state/BlockState;)V"),index=1)
     private BlockState create$uprightStickerLandingMaterial(BlockState state){return StickerBlock.isUpright(state)?Blocks.SLIME_BLOCK.defaultBlockState():state;}
 }

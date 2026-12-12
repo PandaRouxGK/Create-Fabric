@@ -20,9 +20,9 @@ public final class BlockHelper {
             Block.getDrops(state, level, pos, level.getBlockEntity(pos),player,tool).forEach(drops);
             if (state.getBlock() instanceof IceBlock && !level.environmentAttributes().getValue(net.minecraft.world.attribute.EnvironmentAttributes.WATER_EVAPORATES, pos)) {
                 var below = level.getBlockState(pos.below());
-                if (below.isSolid() || below.liquid()) fluid = IceBlock.meltsInto().getFluidState();
+                if (below.isSolid() || below.liquid()) fluid = ((IceBlock) state.getBlock()).meltsInto().getFluidState();
             }
-            state.spawnAfterBreak(level, pos, ItemStack.EMPTY, false);
+            state.spawnAfterBreak(level, pos, ItemStack.EMPTY, false, null);
         }
         return level.setBlockAndUpdate(pos, fluid.createLegacyBlock());
     }

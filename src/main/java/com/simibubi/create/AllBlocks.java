@@ -1,6 +1,7 @@
 package com.simibubi.create;
 
 import com.simibubi.create.api.stress.BlockStressValues;
+import com.simibubi.create.foundation.utility.DyeHelper;
 import com.simibubi.create.content.kinetics.belt.BeltBlock;
 import com.simibubi.create.content.kinetics.chainDrive.ChainDriveBlock;
 import com.simibubi.create.content.kinetics.chainDrive.ChainGearshiftBlock;
@@ -32,7 +33,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 
@@ -40,7 +41,7 @@ public final class AllBlocks {
  public static final com.simibubi.create.content.kinetics.clock.CuckooClockBlock CUCKOO_CLOCK=register("cuckoo_clock",com.simibubi.create.content.kinetics.clock.CuckooClockBlock::regular,true,BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.STRIPPED_SPRUCE_WOOD).mapColor(MapColor.TERRACOTTA_YELLOW));
  public static final com.simibubi.create.content.kinetics.clock.CuckooClockBlock MYSTERIOUS_CUCKOO_CLOCK=register("mysterious_cuckoo_clock",com.simibubi.create.content.kinetics.clock.CuckooClockBlock::mysterious,true,BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.STRIPPED_SPRUCE_WOOD).mapColor(MapColor.TERRACOTTA_YELLOW));
 
-  public static final com.simibubi.create.content.equipment.armor.BacktankBlock COPPER_BACKTANK=register("copper_backtank",com.simibubi.create.content.equipment.armor.BacktankBlock::new,false,BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(3,6).sound(SoundType.COPPER).requiresCorrectToolForDrops().noOcclusion());
+  public static final com.simibubi.create.content.equipment.armor.BacktankBlock COPPER_BACKTANK=register("copper_backtank",com.simibubi.create.content.equipment.armor.BacktankBlock::new,false,BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(3,6).sound(BlockSoundSets.COPPER).requiresCorrectToolForDrops().noOcclusion());
   public static final com.simibubi.create.content.equipment.armor.BacktankBlock NETHERITE_BACKTANK=register("netherite_backtank",com.simibubi.create.content.equipment.armor.BacktankBlock::new,false,BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.NETHERITE_BLOCK).noOcclusion());
   public static final com.simibubi.create.content.schematics.cannon.SchematicannonBlock SCHEMATICANNON=register("schematicannon",com.simibubi.create.content.schematics.cannon.SchematicannonBlock::new,true,BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.DISPENSER).mapColor(MapColor.COLOR_GRAY).requiresCorrectToolForDrops());
   public static final com.simibubi.create.content.equipment.clipboard.ClipboardBlock CLIPBOARD=register("clipboard",com.simibubi.create.content.equipment.clipboard.ClipboardBlock::new,true,BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.STRIPPED_SPRUCE_WOOD).forceSolidOn());
@@ -50,7 +51,7 @@ public final class AllBlocks {
     var values=new java.util.EnumMap<net.minecraft.world.item.DyeColor,com.simibubi.create.content.equipment.toolbox.ToolboxBlock>(net.minecraft.world.item.DyeColor.class);
     for(var color:net.minecraft.world.item.DyeColor.values()){
       var id=Create.asResource(color.getSerializedName()+"_toolbox");var blockKey=ResourceKey.create(Registries.BLOCK,id);var itemKey=ResourceKey.create(Registries.ITEM,id);
-      var block=Registry.register(BuiltInRegistries.BLOCK,blockKey,new com.simibubi.create.content.equipment.toolbox.ToolboxBlock(BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.OAK_PLANKS).setId(blockKey).mapColor(color).noOcclusion(),color));
+      var block=Registry.register(BuiltInRegistries.BLOCK,blockKey,new com.simibubi.create.content.equipment.toolbox.ToolboxBlock(BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.OAK_PLANKS).setId(blockKey).mapColor(DyeHelper.getMapColor(color)).noOcclusion(),color));
       Registry.register(BuiltInRegistries.ITEM,itemKey,new com.simibubi.create.content.equipment.toolbox.ToolboxBlockItem(block,new Item.Properties().setId(itemKey).useBlockDescriptionPrefix()));values.put(color,block);
     }return java.util.Collections.unmodifiableMap(values);
   }
@@ -63,7 +64,7 @@ public final class AllBlocks {
                   new com.simibubi.create.content.contraptions.actors.trainControls.ControlsBlock(
                       p.strength(1.5f, 6)
                           .mapColor(MapColor.PODZOL)
-                          .sound(SoundType.WOOD)
+                          .sound(BlockSoundSets.WOOD)
                           .noOcclusion()));
   public static final com.simibubi.create.content.trains.observer.TrackObserverBlock
       TRACK_OBSERVER =
@@ -73,7 +74,7 @@ public final class AllBlocks {
               true,
               BlockBehaviour.Properties.ofFullCopy(
                       net.minecraft.world.level.block.Blocks.GOLD_BLOCK)
-                  .sound(SoundType.NETHERITE_BLOCK)
+                  .sound(BlockSoundSets.NETHERITE_BLOCK)
                   .noOcclusion());
   public static final java.util.Map<
           net.minecraft.world.item.DyeColor,
@@ -103,7 +104,7 @@ public final class AllBlocks {
                       properties, color),
               true,
               BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.BARREL)
-                  .mapColor(color)
+                  .mapColor(DyeHelper.getMapColor(color))
                   .noOcclusion()));
     return java.util.Collections.unmodifiableMap(blocks);
   }
@@ -116,7 +117,7 @@ public final class AllBlocks {
           BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.GOLD_BLOCK)
               .mapColor(MapColor.PODZOL)
               .noOcclusion()
-              .sound(SoundType.NETHERITE_BLOCK));
+              .sound(BlockSoundSets.NETHERITE_BLOCK));
   public static final com.simibubi.create.content.trains.station.StationBlock TRACK_STATION =
       register(
           "track_station",
@@ -124,7 +125,7 @@ public final class AllBlocks {
           true,
           BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.GOLD_BLOCK)
               .mapColor(MapColor.PODZOL)
-              .sound(SoundType.NETHERITE_BLOCK)
+              .sound(BlockSoundSets.NETHERITE_BLOCK)
               .requiresCorrectToolForDrops()
               .noOcclusion());
   public static final com.simibubi.create.content.trains.bogey.StandardBogeyBlock SMALL_BOGEY =
@@ -136,7 +137,7 @@ public final class AllBlocks {
           false,
           BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.GOLD_BLOCK)
               .mapColor(MapColor.PODZOL)
-              .sound(SoundType.NETHERITE_BLOCK)
+              .sound(BlockSoundSets.NETHERITE_BLOCK)
               .noOcclusion());
   public static final com.simibubi.create.content.trains.bogey.StandardBogeyBlock LARGE_BOGEY =
       register(
@@ -147,7 +148,7 @@ public final class AllBlocks {
           false,
           BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.GOLD_BLOCK)
               .mapColor(MapColor.PODZOL)
-              .sound(SoundType.NETHERITE_BLOCK)
+              .sound(BlockSoundSets.NETHERITE_BLOCK)
               .noOcclusion());
 
   static {
@@ -164,7 +165,7 @@ public final class AllBlocks {
           true,
           BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.GOLD_BLOCK)
               .mapColor(MapColor.COLOR_GRAY)
-              .sound(SoundType.NETHERITE_BLOCK));
+              .sound(BlockSoundSets.NETHERITE_BLOCK));
   public static final com.simibubi.create.content.decoration.girder.GirderEncasedShaftBlock
       METAL_GIRDER_ENCASED_SHAFT =
           register(
@@ -174,7 +175,7 @@ public final class AllBlocks {
               BlockBehaviour.Properties.ofFullCopy(
                       net.minecraft.world.level.block.Blocks.GOLD_BLOCK)
                   .mapColor(MapColor.COLOR_GRAY)
-                  .sound(SoundType.NETHERITE_BLOCK));
+                  .sound(BlockSoundSets.NETHERITE_BLOCK));
   public static final java.util.Map<
           net.minecraft.world.item.DyeColor,
           com.simibubi.create.content.redstone.nixieTube.NixieTubeBlock>
@@ -190,7 +191,7 @@ public final class AllBlocks {
               BlockBehaviour.Properties.ofFullCopy(
                       net.minecraft.world.level.block.Blocks.GOLD_BLOCK)
                   .lightLevel(state -> 5)
-                  .mapColor(net.minecraft.world.item.DyeColor.ORANGE)
+                  .mapColor(DyeHelper.getMapColor(net.minecraft.world.item.DyeColor.ORANGE))
                   .forceSolidOn());
 
   static {
@@ -206,7 +207,7 @@ public final class AllBlocks {
                   BlockBehaviour.Properties.ofFullCopy(
                           net.minecraft.world.level.block.Blocks.GOLD_BLOCK)
                       .lightLevel(state -> 5)
-                      .mapColor(color)
+                      .mapColor(DyeHelper.getMapColor(color))
                       .forceSolidOn()));
   }
 
@@ -251,7 +252,7 @@ public final class AllBlocks {
               new com.simibubi.create.content.decoration.encasing.CasingBlock(
                   p.strength(1.5f, 6)
                       .requiresCorrectToolForDrops()
-                      .sound(SoundType.NETHERITE_BLOCK)
+                      .sound(BlockSoundSets.NETHERITE_BLOCK)
                       .mapColor(MapColor.TERRACOTTA_CYAN)));
   public static final com.simibubi.create.content.decoration.palettes.ConnectedGlassBlock
       FRAMED_GLASS =
@@ -259,20 +260,20 @@ public final class AllBlocks {
               "framed_glass",
               p ->
                   new com.simibubi.create.content.decoration.palettes.ConnectedGlassBlock(
-                      p.strength(.3f).sound(SoundType.GLASS).mapColor(MapColor.NONE)));
+                      p.strength(.3f).sound(BlockSoundSets.GLASS).mapColor(MapColor.NONE)));
 
   public static final com.simibubi.create.content.contraptions.pulley.PulleyBlock ROPE_PULLEY =
       register(
           "rope_pulley",
           p ->
               new com.simibubi.create.content.contraptions.pulley.PulleyBlock(
-                  p.strength(1.5f, 6).sound(SoundType.STONE).mapColor(MapColor.PODZOL)));
+                  p.strength(1.5f, 6).sound(BlockSoundSets.STONE).mapColor(MapColor.PODZOL)));
   public static final com.simibubi.create.content.contraptions.pulley.PulleyBlock.RopeBlock ROPE =
       register(
           "rope",
           p ->
               new com.simibubi.create.content.contraptions.pulley.PulleyBlock.RopeBlock(
-                  p.strength(0).sound(SoundType.WOOL).mapColor(MapColor.COLOR_BROWN)),
+                  p.strength(0).sound(BlockSoundSets.WOOL).mapColor(MapColor.COLOR_BROWN)),
           false);
   public static final com.simibubi.create.content.contraptions.pulley.PulleyBlock.MagnetBlock
       PULLEY_MAGNET =
@@ -280,7 +281,7 @@ public final class AllBlocks {
               "pulley_magnet",
               p ->
                   new com.simibubi.create.content.contraptions.pulley.PulleyBlock.MagnetBlock(
-                      p.strength(1.5f, 6).sound(SoundType.STONE).mapColor(MapColor.STONE)),
+                      p.strength(1.5f, 6).sound(BlockSoundSets.STONE).mapColor(MapColor.STONE)),
               false);
   public static final com.simibubi.create.content.contraptions.elevator.ElevatorPulleyBlock
       ELEVATOR_PULLEY =
@@ -288,7 +289,7 @@ public final class AllBlocks {
               "elevator_pulley",
               p ->
                   new com.simibubi.create.content.contraptions.elevator.ElevatorPulleyBlock(
-                      p.strength(3, 6).sound(SoundType.METAL).mapColor(MapColor.TERRACOTTA_BROWN)));
+                      p.strength(3, 6).sound(BlockSoundSets.METAL).mapColor(MapColor.TERRACOTTA_BROWN)));
   public static final com.simibubi.create.content.contraptions.elevator.ElevatorContactBlock
       ELEVATOR_CONTACT =
           register(
@@ -296,7 +297,7 @@ public final class AllBlocks {
               p ->
                   new com.simibubi.create.content.contraptions.elevator.ElevatorContactBlock(
                       p.strength(3, 6)
-                          .sound(SoundType.METAL)
+                          .sound(BlockSoundSets.METAL)
                           .mapColor(MapColor.TERRACOTTA_YELLOW)));
   public static final com.simibubi.create.content.kinetics.gantry.GantryShaftBlock GANTRY_SHAFT =
       register(
@@ -304,7 +305,7 @@ public final class AllBlocks {
           p ->
               new com.simibubi.create.content.kinetics.gantry.GantryShaftBlock(
                   p.strength(1.5f, 6)
-                      .sound(SoundType.STONE)
+                      .sound(BlockSoundSets.STONE)
                       .mapColor(MapColor.NETHER)
                       .forceSolidOn()));
   public static final com.simibubi.create.content.contraptions.gantry.GantryCarriageBlock
@@ -313,7 +314,7 @@ public final class AllBlocks {
               "gantry_carriage",
               p ->
                   new com.simibubi.create.content.contraptions.gantry.GantryCarriageBlock(
-                      p.strength(1.5f, 6).sound(SoundType.STONE).mapColor(MapColor.PODZOL)));
+                      p.strength(1.5f, 6).sound(BlockSoundSets.STONE).mapColor(MapColor.PODZOL)));
   public static final com.simibubi.create.content.redstone.diodes.BrassDiodeBlock PULSE_EXTENDER =
       register(
           "pulse_extender",
@@ -321,7 +322,7 @@ public final class AllBlocks {
               new com.simibubi.create.content.redstone.diodes.BrassDiodeBlock(
                   p.strength(0)
                       .noCollision()
-                      .sound(SoundType.WOOD)
+                      .sound(BlockSoundSets.WOOD)
                       .pushReaction(net.minecraft.world.level.material.PushReaction.POPPED)));
   public static final com.simibubi.create.content.redstone.diodes.BrassDiodeBlock PULSE_REPEATER =
       register(
@@ -330,7 +331,7 @@ public final class AllBlocks {
               new com.simibubi.create.content.redstone.diodes.BrassDiodeBlock(
                   p.strength(0)
                       .noCollision()
-                      .sound(SoundType.WOOD)
+                      .sound(BlockSoundSets.WOOD)
                       .pushReaction(net.minecraft.world.level.material.PushReaction.POPPED)));
   public static final com.simibubi.create.content.redstone.diodes.BrassDiodeBlock PULSE_TIMER =
       register(
@@ -339,7 +340,7 @@ public final class AllBlocks {
               new com.simibubi.create.content.redstone.diodes.BrassDiodeBlock(
                   p.strength(0)
                       .noCollision()
-                      .sound(SoundType.WOOD)
+                      .sound(BlockSoundSets.WOOD)
                       .pushReaction(net.minecraft.world.level.material.PushReaction.POPPED)));
   public static final com.simibubi.create.content.redstone.diodes.PoweredLatchBlock POWERED_LATCH =
       register(
@@ -348,7 +349,7 @@ public final class AllBlocks {
               new com.simibubi.create.content.redstone.diodes.PoweredLatchBlock(
                   p.strength(0)
                       .noCollision()
-                      .sound(SoundType.WOOD)
+                      .sound(BlockSoundSets.WOOD)
                       .pushReaction(net.minecraft.world.level.material.PushReaction.POPPED)));
   public static final com.simibubi.create.content.redstone.diodes.ToggleLatchBlock
       POWERED_TOGGLE_LATCH =
@@ -358,7 +359,7 @@ public final class AllBlocks {
                   new com.simibubi.create.content.redstone.diodes.ToggleLatchBlock(
                       p.strength(0)
                           .noCollision()
-                          .sound(SoundType.WOOD)
+                          .sound(BlockSoundSets.WOOD)
                           .pushReaction(net.minecraft.world.level.material.PushReaction.POPPED)));
   public static final com.simibubi.create.content.redstone.analogLever.AnalogLeverBlock
       ANALOG_LEVER =
@@ -368,7 +369,7 @@ public final class AllBlocks {
                   new com.simibubi.create.content.redstone.analogLever.AnalogLeverBlock(
                       p.strength(.5f)
                           .noCollision()
-                          .sound(SoundType.WOOD)
+                          .sound(BlockSoundSets.WOOD)
                           .pushReaction(net.minecraft.world.level.material.PushReaction.POPPED)));
 
   public static final com.simibubi.create.content.contraptions.piston.MechanicalPistonBlock
@@ -399,7 +400,7 @@ public final class AllBlocks {
               "sequenced_gearshift",
               p ->
                   new com.simibubi.create.content.kinetics.transmission.sequencer
-                      .SequencedGearshiftBlock(p.strength(1.5f, 6).sound(SoundType.STONE)));
+                      .SequencedGearshiftBlock(p.strength(1.5f, 6).sound(BlockSoundSets.STONE)));
 
   public static final com.simibubi.create.content.contraptions.bearing.WindmillBearingBlock
       WINDMILL_BEARING =
@@ -407,7 +408,7 @@ public final class AllBlocks {
               "windmill_bearing",
               p ->
                   new com.simibubi.create.content.contraptions.bearing.WindmillBearingBlock(
-                      p.strength(1.5f, 6).sound(SoundType.STONE).mapColor(MapColor.PODZOL)));
+                      p.strength(1.5f, 6).sound(BlockSoundSets.STONE).mapColor(MapColor.PODZOL)));
   public static final com.simibubi.create.content.contraptions.bearing.ClockworkBearingBlock
       CLOCKWORK_BEARING =
           register(
@@ -415,20 +416,20 @@ public final class AllBlocks {
               p ->
                   new com.simibubi.create.content.contraptions.bearing.ClockworkBearingBlock(
                       p.strength(1.5f, 6)
-                          .sound(SoundType.STONE)
+                          .sound(BlockSoundSets.STONE)
                           .mapColor(MapColor.TERRACOTTA_BROWN)));
   public static final com.simibubi.create.content.contraptions.bearing.SailBlock SAIL_FRAME =
       register(
           "sail_frame",
           p ->
               com.simibubi.create.content.contraptions.bearing.SailBlock.frame(
-                  p.strength(2).sound(SoundType.SCAFFOLDING).mapColor(MapColor.DIRT)));
+                  p.strength(2).sound(BlockSoundSets.SCAFFOLDING).mapColor(MapColor.DIRT)));
   public static final com.simibubi.create.content.contraptions.bearing.SailBlock SAIL =
       register(
           "white_sail",
           p ->
               com.simibubi.create.content.contraptions.bearing.SailBlock.withCanvas(
-                  p.strength(2).sound(SoundType.SCAFFOLDING).mapColor(MapColor.SNOW),
+                  p.strength(2).sound(BlockSoundSets.SCAFFOLDING).mapColor(MapColor.SNOW),
                   net.minecraft.world.item.DyeColor.WHITE));
   public static final java.util.EnumMap<
           net.minecraft.world.item.DyeColor,
@@ -453,7 +454,7 @@ public final class AllBlocks {
                   color.getName() + "_sail",
                   p ->
                       com.simibubi.create.content.contraptions.bearing.SailBlock.withCanvas(
-                          p.strength(2).sound(SoundType.SCAFFOLDING).mapColor(color.getMapColor()),
+                          p.strength(2).sound(BlockSoundSets.SCAFFOLDING).mapColor(DyeHelper.getMapColor(color)),
                           color),
                   false));
     return sails;
@@ -496,7 +497,7 @@ public final class AllBlocks {
           p ->
               new com.simibubi.create.content.redstone.link.RedstoneLinkBlock(
                   p.strength(2)
-                      .sound(SoundType.WOOD)
+                      .sound(BlockSoundSets.WOOD)
                       .mapColor(MapColor.TERRACOTTA_BROWN)
                       .forceSolidOn()));
   public static final com.simibubi.create.content.redstone.link.controller.LecternControllerBlock
@@ -505,7 +506,7 @@ public final class AllBlocks {
               "lectern_controller",
               p ->
                   new com.simibubi.create.content.redstone.link.controller.LecternControllerBlock(
-                      p.strength(2.5f).sound(SoundType.WOOD)),
+                      p.strength(2.5f).sound(BlockSoundSets.WOOD)),
               false);
 
   public static final com.simibubi.create.content.decoration.slidingDoor.SlidingDoorBlock
@@ -564,7 +565,7 @@ public final class AllBlocks {
               new com.simibubi.create.content.equipment.bell.PeculiarBellBlock(
                   p.strength(3, 6)
                       .requiresCorrectToolForDrops()
-                      .sound(SoundType.ANVIL)
+                      .sound(BlockSoundSets.ANVIL)
                       .mapColor(MapColor.GOLD)
                       .forceSolidOn()));
   public static final com.simibubi.create.content.equipment.bell.HauntedBellBlock HAUNTED_BELL =
@@ -574,7 +575,7 @@ public final class AllBlocks {
               new com.simibubi.create.content.equipment.bell.HauntedBellBlock(
                   p.strength(3, 6)
                       .requiresCorrectToolForDrops()
-                      .sound(SoundType.ANVIL)
+                      .sound(BlockSoundSets.ANVIL)
                       .mapColor(MapColor.SAND)
                       .forceSolidOn()));
   public static final com.simibubi.create.content.redstone.deskBell.DeskBellBlock DESK_BELL =
@@ -589,7 +590,7 @@ public final class AllBlocks {
               "redstone_contact",
               p ->
                   new com.simibubi.create.content.redstone.contact.RedstoneContactBlock(
-                      p.sound(SoundType.STONE)
+                      p.sound(BlockSoundSets.STONE)
                           .strength(1.5f, 6)
                           .requiresCorrectToolForDrops()
                           .mapColor(MapColor.COLOR_GRAY)));
@@ -645,7 +646,7 @@ public final class AllBlocks {
               "andesite_table_cloth",
               p ->
                   new com.simibubi.create.content.logistics.tableCloth.TableClothBlock(
-                      p.strength(1.5f, 6).sound(SoundType.STONE).mapColor(MapColor.STONE), null)),
+                      p.strength(1.5f, 6).sound(BlockSoundSets.STONE).mapColor(MapColor.STONE), null)),
       BRASS_TABLE_CLOTH =
           register(
               "brass_table_cloth",
@@ -657,7 +658,7 @@ public final class AllBlocks {
               "copper_table_cloth",
               p ->
                   new com.simibubi.create.content.logistics.tableCloth.TableClothBlock(
-                      p.strength(3, 6).sound(SoundType.COPPER).mapColor(MapColor.COLOR_ORANGE),
+                      p.strength(3, 6).sound(BlockSoundSets.COPPER).mapColor(MapColor.COLOR_ORANGE),
                       null));
 
   public static Block[] tableCloths() {
@@ -767,7 +768,7 @@ public final class AllBlocks {
   public static final java.util.Map<net.minecraft.world.item.DyeColor,com.simibubi.create.content.kinetics.crank.ValveHandleBlock> DYED_VALVE_HANDLES = registerValveHandles();
   private static java.util.Map<net.minecraft.world.item.DyeColor,com.simibubi.create.content.kinetics.crank.ValveHandleBlock> registerValveHandles() {
     var blocks = new java.util.EnumMap<net.minecraft.world.item.DyeColor,com.simibubi.create.content.kinetics.crank.ValveHandleBlock>(net.minecraft.world.item.DyeColor.class);
-    for (var color : net.minecraft.world.item.DyeColor.values()) blocks.put(color,register(color.getSerializedName()+"_valve_handle",p -> com.simibubi.create.content.kinetics.crank.ValveHandleBlock.dyed(p,color),true,BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.COPPER_BLOCK.weathering().unaffected()).mapColor(color).noOcclusion()));
+    for (var color : net.minecraft.world.item.DyeColor.values()) blocks.put(color,register(color.getSerializedName()+"_valve_handle",p -> com.simibubi.create.content.kinetics.crank.ValveHandleBlock.dyed(p,color),true,BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.COPPER_BLOCK.weathering().unaffected()).mapColor(DyeHelper.getMapColor(color)).noOcclusion()));
     return java.util.Collections.unmodifiableMap(blocks);
   }
   public static final com.simibubi.create.content.kinetics.fan.NozzleBlock NOZZLE = register("nozzle", com.simibubi.create.content.kinetics.fan.NozzleBlock::new,true,BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.ANDESITE).mapColor(MapColor.COLOR_LIGHT_GRAY).noOcclusion());
@@ -793,7 +794,7 @@ public final class AllBlocks {
   public static final Block COPPER_CASING =
       register(
           "copper_casing",
-          p -> new Block(p.mapColor(MapColor.TERRACOTTA_LIGHT_GRAY).sound(SoundType.COPPER)));
+          p -> new Block(p.mapColor(MapColor.TERRACOTTA_LIGHT_GRAY).sound(BlockSoundSets.COPPER)));
   public static final Block BRASS_CASING = register("brass_casing", Block::new);
   public static final ChainDriveBlock ENCASED_CHAIN_DRIVE =
       register("encased_chain_drive", ChainDriveBlock::new);
@@ -822,12 +823,12 @@ public final class AllBlocks {
   public static final Block ZINC_ORE =
       register(
           "zinc_ore",
-          p -> new Block(p.strength(3).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+          p -> new Block(p.strength(3).sound(BlockSoundSets.STONE).requiresCorrectToolForDrops()));
   public static final Block DEEPSLATE_ZINC_ORE =
       register(
           "deepslate_zinc_ore",
           p ->
-              new Block(p.strength(4.5f).sound(SoundType.DEEPSLATE).requiresCorrectToolForDrops()));
+              new Block(p.strength(4.5f).sound(BlockSoundSets.DEEPSLATE).requiresCorrectToolForDrops()));
   public static final Block ZINC_BLOCK = register("zinc_block", Block::new);
   public static final Block RAW_ZINC_BLOCK = register("raw_zinc_block", Block::new);
   public static final Block BRASS_BLOCK = register("brass_block", Block::new);
@@ -869,7 +870,7 @@ public final class AllBlocks {
               new com.simibubi.create.content.fluids.tank.FluidTankBlock(
                   p.strength(3, 6)
                       .requiresCorrectToolForDrops()
-                      .sound(SoundType.COPPER)
+                      .sound(BlockSoundSets.COPPER)
                       .mapColor(MapColor.COLOR_ORANGE)
                       .isRedstoneConductor((state, level, pos) -> true),
                   false));
@@ -880,7 +881,7 @@ public final class AllBlocks {
               new com.simibubi.create.content.fluids.tank.FluidTankBlock(
                   p.strength(3, 6)
                       .requiresCorrectToolForDrops()
-                      .sound(SoundType.COPPER)
+                      .sound(BlockSoundSets.COPPER)
                       .mapColor(MapColor.COLOR_PURPLE),
                   true));
 
@@ -892,7 +893,7 @@ public final class AllBlocks {
                   p.strength(3, 6)
                       .requiresCorrectToolForDrops()
                       .forceSolidOff()
-                      .sound(SoundType.COPPER)
+                      .sound(BlockSoundSets.COPPER)
                       .mapColor(MapColor.COLOR_ORANGE)));
   public static final com.simibubi.create.content.fluids.pipes.GlassFluidPipeBlock
       GLASS_FLUID_PIPE =
@@ -902,7 +903,7 @@ public final class AllBlocks {
                   new com.simibubi.create.content.fluids.pipes.GlassFluidPipeBlock(
                       p.strength(3, 6)
                           .requiresCorrectToolForDrops()
-                          .sound(SoundType.COPPER)
+                          .sound(BlockSoundSets.COPPER)
                           .mapColor(MapColor.COLOR_ORANGE)),
               false);
   public static final com.simibubi.create.content.fluids.pipes.EncasedPipeBlock ENCASED_FLUID_PIPE =
@@ -912,7 +913,7 @@ public final class AllBlocks {
               new com.simibubi.create.content.fluids.pipes.EncasedPipeBlock(
                   p.strength(3, 6)
                       .requiresCorrectToolForDrops()
-                      .sound(SoundType.COPPER)
+                      .sound(BlockSoundSets.COPPER)
                       .mapColor(MapColor.TERRACOTTA_LIGHT_GRAY)),
           false);
   public static final com.simibubi.create.content.fluids.pump.PumpBlock MECHANICAL_PUMP =
@@ -922,7 +923,7 @@ public final class AllBlocks {
               new com.simibubi.create.content.fluids.pump.PumpBlock(
                   p.strength(3, 6)
                       .requiresCorrectToolForDrops()
-                      .sound(SoundType.COPPER)
+                      .sound(BlockSoundSets.COPPER)
                       .mapColor(MapColor.STONE)));
 
   public static final com.simibubi.create.content.fluids.pipes.SmartFluidPipeBlock
@@ -933,7 +934,7 @@ public final class AllBlocks {
                   new com.simibubi.create.content.fluids.pipes.SmartFluidPipeBlock(
                       p.strength(3, 6)
                           .requiresCorrectToolForDrops()
-                          .sound(SoundType.COPPER)
+                          .sound(BlockSoundSets.COPPER)
                           .mapColor(MapColor.TERRACOTTA_YELLOW)));
   public static final com.simibubi.create.content.fluids.pipes.valve.FluidValveBlock FLUID_VALVE =
       register(
@@ -942,7 +943,7 @@ public final class AllBlocks {
               new com.simibubi.create.content.fluids.pipes.valve.FluidValveBlock(
                   p.strength(3, 6)
                       .requiresCorrectToolForDrops()
-                      .sound(SoundType.COPPER)
+                      .sound(BlockSoundSets.COPPER)
                       .mapColor(MapColor.COLOR_ORANGE)));
   public static final com.simibubi.create.content.fluids.spout.SpoutBlock SPOUT =
       register(
@@ -951,7 +952,7 @@ public final class AllBlocks {
               new com.simibubi.create.content.fluids.spout.SpoutBlock(
                   p.strength(3, 6)
                       .requiresCorrectToolForDrops()
-                      .sound(SoundType.COPPER)
+                      .sound(BlockSoundSets.COPPER)
                       .mapColor(MapColor.COLOR_ORANGE)));
   public static final com.simibubi.create.content.fluids.drain.ItemDrainBlock ITEM_DRAIN =
       register(
@@ -960,7 +961,7 @@ public final class AllBlocks {
               new com.simibubi.create.content.fluids.drain.ItemDrainBlock(
                   p.strength(3, 6)
                       .requiresCorrectToolForDrops()
-                      .sound(SoundType.COPPER)
+                      .sound(BlockSoundSets.COPPER)
                       .mapColor(MapColor.COLOR_ORANGE)));
   public static final com.simibubi.create.content.fluids.hosePulley.HosePulleyBlock HOSE_PULLEY =
       register(
@@ -969,7 +970,7 @@ public final class AllBlocks {
               new com.simibubi.create.content.fluids.hosePulley.HosePulleyBlock(
                   p.strength(3, 6)
                       .requiresCorrectToolForDrops()
-                      .sound(SoundType.COPPER)
+                      .sound(BlockSoundSets.COPPER)
                       .mapColor(MapColor.COLOR_ORANGE)));
   public static final com.simibubi.create.content.logistics.funnel.FunnelBlock ANDESITE_FUNNEL =
       register(
@@ -1016,7 +1017,7 @@ public final class AllBlocks {
                       p.strength(1.5f, 6)
                           .requiresCorrectToolForDrops()
                           .mapColor(MapColor.TERRACOTTA_BROWN)
-                          .sound(SoundType.STONE)
+                          .sound(BlockSoundSets.STONE)
                           .isRedstoneConductor((state, level, pos) -> false)));
   public static final com.simibubi.create.content.redstone.smartObserver.SmartObserverBlock
       SMART_OBSERVER =
@@ -1027,7 +1028,7 @@ public final class AllBlocks {
                       p.strength(1.5f, 6)
                           .requiresCorrectToolForDrops()
                           .mapColor(MapColor.TERRACOTTA_BROWN)
-                          .sound(SoundType.STONE)
+                          .sound(BlockSoundSets.STONE)
                           .isRedstoneConductor((state, level, pos) -> false)));
   public static final Block HONEY =
       register(
@@ -1066,7 +1067,7 @@ public final class AllBlocks {
               "steam_engine",
               p ->
                   new com.simibubi.create.content.kinetics.steamEngine.SteamEngineBlock(
-                      p.strength(3, 6).requiresCorrectToolForDrops().sound(SoundType.COPPER)));
+                      p.strength(3, 6).requiresCorrectToolForDrops().sound(BlockSoundSets.COPPER)));
   public static final com.simibubi.create.content.kinetics.steamEngine.PoweredShaftBlock
       POWERED_SHAFT =
           register(
@@ -1079,14 +1080,14 @@ public final class AllBlocks {
               "steam_whistle",
               p ->
                   new com.simibubi.create.content.decoration.steamWhistle.WhistleBlock(
-                      p.sound(SoundType.COPPER).requiresCorrectToolForDrops()));
+                      p.sound(BlockSoundSets.COPPER).requiresCorrectToolForDrops()));
   public static final com.simibubi.create.content.decoration.steamWhistle.WhistleExtenderBlock
       STEAM_WHISTLE_EXTENSION =
           register(
               "steam_whistle_extension",
               p ->
                   new com.simibubi.create.content.decoration.steamWhistle.WhistleExtenderBlock(
-                      p.sound(SoundType.COPPER).requiresCorrectToolForDrops()),
+                      p.sound(BlockSoundSets.COPPER).requiresCorrectToolForDrops()),
               false);
 
   public static final Block COPYCAT_BASE=register("copycat_base",Block::new,false,BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.GOLD_BLOCK).mapColor(MapColor.GLOW_LICHEN));
@@ -1098,25 +1099,25 @@ public final class AllBlocks {
   // Remaining standalone source decorations; legacy casings retain their source creative exclusion.
   public static final Block ANDESITE_ALLOY_BLOCK=register("andesite_alloy_block",Block::new,true,BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.ANDESITE).mapColor(MapColor.STONE).requiresCorrectToolForDrops());
   public static final com.simibubi.create.content.decoration.CardboardBlock BOUND_CARDBOARD_BLOCK=register("bound_cardboard_block",com.simibubi.create.content.decoration.CardboardBlock::new,true,BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.MUSHROOM_STEM));
-  public static final com.simibubi.create.content.materials.ExperienceBlock EXPERIENCE_BLOCK=register("experience_block",com.simibubi.create.content.materials.ExperienceBlock::new,true,BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.GOLD_BLOCK).mapColor(MapColor.PLANT).requiresCorrectToolForDrops().lightLevel(state->15).sound(new SoundType(1,.5f,net.minecraft.sounds.SoundEvents.AMETHYST_BLOCK_BREAK,net.minecraft.sounds.SoundEvents.AMETHYST_BLOCK_STEP,net.minecraft.sounds.SoundEvents.AMETHYST_BLOCK_PLACE,net.minecraft.sounds.SoundEvents.AMETHYST_BLOCK_HIT,net.minecraft.sounds.SoundEvents.AMETHYST_BLOCK_FALL)));
-  public static final net.minecraft.world.level.block.RotatedPillarBlock ROSE_QUARTZ_BLOCK=register("rose_quartz_block",net.minecraft.world.level.block.RotatedPillarBlock::new,true,BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.AMETHYST_BLOCK).mapColor(MapColor.TERRACOTTA_PINK).requiresCorrectToolForDrops().sound(SoundType.DEEPSLATE));
+  public static final com.simibubi.create.content.materials.ExperienceBlock EXPERIENCE_BLOCK=register("experience_block",com.simibubi.create.content.materials.ExperienceBlock::new,true,BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.GOLD_BLOCK).mapColor(MapColor.PLANT).requiresCorrectToolForDrops().lightLevel(state->15).sound(ResourceKey.create(Registries.BLOCK_SOUND_SET,Create.asResource("experience_block"))));
+  public static final net.minecraft.world.level.block.RotatedPillarBlock ROSE_QUARTZ_BLOCK=register("rose_quartz_block",net.minecraft.world.level.block.RotatedPillarBlock::new,true,BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.AMETHYST_BLOCK).mapColor(MapColor.TERRACOTTA_PINK).requiresCorrectToolForDrops().sound(BlockSoundSets.DEEPSLATE));
   public static final Block ROSE_QUARTZ_TILES=register("rose_quartz_tiles",Block::new,true,BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.DEEPSLATE).mapColor(MapColor.TERRACOTTA_PINK).requiresCorrectToolForDrops());
   public static final Block SMALL_ROSE_QUARTZ_TILES=register("small_rose_quartz_tiles",Block::new,true,BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.DEEPSLATE).mapColor(MapColor.TERRACOTTA_PINK).requiresCorrectToolForDrops());
-  public static final com.simibubi.create.content.decoration.bracket.BracketBlock WOODEN_BRACKET=register("wooden_bracket",com.simibubi.create.content.decoration.bracket.BracketBlock::new,true,BlockBehaviour.Properties.of().sound(SoundType.SCAFFOLDING));
-  public static final com.simibubi.create.content.decoration.bracket.BracketBlock METAL_BRACKET=register("metal_bracket",com.simibubi.create.content.decoration.bracket.BracketBlock::new,true,BlockBehaviour.Properties.of().sound(SoundType.NETHERITE_BLOCK));
-  public static final com.simibubi.create.content.decoration.encasing.CasingBlock SHADOW_STEEL_CASING=register("shadow_steel_casing",com.simibubi.create.content.decoration.encasing.CasingBlock::new,true,BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.ANDESITE).mapColor(MapColor.COLOR_BLACK).sound(SoundType.WOOD));
-  public static final com.simibubi.create.content.decoration.encasing.CasingBlock REFINED_RADIANCE_CASING=register("refined_radiance_casing",com.simibubi.create.content.decoration.encasing.CasingBlock::new,true,BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.ANDESITE).mapColor(MapColor.SNOW).sound(SoundType.WOOD).lightLevel(state->12));
+  public static final com.simibubi.create.content.decoration.bracket.BracketBlock WOODEN_BRACKET=register("wooden_bracket",com.simibubi.create.content.decoration.bracket.BracketBlock::new,true,BlockBehaviour.Properties.of().sound(BlockSoundSets.SCAFFOLDING));
+  public static final com.simibubi.create.content.decoration.bracket.BracketBlock METAL_BRACKET=register("metal_bracket",com.simibubi.create.content.decoration.bracket.BracketBlock::new,true,BlockBehaviour.Properties.of().sound(BlockSoundSets.NETHERITE_BLOCK));
+  public static final com.simibubi.create.content.decoration.encasing.CasingBlock SHADOW_STEEL_CASING=register("shadow_steel_casing",com.simibubi.create.content.decoration.encasing.CasingBlock::new,true,BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.ANDESITE).mapColor(MapColor.COLOR_BLACK).sound(BlockSoundSets.WOOD));
+  public static final com.simibubi.create.content.decoration.encasing.CasingBlock REFINED_RADIANCE_CASING=register("refined_radiance_casing",com.simibubi.create.content.decoration.encasing.CasingBlock::new,true,BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.ANDESITE).mapColor(MapColor.SNOW).sound(BlockSoundSets.WOOD).lightLevel(state->12));
   public static final com.simibubi.create.content.decoration.TrainTrapdoorBlock TRAIN_TRAPDOOR=register("train_trapdoor",com.simibubi.create.content.decoration.TrainTrapdoorBlock::metal,true,BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.GOLD_BLOCK).mapColor(MapColor.TERRACOTTA_CYAN));
   public static final com.simibubi.create.content.decoration.TrainTrapdoorBlock FRAMED_GLASS_TRAPDOOR=register("framed_glass_trapdoor",com.simibubi.create.content.decoration.TrainTrapdoorBlock::glass,true,BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.GOLD_BLOCK).mapColor(MapColor.NONE).noOcclusion());
-  public static final com.simibubi.create.content.decoration.MetalLadderBlock ANDESITE_LADDER=register("andesite_ladder",com.simibubi.create.content.decoration.MetalLadderBlock::new,true,BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.LADDER).mapColor(MapColor.STONE).sound(SoundType.COPPER));
-  public static final net.minecraft.world.level.block.IronBarsBlock ANDESITE_BARS=register("andesite_bars",net.minecraft.world.level.block.IronBarsBlock::new,true,BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.IRON_BARS).mapColor(MapColor.STONE).sound(SoundType.COPPER));
-  public static final com.simibubi.create.content.decoration.MetalScaffoldingBlock ANDESITE_SCAFFOLD=register("andesite_scaffolding",com.simibubi.create.content.decoration.MetalScaffoldingBlock::new,true,BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.SCAFFOLDING).mapColor(MapColor.STONE).sound(SoundType.COPPER));
-  public static final com.simibubi.create.content.decoration.MetalLadderBlock BRASS_LADDER=register("brass_ladder",com.simibubi.create.content.decoration.MetalLadderBlock::new,true,BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.LADDER).mapColor(MapColor.TERRACOTTA_YELLOW).sound(SoundType.COPPER));
-  public static final net.minecraft.world.level.block.IronBarsBlock BRASS_BARS=register("brass_bars",net.minecraft.world.level.block.IronBarsBlock::new,true,BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.IRON_BARS).mapColor(MapColor.TERRACOTTA_YELLOW).sound(SoundType.COPPER));
-  public static final com.simibubi.create.content.decoration.MetalScaffoldingBlock BRASS_SCAFFOLD=register("brass_scaffolding",com.simibubi.create.content.decoration.MetalScaffoldingBlock::new,true,BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.SCAFFOLDING).mapColor(MapColor.TERRACOTTA_YELLOW).sound(SoundType.COPPER));
-  public static final com.simibubi.create.content.decoration.MetalLadderBlock COPPER_LADDER=register("copper_ladder",com.simibubi.create.content.decoration.MetalLadderBlock::new,true,BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.LADDER).mapColor(MapColor.COLOR_ORANGE).sound(SoundType.COPPER));
-  public static final net.minecraft.world.level.block.IronBarsBlock COPPER_BARS=register("copper_bars",net.minecraft.world.level.block.IronBarsBlock::new,true,BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.IRON_BARS).mapColor(MapColor.COLOR_ORANGE).sound(SoundType.COPPER));
-  public static final com.simibubi.create.content.decoration.MetalScaffoldingBlock COPPER_SCAFFOLD=register("copper_scaffolding",com.simibubi.create.content.decoration.MetalScaffoldingBlock::new,true,BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.SCAFFOLDING).mapColor(MapColor.COLOR_ORANGE).sound(SoundType.COPPER));
+  public static final com.simibubi.create.content.decoration.MetalLadderBlock ANDESITE_LADDER=register("andesite_ladder",com.simibubi.create.content.decoration.MetalLadderBlock::new,true,BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.LADDER).mapColor(MapColor.STONE).sound(BlockSoundSets.COPPER));
+  public static final net.minecraft.world.level.block.IronBarsBlock ANDESITE_BARS=register("andesite_bars",net.minecraft.world.level.block.IronBarsBlock::new,true,BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.IRON_BARS).mapColor(MapColor.STONE).sound(BlockSoundSets.COPPER));
+  public static final com.simibubi.create.content.decoration.MetalScaffoldingBlock ANDESITE_SCAFFOLD=register("andesite_scaffolding",com.simibubi.create.content.decoration.MetalScaffoldingBlock::new,true,BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.SCAFFOLDING).mapColor(MapColor.STONE).sound(BlockSoundSets.COPPER));
+  public static final com.simibubi.create.content.decoration.MetalLadderBlock BRASS_LADDER=register("brass_ladder",com.simibubi.create.content.decoration.MetalLadderBlock::new,true,BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.LADDER).mapColor(MapColor.TERRACOTTA_YELLOW).sound(BlockSoundSets.COPPER));
+  public static final net.minecraft.world.level.block.IronBarsBlock BRASS_BARS=register("brass_bars",net.minecraft.world.level.block.IronBarsBlock::new,true,BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.IRON_BARS).mapColor(MapColor.TERRACOTTA_YELLOW).sound(BlockSoundSets.COPPER));
+  public static final com.simibubi.create.content.decoration.MetalScaffoldingBlock BRASS_SCAFFOLD=register("brass_scaffolding",com.simibubi.create.content.decoration.MetalScaffoldingBlock::new,true,BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.SCAFFOLDING).mapColor(MapColor.TERRACOTTA_YELLOW).sound(BlockSoundSets.COPPER));
+  public static final com.simibubi.create.content.decoration.MetalLadderBlock COPPER_LADDER=register("copper_ladder",com.simibubi.create.content.decoration.MetalLadderBlock::new,true,BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.LADDER).mapColor(MapColor.COLOR_ORANGE).sound(BlockSoundSets.COPPER));
+  public static final net.minecraft.world.level.block.IronBarsBlock COPPER_BARS=register("copper_bars",net.minecraft.world.level.block.IronBarsBlock::new,true,BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.IRON_BARS).mapColor(MapColor.COLOR_ORANGE).sound(BlockSoundSets.COPPER));
+  public static final com.simibubi.create.content.decoration.MetalScaffoldingBlock COPPER_SCAFFOLD=register("copper_scaffolding",com.simibubi.create.content.decoration.MetalScaffoldingBlock::new,true,BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.SCAFFOLDING).mapColor(MapColor.COLOR_ORANGE).sound(BlockSoundSets.COPPER));
 
   public static final com.simibubi.create.content.contraptions.mounted.CartAssemblerBlock CART_ASSEMBLER=register("cart_assembler",com.simibubi.create.content.contraptions.mounted.CartAssemblerBlock::new,true,BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.STONE).noOcclusion().mapColor(MapColor.COLOR_GRAY).pushReaction(net.minecraft.world.level.material.PushReaction.IMMOVEABLE));
   public static final com.simibubi.create.content.redstone.rail.ControllerRailBlock CONTROLLER_RAIL=register("controller_rail",com.simibubi.create.content.redstone.rail.ControllerRailBlock::new,true,BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.POWERED_RAIL));
@@ -1136,7 +1137,7 @@ public final class AllBlocks {
         BlockBehaviour.Properties.of()
             .mapColor(MapColor.METAL)
             .strength(1.5f)
-            .sound(SoundType.METAL)
+            .sound(BlockSoundSets.METAL)
             .noOcclusion());
   }
 
@@ -1494,9 +1495,9 @@ public final class AllBlocks {
   }
 
   public static final com.simibubi.create.foundation.block.CopperBlockSet COPPER_SHINGLES=new com.simibubi.create.foundation.block.CopperBlockSet("copper_shingles","copper_roof_top"),COPPER_TILES=new com.simibubi.create.foundation.block.CopperBlockSet("copper_tiles","copper_roof_top");
-  public static final Block WEATHERED_IRON_BLOCK=register("weathered_iron_block",Block::new,true,BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.GOLD_BLOCK).mapColor(MapColor.COLOR_GRAY).sound(SoundType.NETHERITE_BLOCK).requiresCorrectToolForDrops());
+  public static final Block WEATHERED_IRON_BLOCK=register("weathered_iron_block",Block::new,true,BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.GOLD_BLOCK).mapColor(MapColor.COLOR_GRAY).sound(BlockSoundSets.NETHERITE_BLOCK).requiresCorrectToolForDrops());
 
-  public static final com.simibubi.create.content.logistics.itemHatch.ItemHatchBlock ITEM_HATCH=register("item_hatch",com.simibubi.create.content.logistics.itemHatch.ItemHatchBlock::new,true,BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.GOLD_BLOCK).mapColor(MapColor.TERRACOTTA_BLUE).sound(SoundType.NETHERITE_BLOCK));
+  public static final com.simibubi.create.content.logistics.itemHatch.ItemHatchBlock ITEM_HATCH=register("item_hatch",com.simibubi.create.content.logistics.itemHatch.ItemHatchBlock::new,true,BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.GOLD_BLOCK).mapColor(MapColor.TERRACOTTA_BLUE).sound(BlockSoundSets.NETHERITE_BLOCK));
 
   public static void register() {
     com.simibubi.create.content.decoration.palettes.AllPaletteBlocks.register();

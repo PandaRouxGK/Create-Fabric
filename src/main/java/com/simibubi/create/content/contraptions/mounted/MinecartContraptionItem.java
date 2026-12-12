@@ -33,7 +33,10 @@ public final class MinecartContraptionItem extends Item {
     public static MinecartContraptionItem chest(Properties properties){return new MinecartContraptionItem(NativeCartKind.CHEST,properties);}
     public static MinecartContraptionItem furnace(Properties properties){return new MinecartContraptionItem(NativeCartKind.FURNACE,properties);}
     private MinecartContraptionItem(NativeCartKind kind,Properties properties){
-        super(properties);this.kind=kind;DispenserBlock.registerBehavior(this,this::dispense);
+        // 26.4 has no DispenserBlock.registerBehavior: a dispenser reads the DISPENSE_BEHAVIOR component of
+        // the item, which names a behaviour list of the data-driven registry, so the cart behaviour below is
+        // parked until it has a registered behaviour type and a data entry that points at it.
+        super(properties);this.kind=kind;
     }
     @Override public boolean canFitInsideContainerItems(){return MinecartConfig.insideContainers();}
     private static RailShape railShape(BlockState state){return state.getBlock() instanceof BaseRailBlock rail?state.getValue(rail.getShapeProperty()):RailShape.NORTH_SOUTH;}
@@ -73,6 +76,7 @@ public final class MinecartContraptionItem extends Item {
         else cart.setCustomName(customName);
         return true;
     }
+    /** Parked: reached through the dispenser behaviour this item had before 26.4 moved them to a registry. */
     private ItemStack dispense(BlockSource source,ItemStack supplied){
         var payment=CartItemPayment.prepareDispenser(source,supplied).orElse(null);if(payment==null||!payment.proposedReceipt().is(this))return supplied;
         var direction=source.state().getValue(DispenserBlock.FACING);var level=source.level();var center=source.center();var front=source.pos().relative(direction);

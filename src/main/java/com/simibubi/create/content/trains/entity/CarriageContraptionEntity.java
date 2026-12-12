@@ -703,7 +703,7 @@ public class CarriageContraptionEntity extends OrientedContraptionEntity {
         if (!spaceDown) nav.cancelNavigation();
         if (spaceDown) {
           double f = (nav.distanceToDestination / navDistanceTotal);
-          int progress = (int) (Mth.clamp(1 - ((1 - f) * (1 - f)), 0, 1) * 30);
+          int progress = (int) (Math.clamp(1 - ((1 - f) * (1 - f)), 0, 1) * 30);
           boolean arrived = progress == 0;
           MutableComponent whiteComponent = Component.literal(Strings.repeat("|", progress));
           MutableComponent greenComponent = Component.literal(Strings.repeat("|", 30 - progress));

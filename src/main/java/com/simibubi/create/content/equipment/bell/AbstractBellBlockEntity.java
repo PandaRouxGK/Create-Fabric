@@ -34,6 +34,6 @@ public abstract class AbstractBellBlockEntity extends com.simibubi.create.founda
     protected void sync() { if(level!=null&&!level.isClientSide())level.sendBlockUpdated(worldPosition,getBlockState(),getBlockState(),2); }
     @Override protected void write(ValueOutput out, boolean clientPacket) { super.write(out, clientPacket);out.putLong("RingSequence",ringSequence); }
     @Override protected void read(ValueInput in, boolean clientPacket) { super.read(in, clientPacket);ringSequence=in.getLongOr("RingSequence",0);isRinging=in.getBooleanOr("Ringing",false);ringingTicks=Math.clamp(in.getIntOr("RingingTicks",0),0,RING_DURATION-1);ringDirection=in.read("RingDirection",Direction.CODEC).orElse(Direction.NORTH); }
-    @Override public CompoundTag getUpdateTag(HolderLookup.Provider registries) { var tag=super.getUpdateTag(registries);tag.putBoolean("Ringing",isRinging);tag.putInt("RingingTicks",ringingTicks);tag.store("RingDirection",Direction.CODEC,ringDirection);return tag; }
+    @Override public CompoundTag getUpdateTag(HolderGetter.Provider registries) { var tag=super.getUpdateTag(registries);tag.putBoolean("Ringing",isRinging);tag.putInt("RingingTicks",ringingTicks);tag.store("RingDirection",Direction.CODEC,ringDirection);return tag; }
     @Override public ClientboundBlockEntityDataPacket getUpdatePacket() { return ClientboundBlockEntityDataPacket.create(this); }
 }

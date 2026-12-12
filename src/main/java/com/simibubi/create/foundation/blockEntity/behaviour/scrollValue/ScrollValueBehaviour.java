@@ -69,7 +69,7 @@ public class ScrollValueBehaviour extends BlockEntityBehaviour implements ValueS
         super.write(output,clientPacket);
     }
     @Override public void read(ValueInput input,boolean clientPacket) {
-        value=Mth.clamp(input.getIntOr("ScrollValue",value),minimum(),maximum());
+        value=Math.clamp(input.getIntOr("ScrollValue",value),minimum(),maximum());
         super.read(input,clientPacket);
     }
     /** Configuration bounds are read when used; the one actual setting remains public value. */
@@ -115,7 +115,7 @@ public class ScrollValueBehaviour extends BlockEntityBehaviour implements ValueS
 	public void setValue(int value) {
 		if (!isCurrentOwner())
 			return;
-		value = Mth.clamp(value, minimum(), maximum());
+		value = Math.clamp(value, minimum(), maximum());
 		if (value == this.value)
 			return;
 		this.value = value;

@@ -106,7 +106,7 @@ public final class CartAssemblerBlockEntity extends com.simibubi.create.foundati
     @Override protected void write(ValueOutput out, boolean clientPacket){super.write(out, clientPacket);out.putInt("ScrollValue",movementMode.ordinal());var error=savedError==null?new CompoundTag():savedError.copy();if(level!=null)AssemblyException.write(error,level.registryAccess(),lastException);out.store("AssemblyError",CompoundTag.CODEC,error);}
     @Override protected void read(ValueInput in, boolean clientPacket){super.read(in, clientPacket);movementMode=CartMovementMode.values()[Math.clamp(in.getIntOr("ScrollValue",0),0,2)];savedError=in.read("AssemblyError",CompoundTag.CODEC).orElse(new CompoundTag()).copy();if(level!=null){lastException=AssemblyException.read(savedError,level.registryAccess());savedError=null;}}
     @Override public void setLevel(Level level){super.setLevel(level);if(savedError!=null){lastException=AssemblyException.read(savedError,level.registryAccess());savedError=null;}}
-    @Override public CompoundTag getUpdateTag(HolderLookup.Provider registries){return super.getUpdateTag(registries);}
+    @Override public CompoundTag getUpdateTag(HolderGetter.Provider registries){return super.getUpdateTag(registries);}
     @Override public ClientboundBlockEntityDataPacket getUpdatePacket(){return ClientboundBlockEntityDataPacket.create(this);}
     @Override protected void addNativeAdvancementIds(java.util.List<String> ids) {
         ids.clear();

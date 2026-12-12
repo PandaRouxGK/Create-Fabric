@@ -32,6 +32,6 @@ public final class FilterItemStack {
     public boolean test(Level level,FluidStack stack){return test(level,stack,true);}
     public boolean test(Level level,FluidStack stack,boolean matchData){
         if(isEmpty())return true;if(filter.getItem() instanceof AttributeFilterItem||filter.getItem() instanceof PackageFilterItem)return false;if(isFilterItem()){boolean respect=filter.getOrDefault(AllDataComponents.FILTER_ITEMS_RESPECT_NBT,false),deny=filter.getOrDefault(AllDataComponents.FILTER_ITEMS_BLACKLIST,false);return children.stream().anyMatch(child->child.test(level,stack,respect))!=deny;}
-        var sample=fluid(level);return !sample.isEmpty()&&!stack.isEmpty()&&(matchData?sample.variant().equals(stack.variant()):sample.variant().getFluid().isSame(stack.variant().getFluid()));
+        var sample=fluid(level);return !sample.isEmpty()&&!stack.isEmpty()&&(matchData?sample.variant().equals(stack.variant()):sample.variant().getFluid()==stack.variant().getFluid());
     }
 }

@@ -139,5 +139,5 @@ public final class BlazeBurnerBlockEntity extends com.simibubi.create.foundation
         super.read(input, clientPacket);
     }
     @Override public ClientboundBlockEntityDataPacket getUpdatePacket() { return ClientboundBlockEntityDataPacket.create(this); }
-    @Override public CompoundTag getUpdateTag(HolderLookup.Provider registries) { return super.getUpdateTag(registries); }
+    @Override public CompoundTag getUpdateTag(HolderGetter.Provider registries) { return super.getUpdateTag(registries); }
 }

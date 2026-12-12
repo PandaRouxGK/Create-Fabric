@@ -23,6 +23,6 @@ public class ChassisBlockEntity extends com.simibubi.create.foundation.blockEnti
     public List<BlockPos> getIncludedBlockPositions(Direction forced,boolean visualize)throws AssemblyException{return ChassisAttachmentLogic.included(this,forced,visualize?Math.max(1,currentlySelectedRange):getRange());}
     @Override protected void write(ValueOutput out, boolean clientPacket){super.write(out, clientPacket);out.putInt("ScrollValue",getRange());}
     @Override protected void read(ValueInput input, boolean clientPacket){super.read(input, clientPacket);range=input.getIntOr("ScrollValue",Math.max(1,ChassisSettings.maximumForCurrentSide()/2));if(range<1)throw new IllegalArgumentException("Invalid saved chassis range");currentlySelectedRange=range;}
-    @Override public CompoundTag getUpdateTag(HolderLookup.Provider registries){return super.getUpdateTag(registries);}
+    @Override public CompoundTag getUpdateTag(HolderGetter.Provider registries){return super.getUpdateTag(registries);}
     @Override public ClientboundBlockEntityDataPacket getUpdatePacket(){return ClientboundBlockEntityDataPacket.create(this);}
 }

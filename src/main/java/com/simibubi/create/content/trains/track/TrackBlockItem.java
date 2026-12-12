@@ -1,5 +1,6 @@
 package com.simibubi.create.content.trains.track;
 
+import com.simibubi.create.foundation.utility.BlockSoundCompat;
 import com.simibubi.create.AllDataComponents;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.foundation.utility.LoadedLevelAccess;
@@ -50,7 +51,7 @@ public final class TrackBlockItem extends BlockItem {
         stack.remove(AllDataComponents.TRACK_EXTENDED_CURVE);
         var info=TrackPlacement.tryConnect(level,player,pos,state,stack,girder,extend);
         if(!info.valid){if(!level.isClientSide()&&info.message!=null)player.sendOverlayMessage(Component.translatable(info.message));return InteractionResult.FAIL;}
-        if(!level.isClientSide()){player.getMainHandItem().remove(AllDataComponents.TRACK_CONNECTING_FROM);level.playSound(null,pos,state.getSoundType().getPlaceSound(),SoundSource.BLOCKS,1,.8f);}
+        if(!level.isClientSide()){player.getMainHandItem().remove(AllDataComponents.TRACK_CONNECTING_FROM);level.playSound(null,pos,BlockSoundCompat.placeSound(state, level),SoundSource.BLOCKS,1,.8f);}
         return InteractionResult.SUCCESS;
     }
     public static boolean select(Level level,BlockPos pos,Vec3 look,ItemStack stack){

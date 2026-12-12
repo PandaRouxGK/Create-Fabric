@@ -43,7 +43,7 @@ public final class PumpBlock extends KineticBlock implements ICogWheel,SimpleWat
         if(best!=null&&best.getAxis()!=target.getAxis()&&!shift)facing=best;
         return defaultBlockState().setValue(FACING,facing).setValue(WATERLOGGED,context.getLevel().getFluidState(context.getClickedPos()).is(net.minecraft.tags.FluidTags.WATER));
     }
-    @Override protected FluidState getFluidState(BlockState state){return state.getValue(WATERLOGGED)?Fluids.WATER.getSource(false):Fluids.EMPTY.defaultFluidState();}
+    @Override protected FluidState getFluidState(BlockState state){return state.getValue(WATERLOGGED)?Fluids.WATER.getSource():Fluids.EMPTY.defaultFluidState();}
     @Override protected BlockState updateShape(BlockState state,LevelReader level,ScheduledTickAccess ticks,BlockPos pos,Direction side,BlockPos neighborPos,BlockState neighbor,RandomSource random){if(state.getValue(WATERLOGGED))ticks.scheduleTick(pos,Fluids.WATER,Fluids.WATER.getTickDelay(level));return state;}
     @Override protected void neighborChanged(BlockState state,Level level,BlockPos pos,Block neighbor,Orientation orientation,boolean moved){super.neighborChanged(state,level,pos,neighbor,orientation,moved);if(!level.isClientSide()&&level.getBlockEntity(pos) instanceof PumpBlockEntity pump)pump.updatePressureChange();}
     @Override protected VoxelShape getShape(BlockState state,BlockGetter level,BlockPos pos,CollisionContext context){return switch(state.getValue(FACING).getAxis()){case X->box(0,2,2,16,14,14);case Y->box(2,0,2,14,16,14);case Z->box(2,2,0,14,14,16);};}

@@ -47,7 +47,7 @@ public final class TrackObserverBlockEntity extends com.simibubi.create.foundati
   @Override public void clearContent(){filtering.setFilter(ItemStack.EMPTY);}
   @Override public void transform(BlockEntity entity,StructureTransform transform){targeting.transform(entity,transform);}
   @Override public void invalidateEdgePoint(CompoundTag source){targeting.invalidateEdgePoint(source);}
-  @Override public CompoundTag getUpdateTag(HolderLookup.Provider registries){return super.getUpdateTag(registries);}
+  @Override public CompoundTag getUpdateTag(HolderGetter.Provider registries){return super.getUpdateTag(registries);}
   @Override public ClientboundBlockEntityDataPacket getUpdatePacket(){return ClientboundBlockEntityDataPacket.create(this);}
     @Override protected void addNativeBehaviours(java.util.List<com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour> behaviours) {
         if (targeting != null) behaviours.add(targeting);

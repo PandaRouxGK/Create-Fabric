@@ -29,7 +29,7 @@ public abstract class StockCheckingBlockEntity extends com.simibubi.create.found
     public void notifyUpdate() { setChanged();if(level!=null&&!level.isClientSide())level.sendBlockUpdated(worldPosition,getBlockState(),getBlockState(),Block.UPDATE_CLIENTS); }
     @Override public void invalidate() { initialized=false;super.invalidate(); }
     @Override public ClientboundBlockEntityDataPacket getUpdatePacket() { return ClientboundBlockEntityDataPacket.create(this); }
-    @Override public CompoundTag getUpdateTag(HolderLookup.Provider registries) { var out=TagValueOutput.createWithContext(net.minecraft.util.ProblemReporter.DISCARDING,registries);write(out, true);return out.buildResult(); }
+    @Override public CompoundTag getUpdateTag(HolderGetter.Provider registries) { var out=TagValueOutput.createWithContext(net.minecraft.util.ProblemReporter.DISCARDING,registries);write(out, true);return out.buildResult(); }
     @Override protected void addNativeBehaviours(java.util.List<com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour> behaviours) {
         super.addNativeBehaviours(behaviours);
         if (behaviour != null) behaviours.add(behaviour);

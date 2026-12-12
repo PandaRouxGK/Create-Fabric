@@ -44,7 +44,7 @@ public final class ScheduleMenu extends AbstractContainerMenu {
         for (int col = 0; col < 9; col++) addSlot(playerSlot(inventory, col, 46 + col * 18, 198));
         for (int i = 0; i < 2; i++) {
             final int target = i;
-            addSlot(new Slot(ghostInventory, i, 54 + 20 * i, 88) {
+            addSlot(new Slot(ghostInventory, i, 54 + 20 * i, 88, Slot.Section.CONTAINER) {
                 @Override public boolean isActive() { return slotsActive && target < targetSlotsActive; }
                 @Override public boolean mayPlace(ItemStack item) { return false; }
                 @Override public boolean mayPickup(Player player) { return false; }
@@ -53,7 +53,7 @@ public final class ScheduleMenu extends AbstractContainerMenu {
         }
     }
     private Slot playerSlot(Inventory inventory, int index, int x, int y) {
-        return new Slot(inventory, index, x, y) {
+        return new Slot(inventory, index, x, y, index < 9 ? Slot.Section.HOTBAR : Slot.Section.INVENTORY) {
             @Override public boolean isActive() { return slotsActive; }
         };
     }

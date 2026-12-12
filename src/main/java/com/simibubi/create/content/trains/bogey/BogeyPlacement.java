@@ -1,5 +1,6 @@
 package com.simibubi.create.content.trains.bogey;
 
+import com.simibubi.create.foundation.utility.BlockSoundCompat;
 import com.simibubi.create.*;
 import com.simibubi.create.content.trains.track.*;
 import com.simibubi.create.foundation.utility.LoadedLevelAccess;
@@ -35,7 +36,7 @@ public final class BogeyPlacement {
         if(!level.setBlock(target,anchor,Block.UPDATE_ALL))return false;
         if(!(LoadedLevelAccess.blockEntity(level,target)instanceof AbstractBogeyBlockEntity))throw new IllegalStateException("Registered bogey block has no real bogey BE");
         player.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("create.train_assembly.bogey_created"));
-        var sound=anchor.getSoundType();level.playSound(null,pos,sound.getPlaceSound(),SoundSource.BLOCKS,(sound.getVolume()+1)/2,sound.getPitch()*.8f);
+        var sound=BlockSoundCompat.of(anchor, level);level.playSound(null,pos,BlockSoundCompat.placeSound(sound),SoundSource.BLOCKS,(sound.volume()+1)/2,sound.pitch()*.8f);
         if(!player.isCreative())stack.shrink(1);return true;
     }
     /** Station-owned existing-bogey size action; callers perform source +/-1 and spacing selection. */

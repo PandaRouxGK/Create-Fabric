@@ -27,7 +27,7 @@ public abstract class SyncedBlockEntity extends BlockEntity {
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
         return writeClient(new CompoundTag(), registries);
     }
 
@@ -36,7 +36,7 @@ public abstract class SyncedBlockEntity extends BlockEntity {
         return ClientboundBlockEntityDataPacket.create(this);
     }
 
-    public void readClient(CompoundTag tag, HolderLookup.Provider registries) {
+    public void readClient(CompoundTag tag, HolderGetter.Provider registries) {
         readClient(TagValueInput.create(ProblemReporter.DISCARDING, registries, tag));
     }
 
@@ -58,7 +58,7 @@ public abstract class SyncedBlockEntity extends BlockEntity {
         return clientReadDepth != 0;
     }
 
-    public CompoundTag writeClient(CompoundTag tag, HolderLookup.Provider registries) {
+    public CompoundTag writeClient(CompoundTag tag, HolderGetter.Provider registries) {
         var output = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, registries);
         writeClient(output);
         tag.merge(output.buildResult());

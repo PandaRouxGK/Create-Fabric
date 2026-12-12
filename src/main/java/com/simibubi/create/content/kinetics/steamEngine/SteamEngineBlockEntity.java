@@ -54,7 +54,7 @@ public final class SteamEngineBlockEntity extends com.simibubi.create.foundation
     @Override protected void write(ValueOutput out, boolean clientPacket){super.write(out, clientPacket);out.putInt("MovementDirection",counterClockwise?1:0);}
     @Override protected void read(ValueInput in, boolean clientPacket){super.read(in, clientPacket);counterClockwise=in.getIntOr("MovementDirection",0)!=0;}
     @Override public ClientboundBlockEntityDataPacket getUpdatePacket(){return ClientboundBlockEntityDataPacket.create(this);}
-    @Override public CompoundTag getUpdateTag(HolderLookup.Provider registry){return super.getUpdateTag(registry);}
+    @Override public CompoundTag getUpdateTag(HolderGetter.Provider registry){return super.getUpdateTag(registry);}
     @Override protected void addNativeAdvancementIds(java.util.List<String> ids) {
         ids.clear();
         ids.add("steam_engine");

@@ -91,7 +91,7 @@ if(copycat.needsLight)copycat.updateLight();
         if(level!=null&&level.isClientSide()&&previous!=material)level.sendBlockUpdated(worldPosition,getBlockState(),getBlockState(),Block.UPDATE_ALL);
     }
     @Override public void writeSafe(CompoundTag tag,HolderLookup.Provider registries){var ops=registries.createSerializationContext(NbtOps.INSTANCE);var plain=consumedItem.isEmpty()?ItemStack.EMPTY:new ItemStack(consumedItem.getItem(),1);tag.put("Item",ItemStack.OPTIONAL_CODEC.encodeStart(ops,plain).getOrThrow());tag.put("Material",BlockState.CODEC.encodeStart(ops,material).getOrThrow());}
-    @Override public CompoundTag getUpdateTag(HolderLookup.Provider registries){return super.getUpdateTag(registries);}
+    @Override public CompoundTag getUpdateTag(HolderGetter.Provider registries){return super.getUpdateTag(registries);}
     @Override public ClientboundBlockEntityDataPacket getUpdatePacket(){return ClientboundBlockEntityDataPacket.create(this);}
     @Override public void clearContent(){material=AllBlocks.COPYCAT_BASE.defaultBlockState();consumedItem=ItemStack.EMPTY;notifyUpdate();}
 }

@@ -531,7 +531,7 @@ public abstract class SmartBlockEntity extends CachedRenderBBBlockEntity
 
     public void sendToMenu(RegistryFriendlyByteBuf buffer) {
         buffer.writeBlockPos(getBlockPos());
-        buffer.writeNbt(getUpdateTag(buffer.registryAccess()));
+        buffer.writeNbt(getUpdateTag(buffer.registries()));
     }
 
     public void refreshBlockState() {

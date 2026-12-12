@@ -186,7 +186,7 @@ public final class SpoutBlockEntity extends com.simibubi.create.foundation.block
         sendSplash=clientPacket&&in.getBooleanOr("Splash",false);consumeSplash();
     }
     @Override public ClientboundBlockEntityDataPacket getUpdatePacket(){return ClientboundBlockEntityDataPacket.create(this);}
-    @Override public CompoundTag getUpdateTag(HolderLookup.Provider registries){return super.getUpdateTag(registries);}
+    @Override public CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registries){return super.getUpdateTag(registries);}
     private final com.simibubi.create.content.kinetics.belt.behaviour.BeltProcessingBehaviour beltProcessing = com.simibubi.create.content.kinetics.belt.behaviour.BeltProcessingBehaviour.createNative(this);
     @Override protected void addNativeBehaviours(java.util.List<com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour> behaviours) {
         super.addNativeBehaviours(behaviours);

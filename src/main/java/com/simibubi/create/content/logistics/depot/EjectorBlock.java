@@ -41,7 +41,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 public final class EjectorBlock extends HorizontalKineticBlock implements SimpleWaterloggedBlock {
     public EjectorBlock(Properties properties){super(properties);registerDefaultState(defaultBlockState().setValue(BlockStateProperties.WATERLOGGED,false));}
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> builder){super.createBlockStateDefinition(builder);builder.add(BlockStateProperties.WATERLOGGED);}
-    @Override protected FluidState getFluidState(BlockState state){return state.getValue(BlockStateProperties.WATERLOGGED)?Fluids.WATER.getSource(false):super.getFluidState(state);}
+    @Override protected FluidState getFluidState(BlockState state){return state.getValue(BlockStateProperties.WATERLOGGED)?Fluids.WATER.getSource():super.getFluidState(state);}
     @Override public BlockState getStateForPlacement(BlockPlaceContext context){return super.getStateForPlacement(context).setValue(BlockStateProperties.WATERLOGGED,context.getLevel().getFluidState(context.getClickedPos()).getType()==Fluids.WATER);}
     @Override protected BlockState updateShape(BlockState state,LevelReader level,ScheduledTickAccess ticks,BlockPos pos,Direction direction,BlockPos neighborPos,BlockState neighbor,RandomSource random){if(state.getValue(BlockStateProperties.WATERLOGGED))ticks.scheduleTick(pos,Fluids.WATER,Fluids.WATER.getTickDelay(level));return super.updateShape(state,level,ticks,pos,direction,neighborPos,neighbor,random);}
     @Override protected RenderShape getRenderShape(BlockState state){return RenderShape.MODEL;}

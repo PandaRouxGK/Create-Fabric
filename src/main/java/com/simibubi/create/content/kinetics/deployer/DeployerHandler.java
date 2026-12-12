@@ -1,5 +1,6 @@
 package com.simibubi.create.content.kinetics.deployer;
 
+import com.simibubi.create.foundation.utility.BlockSoundCompat;
 import com.simibubi.create.AllItems;
 import com.simibubi.create.foundation.utility.LoadedLevelAccess;
 import net.fabricmc.fabric.api.event.player.*;
@@ -70,7 +71,7 @@ public final class DeployerHandler {
             if(state.is(BlockTags.FIRE)){level.removeBlock(target,false);return;}
             state.attack(level,target,player);if(player.getMainHandItem().isEmpty())return;
             if(player.blockBreakingProgress!=null&&!target.equals(player.blockBreakingProgress.getKey()))clearBreaking(player);float previous=player.blockBreakingProgress==null?0:player.blockBreakingProgress.getValue();float progress=previous+state.getDestroyProgress(player,level,target)*16;
-            level.playSound(null,target,state.getSoundType().getHitSound(),SoundSource.NEUTRAL,0.25f,1);
+            level.playSound(null,target,BlockSoundCompat.hitSound(state, level),SoundSource.NEUTRAL,0.25f,1);
             if(progress>=1){player.gameMode.destroyBlock(target);clearBreaking(player);return;}
             if(progress<=0){clearBreaking(player);return;}if((int)(previous*10)!=(int)(progress*10))level.destroyBlockProgress(player.getId(),target,(int)(progress*10));player.blockBreakingProgress=org.apache.commons.lang3.tuple.Pair.of(target,progress);return;
         }

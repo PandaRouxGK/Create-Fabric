@@ -1,5 +1,6 @@
 package com.simibubi.create.content.kinetics.chainConveyor;
 
+import com.simibubi.create.foundation.utility.BlockSoundCompat;
 import com.simibubi.create.foundation.utility.LoadedLevelAccess;
 import java.util.WeakHashMap;
 import net.minecraft.core.BlockPos;
@@ -51,7 +52,7 @@ public final class ChainConveyorConnectionHandler {
         if(from.getConnections().contains(offset)||to.getConnections().contains(offset.multiply(-1))){message(player,"already_connected");return;}
         if(from.getConnections().size()>=ChainConveyorBlockEntity.maxConnections()||to.getConnections().size()>=ChainConveyorBlockEntity.maxConnections()){message(player,"cannot_add_more_connections");return;}
         if (!from.connectTo(to,player)) { message(player,"not_enough_chains"); return; }
-        level.playSound(null,pos,SoundEvents.CHAIN_PLACE,SoundSource.BLOCKS,1,.8f);
+        level.playSound(null,pos,BlockSoundCompat.placeSound(net.minecraft.sounds.SoundEvents.CHAIN),SoundSource.BLOCKS,1,.8f);
         player.sendOverlayMessage(Component.empty());
     }
     public static String validate(Level level,BlockPos from,BlockPos to,Player player){

@@ -25,14 +25,14 @@ public final class PostboxBlock extends HorizontalDirectionalBlock implements En
   public static final EnumProperty<Direction> FACING=HorizontalDirectionalBlock.FACING;
   public static final BooleanProperty OPEN=BlockStateProperties.OPEN,WATERLOGGED=BlockStateProperties.WATERLOGGED;
   private final DyeColor color;
-  public PostboxBlock(Properties properties,DyeColor color){super(properties.mapColor(color).noOcclusion());this.color=color;registerDefaultState(defaultBlockState().setValue(FACING,Direction.NORTH).setValue(OPEN,false).setValue(WATERLOGGED,false));}
+  public PostboxBlock(Properties properties,DyeColor color){super(properties.mapColor(com.simibubi.create.foundation.utility.DyeHelper.getMapColor(color)).noOcclusion());this.color=color;registerDefaultState(defaultBlockState().setValue(FACING,Direction.NORTH).setValue(OPEN,false).setValue(WATERLOGGED,false));}
   public DyeColor getColor(){return color;}
   @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> builder){builder.add(FACING,OPEN,WATERLOGGED);}
   @Override public BlockState getStateForPlacement(BlockPlaceContext context){return defaultBlockState().setValue(FACING,context.getHorizontalDirection().getOpposite()).setValue(WATERLOGGED,context.getLevel().getFluidState(context.getClickedPos()).getType()==Fluids.WATER);}
   @Override public BlockEntity newBlockEntity(BlockPos pos,BlockState state){return new PostboxBlockEntity(pos,state);}
   @Override public <T extends BlockEntity>BlockEntityTicker<T> getTicker(Level level,BlockState state,BlockEntityType<T> type){return type==AllBlockEntityTypes.PACKAGE_POSTBOX?(world,pos,block,entity)->((PostboxBlockEntity)entity).tick():null;}
   @Override protected BlockState updateShape(BlockState state,LevelReader level,ScheduledTickAccess ticks,BlockPos pos,Direction side,BlockPos neighbour,BlockState neighbourState,RandomSource random){if(state.getValue(WATERLOGGED))ticks.scheduleTick(pos,Fluids.WATER,Fluids.WATER.getTickDelay(level));return super.updateShape(state,level,ticks,pos,side,neighbour,neighbourState,random);}
-  @Override protected FluidState getFluidState(BlockState state){return state.getValue(WATERLOGGED)?Fluids.WATER.getSource(false):super.getFluidState(state);}
+  @Override protected FluidState getFluidState(BlockState state){return state.getValue(WATERLOGGED)?Fluids.WATER.getSource():super.getFluidState(state);}
   @Override protected VoxelShape getShape(BlockState state,BlockGetter level,BlockPos pos,CollisionContext context){return state.getValue(FACING).getAxis()==Direction.Axis.X?box(0,0,2,16,14,14):box(2,0,0,14,14,16);}
   @Override protected boolean isPathfindable(BlockState state,PathComputationType type){return false;}
   @Override protected boolean hasAnalogOutputSignal(BlockState state){return true;}

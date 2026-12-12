@@ -57,6 +57,6 @@ if(!level.isClientSide()&&!entity.initializedInput){entity.initializedInput=true
     @Override protected void read(ValueInput in, boolean clientPacket){super.read(in, clientPacket);customText=null;if(in.getString("CustomText").isPresent()){var text=new DynamicComponent();text.read(worldPosition,in);if(text.isValid())customText=text;}nixieIndex=customText==null?0:Math.clamp(in.getIntOr("CustomTextIndex",0),0,Integer.MAX_VALUE/2-1);redstoneStrength=Math.clamp(in.getIntOr("RedstoneStrength",0),0,15);initializedInput=false;updateDisplayedStrings();
         if(clientPacket){var encoded=in.read("ComputerSignal",com.mojang.serialization.Codec.BYTE_BUFFER);if(encoded.isEmpty())computerSignal=null;else{var buffer=encoded.get().duplicate();var bytes=new byte[buffer.remaining()];buffer.get(bytes);if(computerSignal==null)computerSignal=new ComputerSignal();computerSignal.decode(bytes);}}
     }
-    @Override public CompoundTag getUpdateTag(HolderLookup.Provider registries){return super.getUpdateTag(registries);}
+    @Override public CompoundTag getUpdateTag(HolderGetter.Provider registries){return super.getUpdateTag(registries);}
     @Override public ClientboundBlockEntityDataPacket getUpdatePacket(){return ClientboundBlockEntityDataPacket.create(this);}
 }

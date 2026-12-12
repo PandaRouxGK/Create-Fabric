@@ -17,7 +17,7 @@ public final class ItemHatchBlockEntity extends com.simibubi.create.foundation.b
  public ItemHatchBlockEntity(BlockPos pos,BlockState state){super(AllBlockEntityTypes.ITEM_HATCH,pos,state);}
  @Override public void clearContent(){filtering.setFilter(ItemStack.EMPTY);}
  @Override public ItemRequirement getRequiredItems(BlockState state){return filtering.getRequiredItems();}
- @Override public net.minecraft.nbt.CompoundTag getUpdateTag(HolderLookup.Provider registries){return super.getUpdateTag(registries);}
+ @Override public net.minecraft.nbt.CompoundTag getUpdateTag(HolderGetter.Provider registries){return super.getUpdateTag(registries);}
  @Override public ClientboundBlockEntityDataPacket getUpdatePacket(){return ClientboundBlockEntityDataPacket.create(this);}
     @Override protected void addNativeBehaviours(java.util.List<com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour> behaviours) {
         super.addNativeBehaviours(behaviours);

@@ -1,5 +1,6 @@
 package com.simibubi.create.content.fluids.transfer;
 
+import com.simibubi.create.content.fluids.CreateFlowingFluid;
 import com.simibubi.create.Create;
 import com.simibubi.create.content.fluids.WorldFluidEdit;
 import com.simibubi.create.content.fluids.hosePulley.HosePulleyBlockEntity;
@@ -46,8 +47,8 @@ public abstract class FluidManipulationBehaviour extends com.simibubi.create.fou
     public void counterpartActed(){counterpartActed=true;}
     public void enlist(TransactionContext tx){snapshots.enlist(tx);}
     protected boolean canDrainInfinitely(Fluid fluid){return fluid!=null&&maxBlocks()!=-1&&pulley().settings().bottomlessMode().test(fluid);}
-    protected static Fluid still(Fluid fluid){return fluid instanceof FlowingFluid flowing?flowing.getSource():fluid;}
-    protected static Fluid flowing(Fluid fluid){return fluid instanceof FlowingFluid flowing?flowing.getFlowing():fluid;}
+    protected static Fluid still(Fluid fluid){return CreateFlowingFluid.still(fluid);}
+    protected static Fluid flowing(Fluid fluid){return CreateFlowingFluid.flowing(fluid);}
     protected BlockState state(BlockPos pos){return WorldFluidEdit.state(getWorld(),pos);}
     protected void include(BlockPos pos){affectedArea=affectedArea==null?new BoundingBox(pos):new BoundingBox(Math.min(affectedArea.minX(),pos.getX()),Math.min(affectedArea.minY(),pos.getY()),Math.min(affectedArea.minZ(),pos.getZ()),Math.max(affectedArea.maxX(),pos.getX()),Math.max(affectedArea.maxY(),pos.getY()),Math.max(affectedArea.maxZ(),pos.getZ()));}
     protected int comparePositions(BlockPosEntry first,BlockPosEntry second){
@@ -62,7 +63,7 @@ public abstract class FluidManipulationBehaviour extends com.simibubi.create.fou
             if(visited.contains(current))continue;
             if(!getWorld().isLoaded(current))throw new ChunkNotLoadedException();
             visited.add(current);var fluidState=state(current).getFluidState();if(fluidState.isEmpty())continue;
-            var found=still(fluidState.getType());if(fluid==null)fluid=found;if(!found.isSame(fluid))continue;
+            var found=still(fluidState.getType());if(fluid==null)fluid=found;if(!CreateFlowingFluid.isSame(found,fluid))continue;
             add.accept(current,entry.distance);
             for(var side:Direction.values()){
                 if(!downward&&side==Direction.DOWN)continue;var next=current.relative(side);
@@ -99,7 +100,7 @@ public abstract class FluidManipulationBehaviour extends com.simibubi.create.fou
     public enum BottomlessFluidMode implements Predicate<Fluid> {
         ALLOW_ALL,DENY_ALL,ALLOW_BY_TAG,DENY_BY_TAG;
         private static final TagKey<Fluid> ALLOW=TagKey.create(Registries.FLUID,Create.asResource("bottomless/allow")),DENY=TagKey.create(Registries.FLUID,Create.asResource("bottomless/deny"));
-        @Override public boolean test(Fluid fluid){return switch(this){case ALLOW_ALL->true;case DENY_ALL->false;case ALLOW_BY_TAG->fluid.is(ALLOW);case DENY_BY_TAG->!fluid.is(DENY);};}
+        @Override public boolean test(Fluid fluid){return switch(this){case ALLOW_ALL->true;case DENY_ALL->false;case ALLOW_BY_TAG->fluid.builtInRegistryHolder().is(ALLOW);case DENY_BY_TAG->!fluid.builtInRegistryHolder().is(DENY);};}
     }
     private final Snapshots snapshots=new Snapshots();
     private final class Snapshots extends SnapshotParticipant<Snapshot> {

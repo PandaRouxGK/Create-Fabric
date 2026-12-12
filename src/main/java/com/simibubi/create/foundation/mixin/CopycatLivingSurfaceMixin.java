@@ -17,6 +17,6 @@ abstract class CopycatLivingSurfaceMixin {
     private float create$materialFriction(Block block,Operation<Float> original){return original.call(CopycatMaterialHooks.frictionBlock((LivingEntity)(Object)this,block));}
     @WrapOperation(method="playBlockFallSound",at=@At(value="INVOKE",target="Lnet/minecraft/world/level/Level;getBlockState(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;"))
     private BlockState create$materialFallSound(Level level,BlockPos pos,Operation<BlockState> original){return CopycatMaterialHooks.material(level,pos,original.call(level,pos));}
-    @ModifyArg(method="checkFallDamage(DZLnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/core/BlockPos;)V",at=@At(value="INVOKE",target="Lnet/minecraft/core/particles/BlockParticleOption;<init>(Lnet/minecraft/core/particles/ParticleType;Lnet/minecraft/world/level/block/state/BlockState;)V"),index=1)
+    @ModifyArg(method="checkFallDamage(ZLnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/core/BlockPos;)V",at=@At(value="INVOKE",target="Lnet/minecraft/core/particles/BlockParticleOption;<init>(Lnet/minecraft/core/particles/ParticleType;Lnet/minecraft/world/level/block/state/BlockState;)V"),index=1)
     private BlockState create$materialLanding(BlockState state,@Local(argsOnly=true) BlockPos pos){return CopycatMaterialHooks.material(((LivingEntity)(Object)this).level(),pos,state);}
 }

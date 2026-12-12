@@ -8,7 +8,7 @@ import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditionType;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditions;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
-import net.minecraft.resources.RegistryOps;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.tags.TagKey;
 import org.jspecify.annotations.Nullable;
 
@@ -36,7 +36,7 @@ public final class CreateResourceConditions {
         }
 
         @Override
-        public boolean test(RegistryOps.@Nullable RegistryInfoLookup lookup) {
+        public boolean test(HolderGetter.Provider lookup) {
             // The source compat conditions negate this predicate. No lookup admits no optional ore recipe.
             return lookup == null || lookup.lookup(Registries.ITEM)
                 .map(items -> PendingItemTagContents.isEmpty(items, TagKey.create(Registries.ITEM, tag)))

@@ -110,7 +110,7 @@ if(!level.isClientSide()&&--sensor.refresh<=0){sensor.refresh=10;sensor.updateCu
     }
     private static int numeric(ValueInput in,String key,int fallback){double value=in.getDoubleOr(key,fallback);return Double.isFinite(value)?(int)Math.clamp(value,Integer.MIN_VALUE,Integer.MAX_VALUE):fallback;}
     @Override public ClientboundBlockEntityDataPacket getUpdatePacket(){return ClientboundBlockEntityDataPacket.create(this);}
-    @Override public CompoundTag getUpdateTag(HolderLookup.Provider registries){return super.getUpdateTag(registries);}
+    @Override public CompoundTag getUpdateTag(HolderGetter.Provider registries){return super.getUpdateTag(registries);}
     @Override protected void addNativeBehaviours(java.util.List<com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour> behaviours) {
         super.addNativeBehaviours(behaviours);
         if (inventoryTracker != null) behaviours.add(inventoryTracker);

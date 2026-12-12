@@ -106,8 +106,8 @@ public final class AllItems {
     public static final Item POWDERED_OBSIDIAN = item("powdered_obsidian");
     public static final Item CINDER_FLOUR = item("cinder_flour");
     public static final Item CRAFTER_SLOT_COVER = item("crafter_slot_cover");
-    public static final Item HONEY_BUCKET=item("honey_bucket",p->new net.minecraft.world.item.BucketItem(AllFluids.HONEY,p.stacksTo(1).craftRemainder(net.minecraft.world.item.Items.BUCKET)));
-    public static final Item CHOCOLATE_BUCKET=item("chocolate_bucket",p->new net.minecraft.world.item.BucketItem(AllFluids.CHOCOLATE,p.stacksTo(1).craftRemainder(net.minecraft.world.item.Items.BUCKET)));
+    public static final Item HONEY_BUCKET=item("honey_bucket",p->new net.minecraft.world.item.BucketItem(AllFluids.HONEY,p.stacksTo(1).craftRemainder(net.minecraft.world.item.Items.BUCKET).dispensed(net.minecraft.core.dispenser.DispenseBehaviorIds.FILLED_BUCKET)));
+    public static final Item CHOCOLATE_BUCKET=item("chocolate_bucket",p->new net.minecraft.world.item.BucketItem(AllFluids.CHOCOLATE,p.stacksTo(1).craftRemainder(net.minecraft.world.item.Items.BUCKET).dispensed(net.minecraft.core.dispenser.DispenseBehaviorIds.FILLED_BUCKET)));
     public static final Item BAR_OF_CHOCOLATE=item("bar_of_chocolate",p->new Item(p.food(new net.minecraft.world.food.FoodProperties(6,3.6f,false))));
     public static final Item SWEET_ROLL=item("sweet_roll",p->new Item(p.food(new net.minecraft.world.food.FoodProperties(6,9.6f,false))));
     public static final Item CHOCOLATE_BERRIES=item("chocolate_glazed_berries",p->new Item(p.food(new net.minecraft.world.food.FoodProperties(7,11.2f,false))));
@@ -138,7 +138,7 @@ public final class AllItems {
         return Registry.register(BuiltInRegistries.ITEM, key, factory.apply(new Item.Properties().setId(key)));
     }
 
-    public static void register() {AllFluids.HONEY_FAMILY.bucket=HONEY_BUCKET;AllFluids.CHOCOLATE_FAMILY.bucket=CHOCOLATE_BUCKET;}
+    public static void register() {AllFluids.HONEY_FAMILY.bucket=HONEY_BUCKET;AllFluids.CHOCOLATE_FAMILY.bucket=CHOCOLATE_BUCKET;AllFluids.MILK_FAMILY.bucket=net.minecraft.world.item.Items.MILK_BUCKET;}
 
     private AllItems() {}
 }

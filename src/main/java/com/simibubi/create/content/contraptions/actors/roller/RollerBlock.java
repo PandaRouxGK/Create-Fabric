@@ -1,5 +1,6 @@
 package com.simibubi.create.content.contraptions.actors.roller;
 
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import com.simibubi.create.AllBlockEntityTypes;
 import com.simibubi.create.content.contraptions.StructureTransform;
 import com.simibubi.create.content.contraptions.actors.AttachedActorBlock;
@@ -20,7 +21,7 @@ import net.minecraft.world.phys.shapes.*;
 
 public class RollerBlock extends AttachedActorBlock implements EntityBlock {
     public static volatile int placementAssistRange = 12;
-    public RollerBlock(Properties properties) { super(properties.strength(1.5f, 6).requiresCorrectToolForDrops().sound(SoundType.STONE).mapColor(MapColor.COLOR_GRAY)); }
+    public RollerBlock(Properties properties) { super(properties.strength(1.5f, 6).requiresCorrectToolForDrops().sound(BlockSoundSets.STONE).mapColor(MapColor.COLOR_GRAY)); }
     @Override public BlockState getStateForPlacement(BlockPlaceContext context) {
         return defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite())
             .setValue(WATERLOGGED, LoadedLevelAccess.blockState(context.getLevel(), context.getClickedPos()).getFluidState().getType() == Fluids.WATER);

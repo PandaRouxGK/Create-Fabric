@@ -1,5 +1,6 @@
 package com.simibubi.create.content.decoration.girder;
 
+import com.simibubi.create.foundation.utility.BlockSoundCompat;
 import com.simibubi.create.*;
 import com.simibubi.create.content.logistics.chute.AbstractChuteBlock;
 import com.simibubi.create.content.redstone.nixieTube.NixieTubeBlock;
@@ -37,7 +38,7 @@ public final class GirderBlock extends Block implements SimpleWaterloggedBlock {
     @Override protected VoxelShape getShape(BlockState state,BlockGetter level,BlockPos pos,CollisionContext context){return state.getValue(X)?state.getValue(Z)?GirderShapes.CROSS:GirderShapes.X:state.getValue(Z)?GirderShapes.Z:GirderShapes.POLE;}
     @Override protected VoxelShape getBlockSupportShape(BlockState state,BlockGetter level,BlockPos pos){return Shapes.or(getShape(state,level,pos,CollisionContext.empty()),GirderShapes.POLE);}
     @Override protected boolean isPathfindable(BlockState state,PathComputationType type){return false;}
-    @Override protected FluidState getFluidState(BlockState state){return state.getValue(WATERLOGGED)?Fluids.WATER.getSource(false):super.getFluidState(state);}
+    @Override protected FluidState getFluidState(BlockState state){return state.getValue(WATERLOGGED)?Fluids.WATER.getSource():super.getFluidState(state);}
     @Override public BlockState getStateForPlacement(BlockPlaceContext context){
         var pos=context.getClickedPos();var level=context.getLevel();var axis=context.getClickedFace().getAxis();var state=defaultBlockState().setValue(AXIS,axis).setValue(X,axis==Direction.Axis.X).setValue(Z,axis==Direction.Axis.Z);
         for(var side:Direction.values())state=updateState(level,pos,state,side);return state.setValue(WATERLOGGED,LoadedLevelAccess.blockState(level,pos).getFluidState().getType()==Fluids.WATER);
@@ -82,7 +83,7 @@ public final class GirderBlock extends Block implements SimpleWaterloggedBlock {
         if(stack.is(AllBlocks.SHAFT.asItem())){
             if(!level.isClientSide()){
                 var next=AllBlocks.METAL_GIRDER_ENCASED_SHAFT.defaultBlockState().setValue(WATERLOGGED,state.getValue(WATERLOGGED)).setValue(TOP,state.getValue(TOP)).setValue(BOTTOM,state.getValue(BOTTOM)).setValue(GirderEncasedShaftBlock.HORIZONTAL_AXIS,state.getValue(X)||hit.getDirection().getAxis()==Direction.Axis.Z?Direction.Axis.Z:Direction.Axis.X);
-                if(!level.setBlock(pos,next,Block.UPDATE_ALL))return InteractionResult.FAIL;level.playSound(null,pos,SoundEvents.NETHERITE_BLOCK_HIT,SoundSource.BLOCKS,.5f,1.25f);if(!player.isCreative())stack.shrink(1);
+                if(!level.setBlock(pos,next,Block.UPDATE_ALL))return InteractionResult.FAIL;level.playSound(null,pos,BlockSoundCompat.hitSound(net.minecraft.sounds.SoundEvents.NETHERITE_BLOCK),SoundSource.BLOCKS,.5f,1.25f);if(!player.isCreative())stack.shrink(1);
             }return InteractionResult.SUCCESS;
         }
         if(stack.is(AllItems.WRENCH)&&!player.isShiftKeyDown())return GirderWrenchBehavior.handleClick(level,pos,state,hit)?InteractionResult.SUCCESS:InteractionResult.FAIL;

@@ -37,6 +37,6 @@ public final class AnalogLeverBlockEntity extends com.simibubi.create.foundation
     @Override protected void read(ValueInput in, boolean clientPacket){state=Math.clamp(in.getIntOr("State",0),0,15);lastChange=Math.clamp(in.getIntOr("ChangeTimer",0),0,15);
         super.read(in, clientPacket);
     }
-    @Override public CompoundTag getUpdateTag(HolderLookup.Provider registries){return super.getUpdateTag(registries);}
+    @Override public CompoundTag getUpdateTag(HolderGetter.Provider registries){return super.getUpdateTag(registries);}
     @Override public ClientboundBlockEntityDataPacket getUpdatePacket(){return ClientboundBlockEntityDataPacket.create(this);}
 }

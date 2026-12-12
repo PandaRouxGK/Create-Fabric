@@ -19,7 +19,7 @@ public record SequencedAssemblyRecipe(Ingredient ingredient,ProcessingOutput tra
         public static final Codec<SequencedAssembly> CODEC=RecordCodecBuilder.create(i->i.group(
             Identifier.CODEC.fieldOf("id").forGetter(SequencedAssembly::id),Codec.intRange(0,Integer.MAX_VALUE).fieldOf("step").forGetter(SequencedAssembly::step),Codec.floatRange(0,1).fieldOf("progress").forGetter(SequencedAssembly::progress)
         ).apply(i,SequencedAssembly::new));
-        public static final StreamCodec<io.netty.buffer.ByteBuf,SequencedAssembly> STREAM_CODEC=ByteBufCodecs.fromCodec(CODEC);
+        public static final StreamCodec<io.netty.buffer.ByteBuf,SequencedAssembly> STREAM_CODEC=ByteBufCodecs.fromCodecTrusted(CODEC);
     }
     public static final MapCodec<SequencedAssemblyRecipe> CODEC=RecordCodecBuilder.<SequencedAssemblyRecipe>mapCodec(i->i.group(
         Ingredient.CODEC.fieldOf("ingredient").forGetter(SequencedAssemblyRecipe::ingredient),ProcessingOutput.CODEC.fieldOf("transitional_item").forGetter(SequencedAssemblyRecipe::transitionalItem),

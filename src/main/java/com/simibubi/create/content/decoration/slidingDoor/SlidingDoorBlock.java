@@ -1,5 +1,6 @@
 package com.simibubi.create.content.decoration.slidingDoor;
 
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import com.simibubi.create.AllBlockEntityTypes;
 import com.simibubi.create.AllItems;
 import com.simibubi.create.AllSoundEvents;
@@ -23,6 +24,8 @@ import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.*;
 import net.minecraft.world.level.block.state.*;
 import net.minecraft.world.level.block.state.properties.*;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.redstone.Orientation;
 import net.minecraft.world.phys.BlockHitResult;
@@ -31,10 +34,10 @@ import net.minecraft.world.phys.shapes.*;
 /** Two-part Create door. The lower block owns the animation; collision follows the source shapes. */
 public class SlidingDoorBlock extends DoorBlock implements EntityBlock,IHaveBigOutline {
     public static final BooleanProperty VISIBLE=BooleanProperty.create("visible");
-    public static final BlockSetType TRAIN_SET_TYPE=type("train",SoundType.NETHERITE_BLOCK),GLASS_SET_TYPE=type("glass",SoundType.GLASS),STONE_SET_TYPE=type("stone",SoundType.STONE);
+    public static final BlockSetType TRAIN_SET_TYPE=type(BlockSoundSets.NETHERITE_BLOCK),GLASS_SET_TYPE=type(BlockSoundSets.GLASS),STONE_SET_TYPE=type(BlockSoundSets.STONE);
     private final boolean folds;
-    private static BlockSetType type(String name,SoundType sound) {
-        return new BlockSetType("create:"+name,true,true,true,BlockSetType.PressurePlateSensitivity.EVERYTHING,sound,SoundEvents.IRON_DOOR_CLOSE,SoundEvents.IRON_DOOR_OPEN,SoundEvents.IRON_TRAPDOOR_CLOSE,SoundEvents.IRON_TRAPDOOR_OPEN,SoundEvents.METAL_PRESSURE_PLATE_CLICK_OFF,SoundEvents.METAL_PRESSURE_PLATE_CLICK_ON,SoundEvents.STONE_BUTTON_CLICK_OFF,SoundEvents.STONE_BUTTON_CLICK_ON);
+    private static BlockSetType type(ResourceKey<BlockSoundSet> sound) {
+        return new BlockSetType(true,true,true,BlockSetType.PressurePlateSensitivity.EVERYTHING,sound,SoundEvents.IRON_DOOR_CLOSE,SoundEvents.IRON_DOOR_OPEN,SoundEvents.IRON_TRAPDOOR_CLOSE,SoundEvents.IRON_TRAPDOOR_OPEN,SoundEvents.METAL_PRESSURE_PLATE_CLICK_OFF,SoundEvents.METAL_PRESSURE_PLATE_CLICK_ON,SoundEvents.STONE_BUTTON_CLICK_OFF,SoundEvents.STONE_BUTTON_CLICK_ON);
     }
     public static SlidingDoorBlock metal(Properties properties,boolean folds){return new SlidingDoorBlock(properties,TRAIN_SET_TYPE,folds);}
     public static SlidingDoorBlock glass(Properties properties,boolean folds){return new SlidingDoorBlock(properties,GLASS_SET_TYPE,folds);}

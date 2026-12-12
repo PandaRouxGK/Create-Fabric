@@ -45,12 +45,12 @@ public final class HauntingHorseConversion {
         // its boolean result. Keep every actual old owner intact until admission.
         var problems = new ProblemReporter.Collector(horse.problemPath());
         var output = TagValueOutput.createWithContext(problems, horse.registryAccess()); horse.saveWithoutId(output);
-        if (!problems.isEmpty()) throw new IllegalStateException("Cannot snapshot actual haunted horse: " + problems.getReport());
+        if (problems.hasAnyProblems()) throw new IllegalStateException("Cannot snapshot actual haunted horse: " + problems.getReport());
         var originalSnapshot = output.buildResult(); var data = originalSnapshot.copy(); data.remove("UUID"); data.remove("equipment"); data.remove("Passengers"); data.remove("leash");
         var replacement = EntityTypes.SKELETON_HORSE.create(level, EntitySpawnReason.CONVERSION);
         if (replacement == null) return;
         replacement.load(TagValueInput.create(problems, horse.registryAccess(), data));
-        if (!problems.isEmpty()) { replacement.discard(); throw new IllegalStateException("Cannot restore actual haunted horse metadata: " + problems.getReport()); }
+        if (problems.hasAnyProblems()) { replacement.discard(); throw new IllegalStateException("Cannot restore actual haunted horse metadata: " + problems.getReport()); }
         var gear = new EnumMap<EquipmentSlot, ItemStack>(EquipmentSlot.class);
         var snapshots = new EnumMap<EquipmentSlot, ItemStack>(EquipmentSlot.class);
         for (var slot : EquipmentSlot.values()) { var stack = horse.getItemBySlot(slot); gear.put(slot, stack); snapshots.put(slot, stack.copy()); }

@@ -1,5 +1,6 @@
 package com.simibubi.create.content.kinetics.crusher;
 
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import com.simibubi.create.AllBlockEntityTypes;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.content.kinetics.base.KineticBlock;
@@ -19,7 +20,7 @@ import net.minecraft.world.phys.shapes.*;
 public final class CrushingWheelBlock extends KineticBlock {
     public static final EnumProperty<Direction.Axis> AXIS = BlockStateProperties.AXIS;
     public CrushingWheelBlock(Properties properties) {
-        super(properties.strength(2).sound(SoundType.STONE));
+        super(properties.strength(2).sound(BlockSoundSets.STONE));
         registerDefaultState(stateDefinition.any().setValue(AXIS, Direction.Axis.Y));
     }
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) { builder.add(AXIS); }

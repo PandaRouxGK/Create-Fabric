@@ -45,7 +45,7 @@ public final class MountedDispenseItemBehaviors {
         @Override protected ItemStack execute(ItemStack stack, MovementContext context, BlockPos pos, Vec3 facing) {
             if (!(stack.getItem() instanceof SpawnEggItem) || !(context.world instanceof ServerLevel level))
                 return super.execute(stack, context, pos, facing);
-            var type = SpawnEggItem.getType(stack);
+            var type = net.minecraft.world.item.component.TypedEntityData.getType(stack);
             if(type==null)return stack;
             var offset = BlockPos.containing(facing.x + .7, facing.y + .7, facing.z + .7);
             var target = pos.offset(offset);
@@ -90,7 +90,7 @@ public final class MountedDispenseItemBehaviors {
             return stack;
         }
         @Override protected void playSound(LevelAccessor level, BlockPos pos) {
-            level.levelEvent(LevelEvent.SOUND_FIREWORK_SHOOT, pos, 0);
+            level.playSound(null, pos, SoundEvents.FIREWORK_ROCKET_SHOOT, SoundSource.BLOCKS, 1, 1.2f);
         }
     };
     private static final MountedDispenseBehavior FIRE_CHARGE = new DefaultMountedDispenseBehavior() {

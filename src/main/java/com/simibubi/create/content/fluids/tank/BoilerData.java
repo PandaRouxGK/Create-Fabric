@@ -136,7 +136,7 @@ public final class BoilerData {
         @Override protected Long createSnapshot(){return gatheredSupply;}
         @Override protected void readSnapshot(Long amount){gatheredSupply=amount;}
         @Override public long insert(FluidVariant fluid,long max,TransactionContext tx){
-            StoragePreconditions.notBlankNotNegative(fluid,max);if(max==0||!fluid.getFluid().is(net.minecraft.tags.FluidTags.WATER))return 0;
+            StoragePreconditions.notBlankNotNegative(fluid,max);if(max==0||!fluid.getFluid().builtInRegistryHolder().is(net.minecraft.tags.FluidTags.WATER))return 0;
             long moved=Math.min(max,Long.MAX_VALUE-gatheredSupply);if(moved>0){updateSnapshots(tx);gatheredSupply+=moved;}return moved;
         }
         @Override public long extract(FluidVariant fluid,long max,TransactionContext tx){StoragePreconditions.notBlankNotNegative(fluid,max);return 0;}

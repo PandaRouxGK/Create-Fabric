@@ -133,7 +133,7 @@ public final class ItemVaultBlockEntity extends com.simibubi.create.foundation.b
         if(level!=null&&level.isClientSide()&&(!previous.equals(getController())||oldWidth!=radius||oldLength!=length))level.sendBlockUpdated(worldPosition,getBlockState(),getBlockState(),Block.UPDATE_ALL);
     }
     @Override public ClientboundBlockEntityDataPacket getUpdatePacket(){return ClientboundBlockEntityDataPacket.create(this);}
-    @Override public CompoundTag getUpdateTag(HolderLookup.Provider registries){return super.getUpdateTag(registries);}
+    @Override public CompoundTag getUpdateTag(HolderGetter.Provider registries){return super.getUpdateTag(registries);}
     @Override public BlockPos getLastKnownPos(){return lastKnownPos;}
     @Override public Direction.Axis getMainConnectionAxis(){return getBlockState().getValue(ItemVaultBlock.HORIZONTAL_AXIS);}
     @Override public int getMaxLength(Direction.Axis axis,int width){return axis==Direction.Axis.Y?getMaxWidth():width*3;}

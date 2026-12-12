@@ -57,9 +57,16 @@ public record ColorAttribute(DyeColor color) implements ItemAttribute {
 
 	private static Collection<DyeColor> getFireworkStarColors(FireworkExplosion explosion) {
 		Set<DyeColor> colors = new HashSet<>();
-        Arrays.stream(explosion.colors().toIntArray()).mapToObj(DyeColor::byFireworkColor).filter(java.util.Objects::nonNull).forEach(colors::add);
-        Arrays.stream(explosion.fadeColors().toIntArray()).mapToObj(DyeColor::byFireworkColor).filter(java.util.Objects::nonNull).forEach(colors::add);
+        Arrays.stream(explosion.colors().toIntArray()).mapToObj(ColorAttribute::byFireworkTint).filter(java.util.Objects::nonNull).forEach(colors::add);
+        Arrays.stream(explosion.fadeColors().toIntArray()).mapToObj(ColorAttribute::byFireworkTint).filter(java.util.Objects::nonNull).forEach(colors::add);
 		return colors;
+	}
+	/** 26.4 keeps only the dye to tint direction, so the tint of a dye is listed to read a star back. */
+	private static DyeColor byFireworkTint(int tint) {
+		for (DyeColor color : DyeColor.values())
+			if (FireworkExplosion.defaultFireworkTint(color) == tint)
+				return color;
+		return null;
 	}
 
 	@Override

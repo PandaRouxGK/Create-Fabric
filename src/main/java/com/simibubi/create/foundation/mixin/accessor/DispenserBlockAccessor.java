@@ -1,14 +1,16 @@
 package com.simibubi.create.foundation.mixin.accessor;
 
-import net.minecraft.core.dispenser.DispenseItemBehavior;
+import java.util.List;
+
+import net.minecraft.core.dispenser.DispenseBehavior;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.DispenserBlock;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Invoker;
 
 @Mixin(DispenserBlock.class)
 public interface DispenserBlockAccessor {
-    @Invoker("getDispenseMethod")
-    DispenseItemBehavior create$callGetDispenseMethod(Level level, ItemStack stack);
+    @Invoker("getDispenseMethods")
+    List<DispenseBehavior> create$callGetDispenseMethods(ServerLevel level, ItemStack stack);
 }

@@ -1,5 +1,6 @@
 package com.simibubi.create.content.kinetics.base;
 
+import net.minecraft.core.HolderGetter;
 import com.simibubi.create.AllBlockEntityTypes;
 import com.simibubi.create.AllSoundEvents;
 import com.simibubi.create.content.kinetics.KineticNetworks;
@@ -520,7 +521,7 @@ public class KineticBlockEntity extends com.simibubi.create.foundation.blockEnti
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
         return super.getUpdateTag(registries);
     }
     @Override protected void addNativeBehaviours(java.util.List<com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour> behaviours) {

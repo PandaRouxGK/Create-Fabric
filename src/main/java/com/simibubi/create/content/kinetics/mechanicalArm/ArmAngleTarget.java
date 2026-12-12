@@ -49,13 +49,13 @@ public class ArmAngleTarget {
 		float b = 15 / 16f; // upper arm length
 		float b2 = b * b;
 		float diffLength =
-			Mth.clamp(Mth.sqrt((float) (diff.y * diff.y + horizontalDistance * horizontalDistance)), 1 / 8f, a + b);
+			Math.clamp(Mth.sqrt((float) (diff.y * diff.y + horizontalDistance * horizontalDistance)), 1 / 8f, a + b);
 		float diffLength2 = diffLength * diffLength;
 
 		float alphaRatio = (-b2 + a2 + diffLength2) / (2 * a * diffLength);
-		float alpha = AngleHelper.deg(Math.acos(Mth.clamp(alphaRatio,-1,1))) + alphaOffset;
+		float alpha = AngleHelper.deg(Math.acos(Math.clamp(alphaRatio,-1,1))) + alphaOffset;
 		float betaRatio = (-diffLength2 + a2 + b2) / (2 * b * a);
-		float beta = AngleHelper.deg(Math.acos(Mth.clamp(betaRatio,-1,1)));
+		float beta = AngleHelper.deg(Math.acos(Math.clamp(betaRatio,-1,1)));
 
 		if (Float.isNaN(alpha))
 			alpha = 0;

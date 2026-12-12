@@ -1,5 +1,6 @@
 package com.simibubi.create.content.contraptions;
 
+import com.simibubi.create.foundation.utility.BlockSoundCompat;
 import com.simibubi.create.content.contraptions.actors.seat.*;
 import com.simibubi.create.foundation.collision.*;
 import java.util.*;
@@ -122,7 +123,7 @@ public final class ContraptionCollider {
         level.playSound(
             local ? (Player) entity : null,
             entity.blockPosition(),
-            SoundEvents.SLIME_BLOCK_FALL,
+            BlockSoundCompat.fallSound(net.minecraft.sounds.SoundEvents.SLIME_BLOCK),
             SoundSource.BLOCKS,
             .5f,
             1);

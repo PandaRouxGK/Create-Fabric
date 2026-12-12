@@ -1,5 +1,6 @@
 package com.simibubi.create.content.contraptions.mounted;
 
+import com.simibubi.create.foundation.utility.BlockSoundCompat;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.content.redstone.rail.ControllerRailBlock;
 import com.simibubi.create.foundation.utility.LoadedLevelAccess;
@@ -15,7 +16,7 @@ import net.minecraft.world.level.block.state.properties.RailShape;
 /** Real source rail overlay item; only the five actual supported straight rail states are accepted. */
 public final class CartAssemblerBlockItem extends BlockItem {
     public CartAssemblerBlockItem(Block block,Properties properties){super(block,properties);}
-    @Override public InteractionResult useOn(UseOnContext context){if(tryPlaceAssembler(context)){context.getLevel().playSound(null,context.getClickedPos(),SoundEvents.STONE_PLACE,SoundSource.BLOCKS,1,1);return InteractionResult.SUCCESS;}return super.useOn(context);}
+    @Override public InteractionResult useOn(UseOnContext context){if(tryPlaceAssembler(context)){context.getLevel().playSound(null,context.getClickedPos(),BlockSoundCompat.placeSound(net.minecraft.sounds.SoundEvents.STONE),SoundSource.BLOCKS,1,1);return InteractionResult.SUCCESS;}return super.useOn(context);}
     public boolean tryPlaceAssembler(UseOnContext context){
         var player=context.getPlayer();var world=context.getLevel();var pos=context.getClickedPos();if(player==null||!player.mayBuild()||player.isSpectator()||!world.mayInteract(player,pos)||!LoadedLevelAccess.isLoaded(world,pos))return false;
         var state=LoadedLevelAccess.blockState(world,pos);if(!(state.getBlock() instanceof BaseRailBlock rail)){player.sendOverlayMessage(Component.translatable("create.block.cart_assembler.invalid"));return false;}

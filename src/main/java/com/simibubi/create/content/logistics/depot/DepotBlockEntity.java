@@ -1,5 +1,6 @@
 package com.simibubi.create.content.logistics.depot;
 
+import net.minecraft.core.HolderGetter;
 import com.simibubi.create.AllBlockEntityTypes;
 import com.simibubi.create.content.kinetics.belt.transport.TransportedItemStack;
 import com.simibubi.create.foundation.blockEntity.behaviour.BehaviourType;
@@ -31,7 +32,7 @@ public final class DepotBlockEntity extends com.simibubi.create.foundation.block
     public TransportedItemStack getTransportedItem() { return depotBehaviour.getHeldItem(); }
     public void setTransportedItem(TransportedItemStack item) { depotBehaviour.setTransportMetadata(item); }
     @Override public ClientboundBlockEntityDataPacket getUpdatePacket() { return ClientboundBlockEntityDataPacket.create(this); }
-    @Override public CompoundTag getUpdateTag(HolderLookup.Provider registries) { return super.getUpdateTag(registries); }
+    @Override public CompoundTag getUpdateTag(HolderGetter.Provider registries) { return super.getUpdateTag(registries); }
     @Override protected void addNativeBehaviours(java.util.List<com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour> behaviours) {
         super.addNativeBehaviours(behaviours);
         if (depotBehaviour != null) {

@@ -160,7 +160,7 @@ public abstract class PortableStorageInterfaceBlockEntity extends com.simibubi.c
         if (level != null && level.isClientSide() && oldPowered && !powered) notifyContraptions();
     }
     @Override public ClientboundBlockEntityDataPacket getUpdatePacket() { return ClientboundBlockEntityDataPacket.create(this); }
-    @Override public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    @Override public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
         var out = TagValueOutput.createWithContext(net.minecraft.util.ProblemReporter.DISCARDING, registries); write(out, true); return out.buildResult();
     }
     @Override protected void addNativeAdvancementIds(java.util.List<String> ids) {

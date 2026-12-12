@@ -74,7 +74,7 @@ public final class StockTickerMenu extends AbstractContainerMenu {
             owner.loadWithComponents(net.minecraft.world.level.storage.TagValueInput.create(net.minecraft.util.ProblemReporter.DISCARDING, inventory.player.registryAccess(), opening.state));
         } else owner=(StockTickerBlockEntity)LoadedLevelAccess.blockEntity(inventory.player.level(), opening.pos);
         if (categoryMode) {
-            addSlot(new Slot(proxy,0,16,42) {
+            addSlot(new Slot(proxy,0,16,42,Slot.Section.INPUT) {
                 @Override public boolean mayPlace(ItemStack stack) { return StockTickerBlockEntity.isCategory(stack); }
                 @Override public int getMaxStackSize() { return 1; }
                 @Override public boolean isActive() { return editing != IDLE; }
@@ -83,7 +83,7 @@ public final class StockTickerMenu extends AbstractContainerMenu {
             for(int column=0;column<9;column++)addSlot(playerSlot(inventory,column,16+column*18,200));
         }
     }
-    private Slot playerSlot(Inventory inventory,int index,int x,int y){return new Slot(inventory,index,x,y){@Override public boolean isActive(){return editing!=IDLE;}};}
+    private Slot playerSlot(Inventory inventory,int index,int x,int y){return new Slot(inventory,index,x,y,index<9?Slot.Section.HOTBAR:Slot.Section.INVENTORY){@Override public boolean isActive(){return editing!=IDLE;}};}
     private static Opening opening(Player player, StockTickerBlockEntity owner, boolean categories) {
         var manager=GlobalLogisticsManager.get(player.level());
         return new Opening(owner.getBlockPos(), owner.getUpdateTag(player.registryAccess()), categories, owner.behaviour.mayAdministrate(player) && manager.isLockable(owner.behaviour.freqId), manager.isLocked(owner.behaviour.freqId));

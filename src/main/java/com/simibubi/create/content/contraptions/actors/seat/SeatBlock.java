@@ -1,5 +1,6 @@
 package com.simibubi.create.content.contraptions.actors.seat;
 
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.Create;
 import com.simibubi.create.foundation.utility.LoadedLevelAccess;
@@ -34,7 +35,7 @@ public final class SeatBlock extends Block implements SimpleWaterloggedBlock {
     private final DyeColor color;
 
     public SeatBlock(Properties properties, DyeColor color) {
-        super(properties.mapColor(color.getMapColor()).sound(SoundType.WOOD).strength(2).ignitedByLava().bounceRestitution(.66f).fallDistanceReduction(.5f));
+        super(properties.mapColor(com.simibubi.create.foundation.utility.DyeHelper.getMapColor(color)).sound(BlockSoundSets.WOOD).strength(2).ignitedByLava().bounceRestitution(.66f).fallDistanceReduction(.5f));
         this.color = color;
         registerDefaultState(defaultBlockState().setValue(WATERLOGGED, false));
     }
@@ -45,7 +46,7 @@ public final class SeatBlock extends Block implements SimpleWaterloggedBlock {
     @Override public BlockState getStateForPlacement(BlockPlaceContext context) {
         return defaultBlockState().setValue(WATERLOGGED, LoadedLevelAccess.blockState(context.getLevel(), context.getClickedPos()).getFluidState().getType() == Fluids.WATER);
     }
-    @Override protected FluidState getFluidState(BlockState state) { return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state); }
+    @Override protected FluidState getFluidState(BlockState state) { return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state); }
     @Override protected BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess ticks, BlockPos pos, Direction side, BlockPos neighbor, BlockState neighborState, RandomSource random) {
         if (state.getValue(WATERLOGGED)) ticks.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
         return state;

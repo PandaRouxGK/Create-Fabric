@@ -79,7 +79,7 @@ public final class CouplingHandler {
     }
     /** Native gamemaster permission explicitly authorizes one ordinary, non-refundable command edge. */
     public static boolean tryToCoupleCartsByCommand(net.minecraft.commands.CommandSourceStack source,AbstractMinecart first,AbstractMinecart second){
-        if(!net.minecraft.commands.Commands.LEVEL_GAMEMASTERS.check(source.permissions())||first.level()!=second.level())return false;
+        if(!source.permissions().hasPermission(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)||first.level()!=second.level())return false;
         return couple(null,first.level(),first.getId(),second.getId(),true);
     }
     private static boolean couple(Player player,Level world,int firstId,int secondId,boolean commandMaterialization){
@@ -136,7 +136,7 @@ public final class CouplingHandler {
     }
     /** A command cannot sever a live mounted structure; its genuine world restoration retires that edge. */
     public static boolean detachByCommand(net.minecraft.commands.CommandSourceStack source,MinecartController selected,UUID peer){
-        if(!net.minecraft.commands.Commands.LEVEL_GAMEMASTERS.check(source.permissions())||!available(selected))return false;
+        if(!source.permissions().hasPermission(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)||!available(selected))return false;
         boolean changed=false;
         for(boolean leading:new boolean[]{true,false}){
             var local=selected.inspectLink(leading);if(local==null||peer!=null&&!Objects.equals(leading?local.connected():local.main(),peer))continue;

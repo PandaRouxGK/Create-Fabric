@@ -19,7 +19,7 @@ public abstract class LinkWithBulbBlockEntity extends com.simibubi.create.founda
     public void pulse(){glow=2;}
     public Vec3 getBulbOffset(BlockState state){return Vec3.ZERO;}
     public Direction getBulbFacing(BlockState state){return state.getValue(DisplayLinkBlock.FACING);}
-    @Override public CompoundTag getUpdateTag(HolderLookup.Provider registries){var tag=super.getUpdateTag(registries);if(sendPulse){tag.putBoolean("Pulse",true);sendPulse=false;}return tag;}
+    @Override public CompoundTag getUpdateTag(HolderGetter.Provider registries){var tag=super.getUpdateTag(registries);if(sendPulse){tag.putBoolean("Pulse",true);sendPulse=false;}return tag;}
     @Override public ClientboundBlockEntityDataPacket getUpdatePacket(){return ClientboundBlockEntityDataPacket.create(this);}
     @Override protected void read(ValueInput in, boolean clientPacket){super.read(in, clientPacket);if(level!=null&&level.isClientSide()&&in.getBooleanOr("Pulse",false))pulse();}
 }

@@ -63,7 +63,7 @@ public record ShulkerFillLevelAttribute(ShulkerLevels levels) implements ItemAtt
 		FULL("full", amount -> amount == Integer.MAX_VALUE);
 
 		public static final Codec<ShulkerLevels> CODEC = StringRepresentable.fromEnum(ShulkerLevels::values);
-		public static final StreamCodec<ByteBuf, ShulkerLevels> STREAM_CODEC = net.minecraft.network.codec.ByteBufCodecs.fromCodec(CODEC);
+		public static final StreamCodec<ByteBuf, ShulkerLevels> STREAM_CODEC = net.minecraft.network.codec.ByteBufCodecs.fromCodecTrusted(CODEC);
 
 		private final Predicate<Integer> requiredSize;
 		private final String key;

@@ -83,7 +83,7 @@ public final class SmartObserverBlockEntity extends com.simibubi.create.foundati
     @Override protected void write(ValueOutput out, boolean clientPacket){super.write(out, clientPacket);out.putInt("TurnOff",turnOffTicks);}
     @Override protected void read(ValueInput in, boolean clientPacket){super.read(in, clientPacket);turnOffTicks=Math.max(0,in.getIntOr("TurnOff",0));resetInventoryTracking();lastTarget=null;}
     @Override public ClientboundBlockEntityDataPacket getUpdatePacket(){return ClientboundBlockEntityDataPacket.create(this);}
-    @Override public CompoundTag getUpdateTag(HolderLookup.Provider registries){return super.getUpdateTag(registries);}
+    @Override public CompoundTag getUpdateTag(HolderGetter.Provider registries){return super.getUpdateTag(registries);}
     @Override protected void addNativeBehaviours(java.util.List<com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour> behaviours) {
         super.addNativeBehaviours(behaviours);
         if (inventoryTracker != null) behaviours.add(inventoryTracker);

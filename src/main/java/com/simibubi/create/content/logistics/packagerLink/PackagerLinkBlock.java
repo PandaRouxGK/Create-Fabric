@@ -1,5 +1,6 @@
 package com.simibubi.create.content.logistics.packagerLink;
 
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import com.simibubi.create.AllBlockEntityTypes;
 import com.simibubi.create.foundation.utility.LoadedLevelAccess;
 import java.util.EnumMap;
@@ -23,7 +24,7 @@ public final class PackagerLinkBlock extends BaseEntityBlock implements SimpleWa
     public static final BooleanProperty POWERED=BlockStateProperties.POWERED,WATERLOGGED=BlockStateProperties.WATERLOGGED;
     private static final EnumMap<Direction,VoxelShape> SHAPES=new EnumMap<>(Direction.class);
     static { SHAPES.put(Direction.UP,Block.box(1,0,1,15,5,15));SHAPES.put(Direction.DOWN,Block.box(1,11,1,15,16,15));SHAPES.put(Direction.NORTH,Block.box(1,1,11,15,15,16));SHAPES.put(Direction.SOUTH,Block.box(1,1,0,15,15,5));SHAPES.put(Direction.WEST,Block.box(11,1,1,16,15,15));SHAPES.put(Direction.EAST,Block.box(0,1,1,5,15,15)); }
-    public PackagerLinkBlock(Properties properties) { super(properties.strength(3,6).requiresCorrectToolForDrops().sound(SoundType.NETHERITE_BLOCK).noOcclusion().isRedstoneConductor((s,l,p)->false));registerDefaultState(defaultBlockState().setValue(FACE,AttachFace.FLOOR).setValue(FACING,Direction.NORTH).setValue(POWERED,false).setValue(WATERLOGGED,false)); }
+    public PackagerLinkBlock(Properties properties) { super(properties.strength(3,6).requiresCorrectToolForDrops().sound(BlockSoundSets.NETHERITE_BLOCK).noOcclusion().isRedstoneConductor((s,l,p)->false));registerDefaultState(defaultBlockState().setValue(FACE,AttachFace.FLOOR).setValue(FACING,Direction.NORTH).setValue(POWERED,false).setValue(WATERLOGGED,false)); }
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> builder) { builder.add(FACE,FACING,POWERED,WATERLOGGED); }
     public static Direction getConnectedDirection(BlockState state) { return switch(state.getValue(FACE)){case FLOOR->Direction.UP;case CEILING->Direction.DOWN;case WALL->state.getValue(FACING);}; }
     @Override public BlockState getStateForPlacement(BlockPlaceContext context) {
@@ -39,7 +40,7 @@ public final class PackagerLinkBlock extends BaseEntityBlock implements SimpleWa
     }
     @Override public void setPlacedBy(Level level,BlockPos pos,BlockState state,LivingEntity placer,ItemStack stack) { super.setPlacedBy(level,pos,state,placer,stack);if(placer instanceof Player player&&LoadedLevelAccess.blockEntity(level,pos) instanceof PackagerLinkBlockEntity link){link.placedBy=player.getUUID();link.initialize();link.notifyUpdate();} }
     @Override protected BlockState updateShape(BlockState state,LevelReader level,ScheduledTickAccess ticks,BlockPos pos,Direction side,BlockPos neighbor,BlockState neighborState,net.minecraft.util.RandomSource random) { if(state.getValue(WATERLOGGED))ticks.scheduleTick(pos,Fluids.WATER,Fluids.WATER.getTickDelay(level));return state; }
-    @Override public FluidState getFluidState(BlockState state) { return state.getValue(WATERLOGGED)?Fluids.WATER.getSource(false):super.getFluidState(state); }
+    @Override public FluidState getFluidState(BlockState state) { return state.getValue(WATERLOGGED)?Fluids.WATER.getSource():super.getFluidState(state); }
     @Override protected VoxelShape getShape(BlockState state,BlockGetter level,BlockPos pos,CollisionContext context) { return SHAPES.get(getConnectedDirection(state)); }
     @Override protected RenderShape getRenderShape(BlockState state) { return RenderShape.MODEL; }
     @Override public BlockEntity newBlockEntity(BlockPos pos,BlockState state) { return new PackagerLinkBlockEntity(pos,state); }

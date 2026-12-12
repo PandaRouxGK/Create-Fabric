@@ -145,7 +145,7 @@ public final class SchematicannonBlockEntity extends com.simibubi.create.foundat
     }
     @Override protected void applyImplicitComponents(DataComponentGetter components){super.applyImplicitComponents(components);var options=components.getOrDefault(AllDataComponents.SCHEMATICANNON_OPTIONS,new SchematicannonOptions(2,true,false));replaceMode=options.replaceMode;skipMissing=options.skipMissing;replaceBlockEntities=options.replaceBlockEntities;}
     @Override protected void collectImplicitComponents(DataComponentMap.Builder components){super.collectImplicitComponents(components);components.set(AllDataComponents.SCHEMATICANNON_OPTIONS,new SchematicannonOptions(replaceMode,skipMissing,replaceBlockEntities));}
-    @Override public CompoundTag getUpdateTag(HolderLookup.Provider registries){return super.getUpdateTag(registries);}
+    @Override public CompoundTag getUpdateTag(HolderGetter.Provider registries){return super.getUpdateTag(registries);}
     @Override public ClientboundBlockEntityDataPacket getUpdatePacket(){return ClientboundBlockEntityDataPacket.create(this);}
     @Override public void preRemoveSideEffects(BlockPos pos,BlockState state){if(level!=null&&!level.isClientSide()){for(int slot=0;slot<inventory.getContainerSize();slot++){var original=inventory.removeItemNoUpdate(slot);if(!original.isEmpty())Block.popResource(level,worldPosition,original);}for(var launch:List.copyOf(flyingBlocks))launch.ownerDestroyed(level,worldPosition);flyingBlocks.clear();}super.preRemoveSideEffects(pos,state);}
     @Override public Component getDisplayName(){return Component.translatable("create.gui.schematicannon.title");}

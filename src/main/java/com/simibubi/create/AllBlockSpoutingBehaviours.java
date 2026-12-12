@@ -9,7 +9,7 @@ import java.util.function.Predicate;
 public final class AllBlockSpoutingBehaviours {
     private AllBlockSpoutingBehaviours(){}
     public static void registerDefaults(){
-        Predicate<Fluid> water=fluid->fluid.isSame(Fluids.WATER);
+        Predicate<Fluid> water=fluid->com.simibubi.create.content.fluids.CreateFlowingFluid.isSame(fluid,Fluids.WATER);
         var mud=StateChangingBehavior.setTo(250*81L,water,Blocks.MUD);
         for(var block:List.of(Blocks.DIRT,Blocks.COARSE_DIRT,Blocks.ROOTED_DIRT))BlockSpoutingBehaviour.BY_BLOCK.register(block,mud);
         BlockSpoutingBehaviour.BY_BLOCK.register(Blocks.FARMLAND,StateChangingBehavior.incrementingState(100*81L,water,FarmlandBlock.MOISTURE));

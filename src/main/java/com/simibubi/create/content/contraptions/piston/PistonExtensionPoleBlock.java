@@ -1,5 +1,6 @@
 package com.simibubi.create.content.contraptions.piston;
 
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import com.simibubi.create.foundation.utility.LoadedLevelAccess;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -28,13 +29,13 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
 public class PistonExtensionPoleBlock extends DirectionalBlock implements SimpleWaterloggedBlock {
-    private static Properties properties(Properties p,boolean head){p.strength(1.5f).sound(head?SoundType.STONE:SoundType.SCAFFOLDING).noOcclusion().pushReaction(PushReaction.PUSH_PULL);return head?p:p.forceSolidOn();}
+    private static Properties properties(Properties p,boolean head){p.strength(1.5f).sound(head?BlockSoundSets.STONE:BlockSoundSets.SCAFFOLDING).noOcclusion().pushReaction(PushReaction.PUSH_PULL);return head?p:p.forceSolidOn();}
     public PistonExtensionPoleBlock(Properties p){this(p,false);}
     protected PistonExtensionPoleBlock(Properties p,boolean head){super(properties(p,head));registerDefaultState(defaultBlockState().setValue(FACING,Direction.UP).setValue(BlockStateProperties.WATERLOGGED,false));}
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> builder){builder.add(FACING,BlockStateProperties.WATERLOGGED);}
     @Override public BlockState getStateForPlacement(BlockPlaceContext context){return defaultBlockState().setValue(FACING,context.getClickedFace().getOpposite()).setValue(BlockStateProperties.WATERLOGGED,LoadedLevelAccess.blockState(context.getLevel(),context.getClickedPos()).getFluidState().getType()==Fluids.WATER);}
     @Override protected VoxelShape getShape(BlockState state,BlockGetter level,BlockPos pos,CollisionContext context){return PistonShapes.pole(state.getValue(FACING).getAxis());}
-    @Override protected FluidState getFluidState(BlockState state){return state.getValue(BlockStateProperties.WATERLOGGED)?Fluids.WATER.getSource(false):Fluids.EMPTY.defaultFluidState();}
+    @Override protected FluidState getFluidState(BlockState state){return state.getValue(BlockStateProperties.WATERLOGGED)?Fluids.WATER.getSource():Fluids.EMPTY.defaultFluidState();}
     @Override protected BlockState updateShape(BlockState state,LevelReader level,ScheduledTickAccess ticks,BlockPos pos,Direction side,BlockPos otherPos,BlockState other,RandomSource random){if(state.getValue(BlockStateProperties.WATERLOGGED))ticks.scheduleTick(pos,Fluids.WATER,Fluids.WATER.getTickDelay(level));return state;}
     @Override protected InteractionResult useItemOn(ItemStack stack,BlockState state,Level level,BlockPos pos,Player player,InteractionHand hand,BlockHitResult hit){
         if(player.isShiftKeyDown()||player.isSpectator()||!player.mayBuild()||!stack.is(com.simibubi.create.AllBlocks.PISTON_EXTENSION_POLE.asItem())||!(stack.getItem() instanceof BlockItem item))return InteractionResult.TRY_WITH_EMPTY_HAND;

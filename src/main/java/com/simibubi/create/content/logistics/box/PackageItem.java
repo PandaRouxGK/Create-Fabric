@@ -81,7 +81,7 @@ public class PackageItem extends Item {
         return InteractionResult.SUCCESS;
     }
     public static void spawnEgg(ServerLevel level,ItemStack stack,BlockPos pos,LivingEntity owner){
-        if(!(stack.getItem() instanceof SpawnEggItem))return;var type=SpawnEggItem.getType(stack);
+        if(!(stack.getItem() instanceof SpawnEggItem))return;var type=net.minecraft.world.item.component.TypedEntityData.getType(stack);
         if(type!=null&&type.spawn(level,stack,owner,pos,EntitySpawnReason.SPAWN_ITEM_USE,false,false)!=null)stack.shrink(1);
     }
     public static void pop(ServerLevel level,Vec3 position,ItemStack box){

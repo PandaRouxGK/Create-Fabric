@@ -40,8 +40,8 @@ public final class TrackBlockEntityTilt {
         double horizontalDistance=low.getLength()+high.getLength();var base=low.axes.getFirst();double baseLength=base.x!=0&&base.z!=0?Math.sqrt(2):1;
         double m=(high.starts.getSecond().y-low.starts.getSecond().y)/horizontalDistance;if(!Double.isFinite(m)||m<=0)return;
         var difference=high.starts.getFirst().subtract(low.starts.getFirst());boolean flip=difference.dot(new Vec3(1,0,2).normalize())<=0;
-        double angle=Math.toDegrees(Mth.atan2(m,1))*(flip?-1:1);int offset=Mth.clamp((int)(m*baseLength*16),0,15);
-        var raised=difference.normalize().add(0,Mth.clamp(m,0,1-1/512d),0).normalize().scale(baseLength);
+        double angle=Math.toDegrees(Mth.atan2(m,1))*(flip?-1:1);int offset=Math.clamp((int)(m*baseLength*16),0,15);
+        var raised=difference.normalize().add(0,Math.clamp(m,0,1-1/512d),0).normalize().scale(baseLength);
         var adjustedLow=low.clone();var adjustedHigh=high.clone();
         adjustedHigh.starts.setFirst(adjustedLow.starts.getFirst().add(raised));
         for(boolean first:new boolean[]{true,false}){

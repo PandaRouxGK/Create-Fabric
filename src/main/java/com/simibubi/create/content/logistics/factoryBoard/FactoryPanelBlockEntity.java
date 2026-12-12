@@ -51,7 +51,7 @@ public final class FactoryPanelBlockEntity extends com.simibubi.create.foundatio
     @Override protected void write(ValueOutput out, boolean clientPacket) { super.write(out, clientPacket);out.putBoolean("Restocker",restocker); }
     @Override protected void read(ValueInput in, boolean clientPacket) { super.read(in, clientPacket);restocker=in.getBooleanOr("Restocker",false);shape=null;if(level!=null&&level.isClientSide())level.sendBlockUpdated(worldPosition,getBlockState(),getBlockState(),Block.UPDATE_CLIENTS); }
     @Override public ClientboundBlockEntityDataPacket getUpdatePacket() { return ClientboundBlockEntityDataPacket.create(this); }
-    @Override public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    @Override public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
         var out=TagValueOutput.createWithContext(net.minecraft.util.ProblemReporter.DISCARDING,registries);write(out, true);var tag=out.buildResult();
         for(var slot:FactoryPanelBlock.PanelSlot.values())tag.getCompound(slot.getSerializedName()).ifPresent(panel->panel.remove("Promises"));
         return tag;

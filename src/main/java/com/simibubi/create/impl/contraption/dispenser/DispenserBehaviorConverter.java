@@ -13,13 +13,14 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.dispenser.BlockSource;
-import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
-import net.minecraft.core.dispenser.DispenseItemBehavior;
-import net.minecraft.core.dispenser.ProjectileDispenseBehavior;
+import net.minecraft.core.dispenser.DispenseBehavior;
+import net.minecraft.core.dispenser.DropItemDispenseBehavior;
+import net.minecraft.core.dispenser.ShootProjectileDispenseBehavior;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
+import java.util.List;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DispenserBlock;
@@ -44,12 +45,13 @@ public enum DispenserBehaviorConverter implements SimpleRegistry.Provider<Item, 
         @Override public ItemStack dispense(ItemStack stack, MovementContext context, BlockPos pos) {
             if (!(context.world instanceof ServerLevel)) return stack;
             if (stack.is(WRAP_BLACKLIST)) return DefaultMountedDispenseBehavior.INSTANCE.dispense(stack, context, pos);
+            // 26.4 resolves dispense behaviours as a list; an empty list is the former no-op behaviour.
             var vanilla = ((DispenserBlockAccessor) Blocks.DISPENSER)
-                .create$callGetDispenseMethod(context.world, stack);
-            if (vanilla == DispenseItemBehavior.NOOP) return stack;
-            if (vanilla.getClass() == DefaultDispenseItemBehavior.class)
+                .create$callGetDispenseMethods((ServerLevel) context.world, stack);
+            if (vanilla.isEmpty()) return stack;
+            if (vanilla.size() == 1 && vanilla.get(0) == DropItemDispenseBehavior.INSTANCE)
                 return DefaultMountedDispenseBehavior.INSTANCE.dispense(stack, context, pos);
-            if (vanilla instanceof ProjectileDispenseBehavior projectile)
+            if (vanilla.size() == 1 && vanilla.get(0) instanceof ShootProjectileDispenseBehavior projectile)
                 return MountedProjectileDispenseBehavior.of(projectile).dispense(stack, context, pos);
             return new NativeFallback(vanilla).dispense(stack, context, pos);
         }
@@ -57,13 +59,13 @@ public enum DispenserBehaviorConverter implements SimpleRegistry.Provider<Item, 
 
     private static final class NativeFallback extends DefaultMountedDispenseBehavior {
         private static final String FAILED = "FailedNativeDispenseHandler";
-        private final DispenseItemBehavior wrapped;
-        private NativeFallback(DispenseItemBehavior wrapped) { this.wrapped = wrapped; }
+        private final List<DispenseBehavior> wrapped;
+        private NativeFallback(List<DispenseBehavior> wrapped) { this.wrapped = wrapped; }
 
         @Override protected ItemStack executeWithEvents(ItemStack stack, MovementContext context, BlockPos pos,
                                                          Vec3 facing, Direction direction) {
             if (!(context.world instanceof ServerLevel level)) return stack;
-            var handlerId = wrapped.getClass().getName();
+            var handlerId = wrapped.stream().map(behavior -> behavior.getClass().getName()).reduce((a, b) -> a + "," + b).orElse("");
             if (handlerId.equals(context.data.getStringOr(FAILED, ""))) return stack;
             // Native behaviours can query the facing cell's neighbors (boats, equipment, plants).
             // Do not ask vanilla to cross an unavailable block/entity boundary.
@@ -76,7 +78,7 @@ public enum DispenserBehaviorConverter implements SimpleRegistry.Provider<Item, 
             inventory.setLevel(level);
             var source = new BlockSource(level, pos, state, inventory);
             try {
-                var result = wrapped.dispense(source, stack);
+                var result = DispenseBehavior.dispense(wrapped, source, stack);
                 if (result == null) throw new IllegalStateException("Native dispense returned null");
                 return result;
             } catch (RuntimeException exception) {

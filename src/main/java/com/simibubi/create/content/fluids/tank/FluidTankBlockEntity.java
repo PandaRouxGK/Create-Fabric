@@ -204,7 +204,7 @@ public class FluidTankBlockEntity extends com.simibubi.create.foundation.blockEn
         if (clientPacket) fluidChaseSpeed = in.getBooleanOr("LazySync", false) ? .125f : .5f;
     }
     @Override public ClientboundBlockEntityDataPacket getUpdatePacket() { return ClientboundBlockEntityDataPacket.create(this); }
-    @Override public CompoundTag getUpdateTag(HolderLookup.Provider registries) { return super.getUpdateTag(registries); }
+    @Override public CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registries) { return super.getUpdateTag(registries); }
     public record TankRenderData(BlockPos controller, int width, int height) {}
     @Override public Object getRenderData() { return new TankRenderData(getController(), width, height); }
     @Override public BlockPos getLastKnownPos() { return lastKnownPos; }

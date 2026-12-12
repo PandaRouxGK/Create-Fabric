@@ -22,7 +22,7 @@ public final class BlueprintMenu extends AbstractContainerMenu {
  private static BlueprintMenu client(int id,Inventory inventory,Opening opening){var entity=inventory.player.level().getEntity(opening.entity());var section=entity instanceof BlueprintEntity blueprint&&blueprint.getUUID().equals(opening.uuid())&&opening.section()>=0&&opening.section()<blueprint.size()*blueprint.size()?blueprint.getSection(opening.section()):null;return new BlueprintMenu(id,inventory,section,opening);}
  public BlueprintMenu(int id,Inventory inventory,BlueprintSection section){this(id,inventory,section,new Opening(section.blueprint().getId(),section.blueprint().getUUID(),section.index));}
  private BlueprintMenu(int id,Inventory inventory,BlueprintSection section,Opening opening){super(TYPE,id);this.playerInventory=inventory;this.section=section;this.opening=opening;this.ghosts=section==null?new SimpleContainer(11):section.getItems();flags.set(0,section!=null&&section.inferredIcon()?1:0);addDataSlots(flags);addStandardInventorySlots(inventory,8,131);
-  for(int i=0;i<11;i++){int slot=i;addSlot(new Slot(ghosts,i,i<9?29+i%3*18:i==9?123:135,i<9?21+i/3*18:i==9?40:57){@Override public boolean mayPlace(ItemStack stack){return false;}@Override public boolean mayPickup(Player player){return false;}@Override public boolean isFake(){return true;}});}
+  for(int i=0;i<11;i++){int slot=i;addSlot(new Slot(ghosts,i,i<9?29+i%3*18:i==9?123:135,i<9?21+i/3*18:i==9?40:57,Slot.Section.CONTAINER){@Override public boolean mayPlace(ItemStack stack){return false;}@Override public boolean mayPickup(Player player){return false;}@Override public boolean isFake(){return true;}});}
  }
  public static void register(){}
  public Opening opening(){return opening;}

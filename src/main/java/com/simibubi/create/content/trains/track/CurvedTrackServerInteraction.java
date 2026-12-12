@@ -1,5 +1,6 @@
 package com.simibubi.create.content.trains.track;
 
+import com.simibubi.create.foundation.utility.BlockSoundCompat;
 import com.simibubi.create.*;
 import com.simibubi.create.foundation.utility.LoadedLevelAccess;
 import java.util.*;
@@ -73,8 +74,8 @@ public final class CurvedTrackServerInteraction {
         prepared.owner.removeConnection(prepared.other.getBlockPos());prepared.other.removeConnection(prepared.owner.getBlockPos());
         if(!player.isCreative()){if(wrench)TrackCurveItems.addItemsToPlayer(player,prepared.curve);else TrackCurveItems.spawn(level,prepared.curve);}
         TrackCurveItems.spawnDestroyParticles(level,prepared.curve);
-        var sound=prepared.state.getSoundType();var at=BlockPos.containing(prepared.hit.point());if(wrench)level.playSound(null,at,AllSoundEvents.WRENCH_REMOVE,SoundSource.BLOCKS,1,level.getRandom().nextFloat()*.5f+.5f);
-        level.playSound(null,at,sound.getBreakSound(),SoundSource.BLOCKS,(sound.getVolume()+1)/2,sound.getPitch()*.8f);return true;
+        var sound=BlockSoundCompat.of(prepared.state, level);var at=BlockPos.containing(prepared.hit.point());if(wrench)level.playSound(null,at,AllSoundEvents.WRENCH_REMOVE,SoundSource.BLOCKS,1,level.getRandom().nextFloat()*.5f+.5f);
+        level.playSound(null,at,BlockSoundCompat.breakSound(sound),SoundSource.BLOCKS,(sound.volume()+1)/2,sound.pitch()*.8f);return true;
     }
     /** Source endpoint sneak wrench: preflight all actual curves, destroy the real block once, then refund exact contents. */
     public static boolean dismantleEndpoint(Player player,UseOnContext context){

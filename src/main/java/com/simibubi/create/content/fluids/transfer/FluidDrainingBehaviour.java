@@ -1,5 +1,6 @@
 package com.simibubi.create.content.fluids.transfer;
 
+import com.simibubi.create.content.fluids.CreateFlowingFluid;
 import com.simibubi.create.content.fluids.hosePulley.HosePulleyBlockEntity;
 import com.simibubi.create.foundation.fluid.FluidStack;
 import net.fabricmc.fabric.api.transfer.v1.fluid.*;
@@ -29,7 +30,7 @@ public final class FluidDrainingBehaviour extends FluidManipulationBehaviour {
         if(!valid)return;
         if(frontier.isEmpty())for(int count=0;count<searchedPerTick&&!queue.isEmpty();count++){
             var pos=queue.element().pos();if(!getWorld().isLoaded(pos))break;
-            var at=state(pos).getFluidState();if(!at.isEmpty()&&fluid!=null&&still(at.getType()).isSame(fluid))break;
+            var at=state(pos).getFluidState();if(!at.isEmpty()&&fluid!=null&&CreateFlowingFluid.isSame(still(at.getType()),fluid))break;
             // A failed transfer must not be the only way to discard stale cached candidates.
             queue.remove();
         }
@@ -66,7 +67,7 @@ public final class FluidDrainingBehaviour extends FluidManipulationBehaviour {
     public boolean pullNext(BlockPos root,TransactionContext tx){
         if(getDrainableFluid(root).isEmpty()||counterpartActed)return false;
         enlist(tx);include(root);
-        if(infinite){edit(root,state(root),fluid,true,false,false,tx);boolean lava=still(fluid).isSame(Fluids.LAVA);com.simibubi.create.content.fluids.WorldFluidEdit.onAcceptedApply(getWorld(),root,()->{pulley().sourceAdvancements.award("hose_pulley");if(lava)pulley().sourceAdvancements.award("hose_pulley_lava");},true,tx);return true;}
+        if(infinite){edit(root,state(root),fluid,true,false,false,tx);boolean lava=CreateFlowingFluid.isSame(still(fluid),Fluids.LAVA);com.simibubi.create.content.fluids.WorldFluidEdit.onAcceptedApply(getWorld(),root,()->{pulley().sourceAdvancements.award("hose_pulley");if(lava)pulley().sourceAdvancements.award("hose_pulley_lava");},true,tx);return true;}
         while(!queue.isEmpty()){
             var pos=queue.element().pos();if(!getWorld().isLoaded(pos))return false;
             var old=state(pos);var replacement=old;Fluid found=Fluids.EMPTY;
@@ -82,7 +83,7 @@ public final class FluidDrainingBehaviour extends FluidManipulationBehaviour {
             }else if(!old.getFluidState().isEmpty()&&old.getCollisionShape(getWorld(),pos,CollisionContext.empty()).isEmpty()){
                 found=still(old.getFluidState().getType());replacement=Blocks.AIR.defaultBlockState();
             }
-            if(!fluid.isSame(found)){
+            if(!CreateFlowingFluid.isSame(fluid,found)){
                 queue.remove();if(queue.isEmpty()){valid=checkValid(root);reset();}continue;
             }
             edit(pos,replacement,fluid,true,false,false,tx);com.simibubi.create.content.fluids.WorldFluidEdit.onAcceptedApply(getWorld(),pos,()->pulley().sourceAdvancements.award("hose_pulley"),true,tx);include(pos);

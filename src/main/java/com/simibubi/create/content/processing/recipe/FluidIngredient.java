@@ -1,5 +1,6 @@
 package com.simibubi.create.content.processing.recipe;
 
+import com.simibubi.create.content.fluids.CreateFlowingFluid;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
@@ -31,11 +32,11 @@ public record FluidIngredient(Selector predicate, long amount) {
     public sealed interface Selector extends Predicate<FluidVariant> permits ExactSelector, TagSelector {}
     public record ExactSelector(Fluid fluid,DataComponentExactPredicate components) implements Selector {
         public ExactSelector(Fluid fluid){this(fluid,DataComponentExactPredicate.EMPTY);}
-        @Override public boolean test(FluidVariant variant) { return !variant.isBlank() && variant.getFluid().isSame(fluid)&&components.test(variant.getComponents()); }
+        @Override public boolean test(FluidVariant variant) { return !variant.isBlank() && CreateFlowingFluid.isSame(variant.getFluid(),fluid)&&components.test(variant.getComponents()); }
     }
     public record TagSelector(TagKey<Fluid> tag,DataComponentExactPredicate components) implements Selector {
         public TagSelector(TagKey<Fluid> tag){this(tag,DataComponentExactPredicate.EMPTY);}
-        @Override public boolean test(FluidVariant variant) { return !variant.isBlank() && variant.getFluid().is(tag)&&components.test(variant.getComponents()); }
+        @Override public boolean test(FluidVariant variant) { return !variant.isBlank() && variant.getFluid().builtInRegistryHolder().is(tag)&&components.test(variant.getComponents()); }
     }
     public static final Codec<FluidIngredient> CODEC = Codec.either(EXACT, TAGGED).xmap(
             either -> either.map(v -> new FluidIngredient(new ExactSelector(v.fluid(),v.components()), v.amount()),

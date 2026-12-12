@@ -71,7 +71,7 @@ public final class SchematicNbt {
         var queue=new ArrayDeque<Component>();var seen=Collections.newSetFromMap(new IdentityHashMap<Component,Boolean>());queue.add(text);
         while(!queue.isEmpty()){
             var next=queue.removeFirst();if(!seen.add(next))continue;if(seen.size()>10000||next.getStyle().getClickEvent()!=null)return true;
-            if(next.visit((style,value)->style.getClickEvent()!=null?Optional.of(Boolean.TRUE):Optional.empty(),net.minecraft.network.chat.Style.EMPTY).isPresent())return true;
+            if(next.visitUnbounded((style,value)->style.getClickEvent()!=null?Optional.of(Boolean.TRUE):Optional.empty(),net.minecraft.network.chat.Style.EMPTY).isPresent())return true;
             queue.addAll(next.getSiblings());
             // Inspect every argument, including arguments omitted by the current language's translation.
             if(next.getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents translated)for(var arg:translated.getArgs())if(arg instanceof Component component)queue.add(component);

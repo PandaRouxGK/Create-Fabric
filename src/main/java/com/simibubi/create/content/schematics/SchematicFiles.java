@@ -51,7 +51,7 @@ public final class SchematicFiles {
                 int x=coordinates.getInt(0).orElse(-1),y=coordinates.getInt(1).orElse(-1),z=coordinates.getInt(2).orElse(-1),state=block.getIntOr("state",-1);
                 if(x<0||y<0||z<0||x>=size.getX()||y>=size.getY()||z>=size.getZ()||state<0||state>=states||!positions.add(new BlockPos(x,y,z)))throw new IOException("Invalid native schematic block position or palette index");
             }
-            var template=new StructureTemplate();template.load(level.registryAccess().lookupOrThrow(Registries.BLOCK),fixed);return template;
+            return StructureTemplate.load(level.registryAccess().lookupOrThrow(Registries.BLOCK),fixed);
         }catch(RuntimeException malformed){throw new IOException("Malformed native structure palette/block data",malformed);}
     }
     private static void validatePalette(ListTag palette)throws IOException{for(var value:palette){if(!(value instanceof CompoundTag entry))throw new IOException("Native schematic palette entry is not a compound");var id=net.minecraft.resources.Identifier.tryParse(entry.getStringOr("id",""));if(id==null||!net.minecraft.core.registries.BuiltInRegistries.BLOCK.containsKey(id))throw new IOException("Native schematic requires an unavailable block registry entry");}}

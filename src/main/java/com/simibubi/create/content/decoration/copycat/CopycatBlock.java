@@ -1,5 +1,6 @@
 package com.simibubi.create.content.decoration.copycat;
 
+import com.simibubi.create.foundation.utility.BlockSoundCompat;
 import com.simibubi.create.*;
 import com.simibubi.create.foundation.utility.LoadedLevelAccess;
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
@@ -56,7 +57,7 @@ public abstract class CopycatBlock extends Block implements EntityBlock {
         if(copycat.hasCustomMaterial()||copycat.ownsConsumedItem())return InteractionResult.PASS;if(level.isClientSide())return InteractionResult.SUCCESS;
         // Real payment occurs before any native material/light/update callbacks. No component is stripped.
         var paid=player.isCreative()?stack.copyWithCount(1):stack.split(1);if(paid.isEmpty())return InteractionResult.FAIL;
-        copycat.installPaidMaterial(material,paid);level.playSound(null,pos,material.getSoundType().getPlaceSound(),SoundSource.BLOCKS,1,.75f);return InteractionResult.SUCCESS;
+        copycat.installPaidMaterial(material,paid);level.playSound(null,pos,BlockSoundCompat.placeSound(material, level),SoundSource.BLOCKS,1,.75f);return InteractionResult.SUCCESS;
     }
     @Override public void setPlacedBy(Level level,BlockPos pos,BlockState state,LivingEntity placer,ItemStack stack){
         super.setPlacedBy(level,pos,state,placer,stack);if(placer==null||level.isClientSide()||!(LoadedLevelAccess.blockEntity(level,pos) instanceof CopycatBlockEntity copycat)||copycat.hasCustomMaterial()||copycat.ownsConsumedItem())return;

@@ -49,7 +49,7 @@ public final class MountedCartMotion {
         float maximum=(float)(motion.length()*12/Math.max(1,entity.getBoundingBox().getXsize()/6));float difference=Mth.wrapDegrees(target-yaw);
         var displacement=cart.position().subtract(cart.xo,cart.yo,cart.zo);
         if(Math.abs(Math.abs(difference)-180)<1e-5&&displacement.lengthSqr()>0){float hint=Mth.wrapDegrees(270+(float)Math.toDegrees(Math.atan2(displacement.z,displacement.x))-yaw);if(hint!=0)difference=Math.copySign(180,hint);}
-        yaw+=Mth.clamp(difference,-maximum,maximum);boolean rotating=Math.abs(Mth.wrapDegrees(target-yaw))>=1;if(!rotating)yaw=target;
+        yaw+=Math.clamp(difference,-maximum,maximum);boolean rotating=Math.abs(Mth.wrapDegrees(target-yaw))>=1;if(!rotating)yaw=target;
         entity.setAngles(yaw,entity.getViewXRot(1));return !rotating||structure.rotationMode!=CartAssemblerBlockEntity.CartMovementMode.ROTATE_PAUSED;
     }
     private static void attach(MountedContraption structure,AbstractMinecart cart){

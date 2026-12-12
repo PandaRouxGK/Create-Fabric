@@ -1,5 +1,6 @@
 package com.simibubi.create.content.fluids.transfer;
 
+import com.simibubi.create.content.fluids.CreateFlowingFluid;
 import com.simibubi.create.content.fluids.hosePulley.HosePulleyBlockEntity;
 import net.fabricmc.fabric.api.transfer.v1.transaction.TransactionContext;
 import net.minecraft.core.*;
@@ -62,10 +63,10 @@ public final class FluidFillingBehaviour extends FluidManipulationBehaviour {
     public boolean tryDeposit(Fluid fluid,BlockPos root,TransactionContext tx){
         if(!Objects.equals(root,rootPos)||counterpartActed||!getWorld().isLoaded(root))return false;
         enlist(tx);include(root);
-        boolean evaporate=fluid.is(FluidTags.WATER)&&getWorld().environmentAttributes().getValue(EnvironmentAttributes.WATER_EVAPORATES,root);
+        boolean evaporate=fluid.builtInRegistryHolder().is(FluidTags.WATER)&&getWorld().environmentAttributes().getValue(EnvironmentAttributes.WATER_EVAPORATES,root);
         boolean place=pulley().settings().placeSources();
         if((!fillInfinite()&&infinite)||evaporate||!place){
-            if(!state(root).getFluidState().getType().isSame(fluid)&&!evaporate&&place)return false;
+            if(!CreateFlowingFluid.isSame(state(root).getFluidState().getType(),fluid)&&!evaporate&&place)return false;
             edit(root,state(root),fluid,false,false,evaporate,tx);
             if(!evaporate&&!place)com.simibubi.create.content.fluids.WorldFluidEdit.onAcceptedApply(getWorld(),root,()->pulley().sourceAdvancements.award("hose_pulley"),false,tx);return true;
         }
@@ -82,7 +83,7 @@ public final class FluidFillingBehaviour extends FluidManipulationBehaviour {
             // A block can change after it was queued; discard it rather than repeatedly checking it forever.
             if(space==SpaceType.BLOCKING){queue.remove();continue;}
             if(space==SpaceType.FILLABLE){
-                var old=state(pos);var replacement=still(fluid).defaultFluidState().createLegacyBlock();boolean waterlog=old.hasProperty(BlockStateProperties.WATERLOGGED)&&fluid.isSame(Fluids.WATER);
+                var old=state(pos);var replacement=still(fluid).defaultFluidState().createLegacyBlock();boolean waterlog=old.hasProperty(BlockStateProperties.WATERLOGGED)&&CreateFlowingFluid.isSame(fluid,Fluids.WATER);
                 if(waterlog){replacement=old.setValue(BlockStateProperties.WATERLOGGED,true);if(replacement.hasProperty(BlockStateProperties.LIT))replacement=replacement.setValue(BlockStateProperties.LIT,false);}
                 edit(pos,replacement,fluid,false,!waterlog,false,tx);com.simibubi.create.content.fluids.WorldFluidEdit.onAcceptedApply(getWorld(),pos,()->pulley().sourceAdvancements.award("hose_pulley"),false,tx);include(pos);success=true;
             }
@@ -95,9 +96,9 @@ public final class FluidFillingBehaviour extends FluidManipulationBehaviour {
     private SpaceType spaceAt(BlockPos pos,Fluid toFill){
         if(!getWorld().isLoaded(pos)||getWorld().isOutsideBuildHeight(pos))return SpaceType.BLOCKING;
         var block=state(pos);var fluid=block.getFluidState();
-        if(block.hasProperty(BlockStateProperties.WATERLOGGED))return toFill.isSame(Fluids.WATER)?block.getValue(BlockStateProperties.WATERLOGGED)?SpaceType.FILLED:SpaceType.FILLABLE:SpaceType.BLOCKING;
-        if(block.getBlock() instanceof LiquidBlock)return block.getValue(LiquidBlock.LEVEL)==0?toFill.isSame(fluid.getType())?SpaceType.FILLED:SpaceType.BLOCKING:SpaceType.FILLABLE;
-        if(!fluid.isEmpty()&&block.getCollisionShape(getWorld(),pos,CollisionContext.empty()).isEmpty())return toFill.isSame(fluid.getType())?SpaceType.FILLED:SpaceType.BLOCKING;
+        if(block.hasProperty(BlockStateProperties.WATERLOGGED))return CreateFlowingFluid.isSame(toFill,Fluids.WATER)?block.getValue(BlockStateProperties.WATERLOGGED)?SpaceType.FILLED:SpaceType.FILLABLE:SpaceType.BLOCKING;
+        if(block.getBlock() instanceof LiquidBlock)return block.getValue(LiquidBlock.LEVEL)==0?CreateFlowingFluid.isSame(toFill,fluid.getType())?SpaceType.FILLED:SpaceType.BLOCKING:SpaceType.FILLABLE;
+        if(!fluid.isEmpty()&&block.getCollisionShape(getWorld(),pos,CollisionContext.empty()).isEmpty())return CreateFlowingFluid.isSame(toFill,fluid.getType())?SpaceType.FILLED:SpaceType.BLOCKING;
         var type=block.getBlock();
         if(type instanceof DoorBlock||block.is(BlockTags.ALL_SIGNS)||block.is(Blocks.LADDER)||block.is(Blocks.SUGAR_CANE)||block.is(Blocks.BUBBLE_COLUMN)||block.is(Blocks.NETHER_PORTAL)||block.is(Blocks.END_PORTAL)||block.is(Blocks.END_GATEWAY)||block.is(Blocks.STRUCTURE_VOID))return SpaceType.BLOCKING;
         return block.isSolid()?SpaceType.BLOCKING:SpaceType.FILLABLE;

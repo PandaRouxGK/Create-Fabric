@@ -76,7 +76,7 @@ public final class NixieTubeBlock extends DoubleFaceAttachedBlock implements Ent
         @Override public int getMinY(){return level.getMinY();}
     }
     @Override public BlockState getStateForPlacement(BlockPlaceContext context){var state=super.getStateForPlacement(context);if(state==null)return null;if(state.getValue(FACE)!=DoubleAttachFace.WALL&&state.getValue(FACE)!=DoubleAttachFace.WALL_REVERSED)state=state.setValue(FACING,state.getValue(FACING).getClockWise());return state.setValue(WATERLOGGED,LoadedLevelAccess.blockState(context.getLevel(),context.getClickedPos()).getFluidState().getType()==Fluids.WATER);}
-    @Override protected FluidState getFluidState(BlockState state){return state.getValue(WATERLOGGED)?Fluids.WATER.getSource(false):super.getFluidState(state);}
+    @Override protected FluidState getFluidState(BlockState state){return state.getValue(WATERLOGGED)?Fluids.WATER.getSource():super.getFluidState(state);}
     @Override protected BlockState updateShape(BlockState state,LevelReader level,ScheduledTickAccess ticks,BlockPos pos,Direction side,BlockPos next,BlockState neighbor,RandomSource random){if(state.getValue(WATERLOGGED))ticks.scheduleTick(pos,Fluids.WATER,Fluids.WATER.getTickDelay(level));return state;}
     @Override protected VoxelShape getShape(BlockState state,BlockGetter level,BlockPos pos,CollisionContext context){
         var face=state.getValue(FACE);if(face==DoubleAttachFace.WALL||face==DoubleAttachFace.WALL_REVERSED)return rotateY(Shapes.or(box(5,9,0,11,15,12),box(5,1,0,11,7,12)),switch(state.getValue(FACING)){case EAST->1;case NORTH->2;case WEST->3;default->0;});

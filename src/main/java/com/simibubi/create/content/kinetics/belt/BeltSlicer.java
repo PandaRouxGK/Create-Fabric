@@ -1,5 +1,6 @@
 package com.simibubi.create.content.kinetics.belt;
 
+import com.simibubi.create.foundation.utility.BlockSoundCompat;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllItems;
 import com.simibubi.create.content.kinetics.belt.item.BeltConnectorItem;
@@ -112,7 +113,7 @@ public final class BeltSlicer {
             });
             restore(level, chain.getFirst(), leftCargo); restore(level, right, rightCargo);
         }
-        level.playSound(null, pos, SoundEvents.WOOL_HIT, SoundSource.BLOCKS, 0.5f, 2.3f);
+        level.playSound(null, pos, BlockSoundCompat.hitSound(net.minecraft.sounds.SoundEvents.WOOL), SoundSource.BLOCKS, 0.5f, 2.3f);
         return InteractionResult.SUCCESS;
     }
     public static InteractionResult useConnector(Level level, BlockPos pos, Player player, BlockHitResult hit) {
@@ -161,7 +162,7 @@ public final class BeltSlicer {
         restore(level, newController, cargo);
         var first = BeltHelper.getSegmentBE(level, newController);
         first.applyColor(controller.getColor());
-        level.playSound(null, pos, SoundEvents.WOOL_PLACE, SoundSource.BLOCKS, 0.5f, 1);
+        level.playSound(null, pos, BlockSoundCompat.placeSound(net.minecraft.sounds.SoundEvents.WOOL), SoundSource.BLOCKS, 0.5f, 1);
         return InteractionResult.SUCCESS;
     }
     public static boolean compatible(BlockState a, BlockState b) {

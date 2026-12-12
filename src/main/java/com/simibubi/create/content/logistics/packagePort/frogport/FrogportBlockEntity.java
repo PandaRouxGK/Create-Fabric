@@ -40,8 +40,8 @@ public final class FrogportBlockEntity extends PackagePortBlockEntity implements
     public FrogportBlockEntity(BlockPos pos,BlockState state){super(AllBlockEntityTypes.PACKAGE_FROGPORT,pos,state);}
     public boolean isAnimationInProgress(){return animating;}
     public int getAnimationTicks(){return animationTicks;}
-    public float animationProgress(float partial){return animating?Mth.clamp((animationTicks-1+partial)/CYCLE,0,1):0;}
-    public float anticipationProgress(float partial){return anticipationTicks<=0?0:Mth.clamp((9-anticipationTicks+partial)/10,0,1);}
+    public float animationProgress(float partial){return animating?Math.clamp((animationTicks-1+partial)/CYCLE,0,1):0;}
+    public float anticipationProgress(float partial){return anticipationTicks<=0?0:Math.clamp((9-anticipationTicks+partial)/10,0,1);}
     public float manualOpenProgress(float partial){return Mth.lerp(partial,previousOpen,manualOpen);}
     public void startOpen(){if(openCount++==0&&level!=null&&!level.isClientSide())level.playSound(null,worldPosition,AllSoundEvents.FROGPORT_OPEN,SoundSource.BLOCKS,.5f,1);notifyUpdate();}
     public void stopOpen(){if(openCount==0)return;if(--openCount==0&&level!=null&&!level.isClientSide())level.playSound(null,worldPosition,AllSoundEvents.FROGPORT_CLOSE,SoundSource.BLOCKS,1,1.25f);notifyUpdate();}
@@ -64,7 +64,7 @@ public final class FrogportBlockEntity extends PackagePortBlockEntity implements
             if (!createTick.shouldTick()) return;
 
         
-        previousOpen=manualOpen;manualOpen=Mth.clamp(manualOpen+(openCount>0?.35f:-.35f),0,1);
+        previousOpen=manualOpen;manualOpen=Math.clamp(manualOpen+(openCount>0?.35f:-.35f),0,1);
         if(anticipationTicks>0)anticipationTicks--;
         if(level.isClientSide()){
             if(isVirtual())refreshTarget();

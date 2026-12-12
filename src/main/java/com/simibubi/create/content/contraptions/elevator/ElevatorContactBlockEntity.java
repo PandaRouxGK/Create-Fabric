@@ -50,7 +50,7 @@ if(level.isClientSide())return;var actual=ElevatorContactBlock.getColumnCoords(l
         else if(pendingTarget!=null){out.putInt("ColumnTarget",pendingTarget);out.putBoolean("ColumnActive",pendingActive);if(pendingOwner!=null)out.store("ColumnOwner",UUIDUtil.CODEC,pendingOwner);if(pendingController!=null)out.store("ColumnController",BlockPos.CODEC,pendingController);}
     }
     @Override protected void read(ValueInput in, boolean clientPacket){super.read(in, clientPacket);shortName=in.getStringOr("ShortName","");longName=in.getStringOr("LongName","");lastReportedCurrentFloor=in.getStringOr("LastReportedCurrentFloor","");activateBlock=in.getBooleanOr("Activate",false);pendingTarget=in.getInt("ColumnTarget").orElse(null);pendingActive=in.getBooleanOr("ColumnActive",false);pendingOwner=in.read("ColumnOwner",UUIDUtil.CODEC).orElse(null);pendingController=in.read("ColumnController",BlockPos.CODEC).orElse(null);initialized=false;}
-    @Override public CompoundTag getUpdateTag(HolderLookup.Provider registries){return super.getUpdateTag(registries);}
+    @Override public CompoundTag getUpdateTag(HolderGetter.Provider registries){return super.getUpdateTag(registries);}
     @Override public ClientboundBlockEntityDataPacket getUpdatePacket(){return ClientboundBlockEntityDataPacket.create(this);}
     @Override protected void addNativeBehaviours(java.util.List<com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour> behaviours) {
         super.addNativeBehaviours(behaviours);

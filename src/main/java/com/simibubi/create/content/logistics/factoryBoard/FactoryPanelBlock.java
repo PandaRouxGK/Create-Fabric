@@ -1,5 +1,6 @@
 package com.simibubi.create.content.logistics.factoryBoard;
 
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import com.mojang.serialization.Codec;
 import com.simibubi.create.*;
 import com.simibubi.create.content.logistics.packagerLink.*;
@@ -38,7 +39,7 @@ public final class FactoryPanelBlock extends BaseEntityBlock implements SimpleWa
     }
     public enum PanelState { PASSIVE,ACTIVE }
     public enum PanelType { NETWORK,PACKAGER }
-    public FactoryPanelBlock(Properties properties) { super(properties.strength(3,6).sound(SoundType.COPPER).noOcclusion().forceSolidOn().isRedstoneConductor((s,l,p)->false));registerDefaultState(defaultBlockState().setValue(FACE,AttachFace.FLOOR).setValue(FACING,Direction.NORTH).setValue(POWERED,false).setValue(WATERLOGGED,false)); }
+    public FactoryPanelBlock(Properties properties) { super(properties.strength(3,6).sound(BlockSoundSets.COPPER).noOcclusion().forceSolidOn().isRedstoneConductor((s,l,p)->false));registerDefaultState(defaultBlockState().setValue(FACE,AttachFace.FLOOR).setValue(FACING,Direction.NORTH).setValue(POWERED,false).setValue(WATERLOGGED,false)); }
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> builder) { builder.add(FACE,FACING,POWERED,WATERLOGGED); }
     public static Direction connectedDirection(BlockState state) { return switch(state.getValue(FACE)){case FLOOR->Direction.UP;case CEILING->Direction.DOWN;case WALL->state.getValue(FACING);}; }
     public static float getXRot(BlockState state) { return switch(state.getValue(FACE)){case FLOOR->-Mth.PI/2;case CEILING->Mth.PI/2;case WALL->0;}; }
@@ -47,7 +48,7 @@ public final class FactoryPanelBlock extends BaseEntityBlock implements SimpleWa
     @Override public BlockState getStateForPlacement(BlockPlaceContext context) { var level=context.getLevel();for(var direction:context.getNearestLookingDirections()){var state=defaultBlockState().setValue(FACE,direction==Direction.DOWN?AttachFace.FLOOR:direction==Direction.UP?AttachFace.CEILING:AttachFace.WALL).setValue(FACING,direction.getAxis().isHorizontal()?direction.getOpposite():context.getHorizontalDirection());if(direction==Direction.DOWN)state=state.setValue(FACING,state.getValue(FACING).getOpposite());if(canSurvive(state,level,context.getClickedPos()))return state.setValue(WATERLOGGED,level.getFluidState(context.getClickedPos()).is(Fluids.WATER));}return null; }
     @Override public boolean canSurvive(BlockState state,LevelReader level,BlockPos pos) { var support=pos.relative(connectedDirection(state).getOpposite());return !LoadedLevelAccess.blockState(level,support).getCollisionShape(level,support).isEmpty(); }
     @Override protected BlockState updateShape(BlockState state,LevelReader level,ScheduledTickAccess ticks,BlockPos pos,Direction side,BlockPos neighbor,BlockState neighborState,RandomSource random) { if(state.getValue(WATERLOGGED))ticks.scheduleTick(pos,Fluids.WATER,Fluids.WATER.getTickDelay(level));if(side==connectedDirection(state).getOpposite()&&!canSurvive(state,level,pos))return Blocks.AIR.defaultBlockState();return state; }
-    @Override public FluidState getFluidState(BlockState state) { return state.getValue(WATERLOGGED)?Fluids.WATER.getSource(false):super.getFluidState(state); }
+    @Override public FluidState getFluidState(BlockState state) { return state.getValue(WATERLOGGED)?Fluids.WATER.getSource():super.getFluidState(state); }
     @Override protected RenderShape getRenderShape(BlockState state) { return RenderShape.MODEL; }
     @Override public BlockEntity newBlockEntity(BlockPos pos,BlockState state) { return new FactoryPanelBlockEntity(pos,state); }
     @Override public <T extends BlockEntity>BlockEntityTicker<T> getTicker(Level level,BlockState state,BlockEntityType<T> type) { return createTickerHelper(type,AllBlockEntityTypes.FACTORY_PANEL,FactoryPanelBlockEntity::tick); }

@@ -17,7 +17,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -35,7 +35,7 @@ public class MechanicalPistonBlock extends DirectionalAxisKineticBlock {
     public final boolean isSticky;
     public static MechanicalPistonBlock normal(Properties p){return new MechanicalPistonBlock(p,false);}
     public static MechanicalPistonBlock sticky(Properties p){return new MechanicalPistonBlock(p,true);}
-    public MechanicalPistonBlock(Properties p,boolean sticky){super(p.strength(1.5f,6).sound(SoundType.STONE).noOcclusion());isSticky=sticky;registerDefaultState(defaultBlockState().setValue(FACING,Direction.NORTH).setValue(AXIS_ALONG_FIRST_COORDINATE,false).setValue(STATE,PistonState.RETRACTED));}
+    public MechanicalPistonBlock(Properties p,boolean sticky){super(p.strength(1.5f,6).sound(BlockSoundSets.STONE).noOcclusion());isSticky=sticky;registerDefaultState(defaultBlockState().setValue(FACING,Direction.NORTH).setValue(AXIS_ALONG_FIRST_COORDINATE,false).setValue(STATE,PistonState.RETRACTED));}
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> builder){super.createBlockStateDefinition(builder.add(STATE));}
     @Override protected InteractionResult useItemOn(ItemStack stack,BlockState state,Level level,BlockPos pos,Player player,InteractionHand hand,BlockHitResult hit){
         if(!player.mayBuild()||player.isSpectator()||player.isShiftKeyDown()||!level.mayInteract(player,pos))return InteractionResult.TRY_WITH_EMPTY_HAND;

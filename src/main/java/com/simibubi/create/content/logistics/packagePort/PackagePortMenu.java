@@ -39,7 +39,7 @@ public final class PackagePortMenu extends AbstractContainerMenu {
             var actual=LoadedLevelAccess.blockEntity(inventory.player.level(),opening.pos);
             if(!(actual instanceof PackagePortBlockEntity port)||port.getBlockState()!=opening.block)throw new IllegalArgumentException("Actual package-port menu owner changed");owner=port;
         }
-        for(int i=0;i<18;i++)addSlot(new Slot(owner.inventory,i,27+i%9*18,9+i/9*18){@Override public boolean mayPlace(ItemStack item){return PackageItem.isPackage(item);}@Override public int getMaxStackSize(){return 1;}});
+        for(int i=0;i<18;i++)addSlot(new Slot(owner.inventory,i,27+i%9*18,9+i/9*18,Slot.Section.CONTAINER){@Override public boolean mayPlace(ItemStack item){return PackageItem.isPackage(item);}@Override public int getMaxStackSize(){return 1;}});
         addStandardInventorySlots(inventory,38,108);if(!inventory.player.level().isClientSide())owner.startOpen();
     }
     public static void open(Player player,PackagePortBlockEntity owner){if(player instanceof ServerPlayer server)server.openMenu(new ExtendedMenuProvider<Opening>(){

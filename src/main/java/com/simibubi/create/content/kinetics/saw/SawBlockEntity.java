@@ -1,5 +1,6 @@
 package com.simibubi.create.content.kinetics.saw;
 
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import com.simibubi.create.*;
 import com.simibubi.create.foundation.advancement.AllAdvancements;
 import com.simibubi.create.content.kinetics.base.*;
@@ -88,7 +89,7 @@ public final class SawBlockEntity extends BlockBreakingKineticBlockEntity {
             double x=(level.getRandom().nextDouble()-.5)*.25,y=.25+(level.getRandom().nextDouble()-.5)*.25;
             level.addParticle(particle,at.x,at.y,at.z,x,y,y);
         }
-        boolean wood=exemplar.getItem() instanceof BlockItem block&&block.getBlock().defaultBlockState().getSoundType()==SoundType.WOOD;
+        boolean wood=exemplar.getItem() instanceof BlockItem block&&block.getBlock().defaultBlockState().getSounds().filter(key->key.equals(BlockSoundSets.WOOD)).isPresent();
         level.playLocalSound(worldPosition,wood?AllSoundEvents.SAW_ACTIVATE_WOOD:AllSoundEvents.SAW_ACTIVATE_STONE,net.minecraft.sounds.SoundSource.BLOCKS,3,1,true);
     }
     private void applyRecipe() {

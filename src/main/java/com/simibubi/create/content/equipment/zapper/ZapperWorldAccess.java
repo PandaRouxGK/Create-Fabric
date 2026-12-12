@@ -13,7 +13,7 @@ import net.minecraft.world.level.block.state.BlockState;
 public final class ZapperWorldAccess {
     public static boolean loaded(LevelAccessor world,BlockPos pos){return world instanceof Level level?LoadedLevelAccess.isLoaded(level,pos)&&level.isInValidBounds(pos)&&level.getWorldBorder().isWithinBounds(pos):world.hasChunkAt(pos);}
     public static BlockState read(LevelAccessor world,BlockPos pos){return loaded(world,pos)?world.getBlockState(pos):Blocks.BARRIER.defaultBlockState();}
-    public static boolean canEdit(Level level,Player player,BlockPos pos){return !level.isClientSide()&&!level.isDebug()&&loaded(level,pos)&&(player==null||!player.isSpectator()&&player.mayBuild()&&level.mayInteract(player,pos));}
+    public static boolean canEdit(Level level,Player player,BlockPos pos){return !level.isClientSide()&&!(level.getServer()!=null&&level.getServer().getWorldData().isDebugWorld())&&loaded(level,pos)&&(player==null||!player.isSpectator()&&player.mayBuild()&&level.mayInteract(player,pos));}
     private record Change(BlockPos pos,BlockState before,net.minecraft.world.level.block.entity.BlockEntity entity,BlockState after){}
     private static boolean neighbourhoodLoaded(Level level,Player player,BlockPos pos){
         if(!canEdit(level,player,pos))return false;

@@ -1,5 +1,6 @@
 package com.simibubi.create.content.logistics.redstoneRequester;
 
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import com.simibubi.create.*;
 import com.simibubi.create.foundation.utility.LoadedLevelAccess;
 import net.minecraft.core.*;
@@ -19,7 +20,7 @@ import net.minecraft.world.phys.BlockHitResult;
 public final class RedstoneRequesterBlock extends BaseEntityBlock {
     public static final BooleanProperty POWERED=BlockStateProperties.POWERED;
     public static final EnumProperty<Direction.Axis> AXIS=BlockStateProperties.HORIZONTAL_AXIS;
-    public RedstoneRequesterBlock(Properties properties) { super(properties.strength(1.5f,6).sound(SoundType.NETHERITE_BLOCK).requiresCorrectToolForDrops().isRedstoneConductor((s,l,p)->false));registerDefaultState(defaultBlockState().setValue(POWERED,false).setValue(AXIS,Direction.Axis.X)); }
+    public RedstoneRequesterBlock(Properties properties) { super(properties.strength(1.5f,6).sound(BlockSoundSets.NETHERITE_BLOCK).requiresCorrectToolForDrops().isRedstoneConductor((s,l,p)->false));registerDefaultState(defaultBlockState().setValue(POWERED,false).setValue(AXIS,Direction.Axis.X)); }
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> builder) { builder.add(POWERED,AXIS); }
     @Override public BlockState getStateForPlacement(BlockPlaceContext context) { return defaultBlockState().setValue(AXIS,context.getHorizontalDirection().getAxis()).setValue(POWERED,LoadedLevelAccess.getBestNeighborSignal(context.getLevel(),context.getClickedPos())>0); }
     @Override public BlockEntity newBlockEntity(BlockPos pos,BlockState state) { return new RedstoneRequesterBlockEntity(pos,state); }

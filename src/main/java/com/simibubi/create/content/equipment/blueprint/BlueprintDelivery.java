@@ -98,7 +98,7 @@ public final class BlueprintDelivery extends SavedData {
     var target=receipt.dimension==null?level:level.getServer().getLevel(receipt.dimension);if(target==null)return;
     var problems=new ProblemReporter.Collector();var entity=EntityType.loadEntityRecursive(TagValueInput.create(problems,target.registryAccess(),receipt.serialized),target,EntitySpawnReason.LOAD,loaded->loaded);
     if(!current())return;
-    if(!problems.isEmpty()||!(entity instanceof ItemEntity||entity instanceof PackageEntity)||!entity.getUUID().equals(id))throw new IllegalStateException("Native blueprint delivery entity decoding failed: "+problems.getReport());
+    if(problems.hasAnyProblems()||!(entity instanceof ItemEntity||entity instanceof PackageEntity)||!entity.getUUID().equals(id))throw new IllegalStateException("Native blueprint delivery entity decoding failed: "+problems.getReport());
     receipt.pending=entity;receipt.serialized=null;setDirty();
    }
    if(receipt.pending!=null){admit(level,receipt);return;}

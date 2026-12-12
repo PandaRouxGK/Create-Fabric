@@ -30,7 +30,7 @@ public final class ItemHatchBlock extends HorizontalDirectionalBlock implements 
  @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> b){b.add(FACING,OPEN,WATERLOGGED);}
  @Override public BlockState getStateForPlacement(BlockPlaceContext c){return c.getClickedFace().getAxis().isVertical()?null:defaultBlockState().setValue(FACING,c.getClickedFace().getOpposite()).setValue(WATERLOGGED,c.getLevel().getFluidState(c.getClickedPos()).is(net.minecraft.tags.FluidTags.WATER));}
  @Override public BlockEntity newBlockEntity(BlockPos pos,BlockState state){return new ItemHatchBlockEntity(pos,state);}
- @Override protected FluidState getFluidState(BlockState state){return state.getValue(WATERLOGGED)?Fluids.WATER.getSource(false):super.getFluidState(state);}
+ @Override protected FluidState getFluidState(BlockState state){return state.getValue(WATERLOGGED)?Fluids.WATER.getSource():super.getFluidState(state);}
  @Override protected BlockState updateShape(BlockState state,LevelReader level,ScheduledTickAccess ticks,BlockPos pos,Direction side,BlockPos otherPos,BlockState other,RandomSource random){if(state.getValue(WATERLOGGED))ticks.scheduleTick(pos,Fluids.WATER,Fluids.WATER.getTickDelay(level));return state;}
  @Override protected InteractionResult useItemOn(ItemStack stack,BlockState state,Level level,BlockPos pos,Player player,InteractionHand hand,BlockHitResult hit){return deposit(stack,state,level,pos,player);}
  public InteractionResult deposit(ItemStack stack,BlockState state,Level level,BlockPos pos,Player player){

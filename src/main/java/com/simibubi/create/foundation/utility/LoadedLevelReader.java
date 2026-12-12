@@ -35,8 +35,7 @@ public record LoadedLevelReader(Level level) implements LevelReader {
         return chunk == null ? getMinY() : chunk.getHeight(type, x & 15, z & 15) + 1;
     }
     @Override public int getSkyDarken() { return level.getSkyDarken(); }
-    @Override public BiomeManager getBiomeManager() { return level.getBiomeManager().withDifferentSource(this); }
-    @Override public Holder<Biome> getUncachedNoiseBiome(int x, int y, int z) { var chunk = level.getChunkSource().getChunkNow(x >> 2, z >> 2); return chunk == null ? registryAccess().lookupOrThrow(Registries.BIOME).getOrThrow(Biomes.PLAINS) : chunk.getNoiseBiome(x, y, z); }
+    @Override public Holder<Biome> getUncachedBiome(int x, int y, int z) { var chunk = level.getChunkSource().getChunkNow(x >> 2, z >> 2); return chunk == null ? registryAccess().lookupOrThrow(Registries.BIOME).getOrThrow(Biomes.PLAINS) : chunk.getBiome(x, y, z); }
     @Override public boolean isClientSide() { return level.isClientSide(); }
     @Override public int getSeaLevel() { return level.getSeaLevel(); }
     @Override public DimensionType dimensionType() { return level.dimensionType(); }

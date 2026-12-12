@@ -1,5 +1,7 @@
 package com.simibubi.create.infrastructure.config;
 
+import net.minecraft.server.permissions.Permissions;
+import net.minecraft.server.permissions.PermissionCheck;
 import com.google.gson.JsonObject;
 import java.nio.file.Path;
 import java.util.*;
@@ -57,7 +59,7 @@ public final class AllConfigs {
   ServerLifecycleEvents.END_DATA_PACK_RELOAD.register((server,resources,success)->{if(success){reload(ConfigScope.COMMON);reload(ConfigScope.SERVER);}});
   ServerLifecycleEvents.SERVER_STOPPING.register(AllConfigs::drain);
   ServerLifecycleEvents.SERVER_STOPPED.register(server->{if(activeServer!=server)return;PENDING.removeIf(pending->pending.owner==server);activeServer=null;store(ConfigScope.SERVER).clearRemote();store(ConfigScope.SERVER).reload(defaultServerFile(),NativeConfigAliases.server(configDirectory(),store(ConfigScope.SERVER)),false,defaultLegacyServerFile());serverDefaults=store(ConfigScope.SERVER).serverDocument();});
-  CommandRegistrationCallback.EVENT.register((dispatcher,registries,environment)->dispatcher.register(Commands.literal("create").then(Commands.literal("config").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).then(Commands.literal("reload").executes(context->{reload(ConfigScope.COMMON);reload(ConfigScope.SERVER);context.getSource().sendSuccess(()->Component.literal("Reloaded Create server and common settings"),true);return 1;})))));
+  CommandRegistrationCallback.EVENT.register((dispatcher,registries,environment)->dispatcher.register(Commands.literal("create").then(Commands.literal("config").requires(Commands.hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_GAMEMASTER))).then(Commands.literal("reload").executes(context->{reload(ConfigScope.COMMON);reload(ConfigScope.SERVER);context.getSource().sendSuccess(()->Component.literal("Reloaded Create server and common settings"),true);return 1;})))));
  }
  /** Reloads the one actual CLIENT scope, preserving old overlay aliases and unknown JSON keys. */
  public static void reloadClient(Path file){var store=store(ConfigScope.CLIENT);store.reload(Objects.requireNonNull(file),NativeConfigAliases.client(NativeConfigFiles.read(file),store),true);}

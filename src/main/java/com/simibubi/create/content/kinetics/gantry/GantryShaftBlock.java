@@ -1,5 +1,6 @@
 package com.simibubi.create.content.kinetics.gantry;
 
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import com.simibubi.create.AllBlockEntityTypes;
 import com.simibubi.create.content.kinetics.KineticNetworks;
 import com.simibubi.create.content.kinetics.base.DirectionalKineticBlock;
@@ -27,7 +28,7 @@ public class GantryShaftBlock extends DirectionalKineticBlock {
     public enum Part implements StringRepresentable{START,MIDDLE,END,SINGLE;@Override public String getSerializedName(){return name().toLowerCase(Locale.ROOT);}}
     public static final EnumProperty<Part> PART=EnumProperty.create("part",Part.class);
     public static final BooleanProperty POWERED=BlockStateProperties.POWERED;
-    public GantryShaftBlock(Properties p){super(p.strength(1.5f,6).sound(SoundType.STONE).forceSolidOn());registerDefaultState(defaultBlockState().setValue(FACING,Direction.UP).setValue(PART,Part.SINGLE).setValue(POWERED,false));}
+    public GantryShaftBlock(Properties p){super(p.strength(1.5f,6).sound(BlockSoundSets.STONE).forceSolidOn());registerDefaultState(defaultBlockState().setValue(FACING,Direction.UP).setValue(PART,Part.SINGLE).setValue(POWERED,false));}
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> builder){super.createBlockStateDefinition(builder.add(PART,POWERED));}
     @Override protected VoxelShape getShape(BlockState state,BlockGetter level,BlockPos pos,CollisionContext context){return switch(state.getValue(FACING).getAxis()){case X->box(0,4,4,16,12,12);case Y->box(4,0,4,12,16,12);case Z->box(4,4,0,12,12,16);};}
     @Override protected RenderShape getRenderShape(BlockState state){return RenderShape.INVISIBLE;}

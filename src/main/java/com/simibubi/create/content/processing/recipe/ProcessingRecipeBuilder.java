@@ -44,7 +44,7 @@ public class ProcessingRecipeBuilder {
     public ProcessingRecipeBuilder require(DatagenMod mod, String item) { return require(mod.asResource(item)); }
     public ProcessingRecipeBuilder require(FluidIngredient fluid) { fluids.add(lookup -> RecipeData.encode(FluidIngredient.CODEC, fluid, lookup)); return this; }
     public ProcessingRecipeBuilder require(Fluid fluid, long droplets) {
-        if (fluid instanceof FlowingFluid flowing) fluid = flowing.getSource();
+        if (fluid instanceof FlowingFluid flowing) fluid = flowing.getSource().getType();
         return require(new FluidIngredient(new FluidIngredient.ExactSelector(fluid), positiveFluid(droplets)));
     }
     public ProcessingRecipeBuilder require(TagKey<Fluid> tag, long droplets) { return require(new FluidIngredient(new FluidIngredient.TagSelector(tag), positiveFluid(droplets))); }
@@ -71,7 +71,7 @@ public class ProcessingRecipeBuilder {
         outputs.add(lookup -> { var result = RecipeData.object("id", item.toString()); result.addProperty("count", count); result.addProperty("chance", chance); return result; }); return this;
     }
     public ProcessingRecipeBuilder output(Fluid fluid, long droplets) {
-        if (fluid instanceof FlowingFluid flowing) fluid = flowing.getSource();
+        if (fluid instanceof FlowingFluid flowing) fluid = flowing.getSource().getType();
         return output(new FluidOutput(fluid, positiveFluid(droplets), net.minecraft.core.component.DataComponentPatch.EMPTY));
     }
     public ProcessingRecipeBuilder output(FluidStack fluid) { return output(new FluidOutput(fluid.variant().getFluid(), positiveFluid(fluid.getAmount()), fluid.variant().getComponentsPatch())); }

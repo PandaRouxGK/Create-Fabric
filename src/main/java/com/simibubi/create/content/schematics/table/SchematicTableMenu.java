@@ -31,8 +31,8 @@ public final class SchematicTableMenu extends AbstractContainerMenu {
         if(inventory.player.level().isClientSide()){
             owner=new SchematicTableBlockEntity(opening.pos,AllBlocks.SCHEMATIC_TABLE.defaultBlockState());owner.setLevel(inventory.player.level());owner.loadWithComponents(TagValueInput.create(ProblemReporter.DISCARDING,inventory.player.registryAccess(),opening.state));
         }else{var actual=com.simibubi.create.content.schematics.SchematicWorldAccess.blockEntity(inventory.player.level(),opening.pos);if(!(actual instanceof SchematicTableBlockEntity table))throw new IllegalArgumentException("Actual schematic table owner changed");owner=table;}
-        addSlot(new Slot(owner.inventory,0,21,59){@Override public boolean mayPlace(ItemStack item){return owner.inventory.canPlaceItem(0,item);}@Override public int getMaxStackSize(){return 1;}});
-        addSlot(new Slot(owner.inventory,1,166,59){@Override public boolean mayPlace(ItemStack item){return false;}@Override public int getMaxStackSize(){return 1;}});
+        addSlot(new Slot(owner.inventory,0,21,59,Slot.Section.INPUT){@Override public boolean mayPlace(ItemStack item){return owner.inventory.canPlaceItem(0,item);}@Override public int getMaxStackSize(){return 1;}});
+        addSlot(new Slot(owner.inventory,1,166,59,Slot.Section.RESULT){@Override public boolean mayPlace(ItemStack item){return false;}@Override public int getMaxStackSize(){return 1;}});
         addStandardInventorySlots(inventory,28,127);
         addDataSlot(new DataSlot(){@Override public int get(){return owner.isUploading?1:0;}@Override public void set(int value){owner.isUploading=value!=0;}});
         addDataSlot(new DataSlot(){@Override public int get(){return (int)(owner.uploadingProgress*10000);}@Override public void set(int value){owner.uploadingProgress=Math.clamp(value/10000f,0,1);}});

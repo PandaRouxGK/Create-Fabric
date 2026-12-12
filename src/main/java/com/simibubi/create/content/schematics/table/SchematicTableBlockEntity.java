@@ -74,7 +74,7 @@ public final class SchematicTableBlockEntity extends com.simibubi.create.foundat
     
         super.read(input, clientPacket);
     }
-    @Override public CompoundTag getUpdateTag(HolderLookup.Provider registries){var tag=super.getUpdateTag(registries);tag.remove("UploadReceipt");return tag;}
+    @Override public CompoundTag getUpdateTag(HolderGetter.Provider registries){var tag=super.getUpdateTag(registries);tag.remove("UploadReceipt");return tag;}
     @Override public ClientboundBlockEntityDataPacket getUpdatePacket(){return ClientboundBlockEntityDataPacket.create(this);}
     @Override public void preRemoveSideEffects(BlockPos pos,BlockState state){
         if(level!=null&&!level.isClientSide()){

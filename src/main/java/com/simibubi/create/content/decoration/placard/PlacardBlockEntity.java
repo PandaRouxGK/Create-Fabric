@@ -41,6 +41,6 @@ public final class PlacardBlockEntity extends com.simibubi.create.foundation.blo
         var normal=Vec3.ZERO.relative(PlacardBlock.connectedDirection(getBlockState()),1);var plane=new Vec3(1-Math.abs(normal.x),1-Math.abs(normal.y),1-Math.abs(normal.z));var center=Vec3.atCenterOf(worldPosition);var random=level.getRandom();
         for(int i=0;i<10;i++){var point=new Vec3(random.nextDouble()-.5,random.nextDouble()-.5,random.nextDouble()-.5).multiply(plane).normalize().scale(.45).add(normal.scale(-.45)).add(center);level.addParticle(new DustParticleOptions(0xFF3300,1),point.x,point.y,point.z,0,0,0);}
     }
-    @Override public CompoundTag getUpdateTag(HolderLookup.Provider registries){return super.getUpdateTag(registries);}
+    @Override public CompoundTag getUpdateTag(HolderGetter.Provider registries){return super.getUpdateTag(registries);}
     @Override public ClientboundBlockEntityDataPacket getUpdatePacket(){return ClientboundBlockEntityDataPacket.create(this);}
 }

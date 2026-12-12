@@ -1,5 +1,6 @@
 package com.simibubi.create.content.decoration.encasing;
 
+import com.simibubi.create.foundation.utility.BlockSoundCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -29,8 +30,8 @@ public interface EncasableBlock {
     }
 
     default void playEncaseSound(Level level, BlockPos pos) {
-        var sound = level.getBlockState(pos).getSoundType();
-        level.playSound(null, pos, sound.getPlaceSound(), SoundSource.BLOCKS,
-                (sound.getVolume() + 1) / 2, sound.getPitch() * .8f);
+        var sound = BlockSoundCompat.of(level.getBlockState(pos), level);
+        level.playSound(null, pos, BlockSoundCompat.placeSound(sound), SoundSource.BLOCKS,
+                (sound.volume() + 1) / 2, sound.pitch() * .8f);
     }
 }

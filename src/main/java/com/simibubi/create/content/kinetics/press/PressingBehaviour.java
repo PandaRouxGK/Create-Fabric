@@ -75,7 +75,7 @@ public class PressingBehaviour extends BeltProcessingBehaviour {
     public float getRenderedHeadOffset(float partialTicks){
         if(!running)return 0;
         int ticks=Math.abs(runningTicks);float interpolated=Mth.lerp(partialTicks,prevRunningTicks,ticks);
-        return ticks<CYCLE*2/3?(float)Math.clamp(Math.pow(interpolated/CYCLE*2,3),0,1):Mth.clamp((CYCLE-interpolated)/CYCLE*3,0,1);
+        return ticks<CYCLE*2/3?(float)Math.clamp(Math.pow(interpolated/CYCLE*2,3),0,1):Math.clamp((CYCLE-interpolated)/CYCLE*3,0,1);
     }
     private void publish(){if(!blockEntity.isVirtual()){blockEntity.setChanged();blockEntity.sendData();}}
     public void start(Mode mode){
@@ -141,7 +141,7 @@ public class PressingBehaviour extends BeltProcessingBehaviour {
             if(specifics.tryProcessInWorld(item,false))blockEntity.sendData();if(!specifics.canProcessInBulk())break;
         }
     }
-    public int getRunningTickSpeed(){float speed=specifics.getKineticSpeed();return speed==0?0:(int)Mth.lerp(Mth.clamp(Math.abs(speed)/512f,0,1),1,60);}
+    public int getRunningTickSpeed(){float speed=specifics.getKineticSpeed();return speed==0?0:(int)Mth.lerp(Math.clamp(Math.abs(speed)/512f,0,1),1,60);}
     protected void spawnParticles(){
         if(getWorld()==null||!getWorld().isClientSide()||!isCurrentOwner())return;
         var center=Vec3.atCenterOf(getPos().below(mode==Mode.WORLD?1:2));

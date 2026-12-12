@@ -1,5 +1,6 @@
 package com.simibubi.create.content.contraptions.gantry;
 
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import com.simibubi.create.AllBlockEntityTypes;
 import com.simibubi.create.content.kinetics.base.DirectionalAxisKineticBlock;
 import com.simibubi.create.content.kinetics.gantry.GantryShaftBlock;
@@ -18,7 +19,7 @@ import net.minecraft.world.level.redstone.Orientation;
 import net.minecraft.world.phys.BlockHitResult;
 
 public class GantryCarriageBlock extends DirectionalAxisKineticBlock {
-    public GantryCarriageBlock(Properties p){super(p.strength(1.5f,6).sound(SoundType.STONE).noOcclusion());registerDefaultState(defaultBlockState().setValue(FACING,Direction.UP).setValue(AXIS_ALONG_FIRST_COORDINATE,false));}
+    public GantryCarriageBlock(Properties p){super(p.strength(1.5f,6).sound(BlockSoundSets.STONE).noOcclusion());registerDefaultState(defaultBlockState().setValue(FACING,Direction.UP).setValue(AXIS_ALONG_FIRST_COORDINATE,false));}
     @Override protected Direction getFacingForPlacement(BlockPlaceContext context){return context.getClickedFace();}
     @Override public BlockState getStateForPlacement(BlockPlaceContext context){var state=super.getStateForPlacement(context);return cycleAxisIfNecessary(state,LoadedLevelAccess.blockState(context.getLevel(),context.getClickedPos().relative(state.getValue(FACING).getOpposite())));}
     public static Direction.Axis getValidGantryShaftAxis(BlockState state){var carriage=(GantryCarriageBlock)state.getBlock();for(var axis:Direction.Axis.values())if(axis!=carriage.getRotationAxis(state)&&axis!=state.getValue(FACING).getAxis())return axis;throw new IllegalArgumentException("Carriage has no perpendicular rack axis");}

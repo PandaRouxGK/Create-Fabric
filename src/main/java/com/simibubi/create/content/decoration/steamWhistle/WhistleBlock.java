@@ -1,5 +1,6 @@
 package com.simibubi.create.content.decoration.steamWhistle;
 
+import com.simibubi.create.foundation.utility.BlockSoundCompat;
 import com.simibubi.create.*;
 import com.simibubi.create.content.fluids.tank.*;
 import com.simibubi.create.foundation.utility.LoadedLevelAccess;
@@ -53,8 +54,8 @@ public final class WhistleBlock extends BaseEntityBlock {
             }else{
                 if(!state.canBeReplaced())return;level.setBlock(next,AllBlocks.STEAM_WHISTLE_EXTENSION.defaultBlockState().setValue(SIZE,size),3);
             }
-            var sound=base.getSoundType();float volume=(sound.getVolume()+1)/2,pitch=(float)Math.pow(2,-semitones/12.0);
-            level.playSound(null,next,SoundEvents.NOTE_BLOCK_XYLOPHONE.value(),SoundSource.BLOCKS,volume/4,pitch);level.playSound(null,next,sound.getHitSound(),SoundSource.BLOCKS,volume,pitch);return;
+            var sound=BlockSoundCompat.of(base, level);float volume=(sound.volume()+1)/2,pitch=(float)Math.pow(2,-semitones/12.0);
+            level.playSound(null,next,SoundEvents.NOTE_BLOCK_XYLOPHONE.value(),SoundSource.BLOCKS,volume/4,pitch);level.playSound(null,next,BlockSoundCompat.hitSound(sound),SoundSource.BLOCKS,volume,pitch);return;
         }
     }
     public static void queuePitchUpdate(LevelAccessor level,BlockPos pos){if(pos==null||level.isClientSide())return;var state=LoadedLevelAccess.blockState(level,pos);if(state.getBlock() instanceof WhistleBlock whistle&&!level.getBlockTicks().hasScheduledTick(pos,whistle))level.scheduleTick(pos,whistle,1);}

@@ -18,7 +18,7 @@ public final class CreativeCrateBlockEntity extends CrateBlockEntity implements 
     public CreativeCrateBlockEntity(BlockPos pos,BlockState state){super(AllBlockEntityTypes.CREATIVE_CRATE,pos,state);}
     @Override public void clearContent(){filtering.setFilter(ItemStack.EMPTY);}
     @Override public ClientboundBlockEntityDataPacket getUpdatePacket(){return ClientboundBlockEntityDataPacket.create(this);}
-    @Override public CompoundTag getUpdateTag(HolderLookup.Provider registries){return super.getUpdateTag(registries);}
+    @Override public CompoundTag getUpdateTag(HolderGetter.Provider registries){return super.getUpdateTag(registries);}
     @Override protected void addNativeBehaviours(java.util.List<com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour> behaviours) {
         super.addNativeBehaviours(behaviours);
         if (filtering != null) behaviours.add(filtering);

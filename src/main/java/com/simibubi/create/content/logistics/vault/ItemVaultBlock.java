@@ -1,5 +1,6 @@
 package com.simibubi.create.content.logistics.vault;
 
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import com.simibubi.create.AllBlockEntityTypes;
 import com.simibubi.create.api.connectivity.ConnectivityHandler;
 import com.simibubi.create.foundation.utility.LoadedLevelAccess;
@@ -16,7 +17,7 @@ import net.minecraft.world.level.redstone.Orientation;
 public final class ItemVaultBlock extends BaseEntityBlock {
     public static final EnumProperty<Direction.Axis> HORIZONTAL_AXIS=BlockStateProperties.HORIZONTAL_AXIS;
     public static final BooleanProperty LARGE=BooleanProperty.create("large");
-    public ItemVaultBlock(Properties properties){super(properties.strength(3,1200).requiresCorrectToolForDrops().sound(SoundType.NETHERITE_BLOCK).mapColor(net.minecraft.world.level.material.MapColor.TERRACOTTA_BLUE));registerDefaultState(defaultBlockState().setValue(HORIZONTAL_AXIS,Direction.Axis.Z).setValue(LARGE,false));}
+    public ItemVaultBlock(Properties properties){super(properties.strength(3,1200).requiresCorrectToolForDrops().sound(BlockSoundSets.NETHERITE_BLOCK).mapColor(net.minecraft.world.level.material.MapColor.TERRACOTTA_BLUE));registerDefaultState(defaultBlockState().setValue(HORIZONTAL_AXIS,Direction.Axis.Z).setValue(LARGE,false));}
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> builder){builder.add(HORIZONTAL_AXIS,LARGE);}
     @Override protected RenderShape getRenderShape(BlockState state){return RenderShape.MODEL;}
     @Override public BlockEntity newBlockEntity(BlockPos pos,BlockState state){return new ItemVaultBlockEntity(pos,state);}

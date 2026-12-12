@@ -40,7 +40,7 @@ public class RollerMovementBehaviour extends BlockBreakingMovementBehaviour {
     }
     @Override public boolean disableBlockEntityRendering() { return true; }
     @Override public net.minecraft.world.phys.Vec3 getActiveAreaOffset(MovementContext context) { return context.state.getValue(RollerBlock.FACING).getUnitVec3().scale(.45).subtract(0, 2, 0); }
-    @Override protected float getBlockBreakingSpeed(MovementContext context) { return Mth.clamp(super.getBlockBreakingSpeed(context) * 1.5f, 1 / 128f, 16); }
+    @Override protected float getBlockBreakingSpeed(MovementContext context) { return Math.clamp(super.getBlockBreakingSpeed(context) * 1.5f, 1 / 128f, 16); }
     @Override public boolean canBreak(Level level, BlockPos pos, BlockState state) {
         if (!LoadedLevelAccess.isLoaded(level, pos)) return false;
         for (var side : Direction.values()) if (!LoadedLevelAccess.isLoaded(level, pos.relative(side)) || LoadedLevelAccess.blockState(level, pos.relative(side)).is(BlockTags.PORTALS)) return false;

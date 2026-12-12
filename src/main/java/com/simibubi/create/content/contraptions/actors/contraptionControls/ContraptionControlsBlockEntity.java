@@ -72,7 +72,7 @@ public class ContraptionControlsBlockEntity extends com.simibubi.create.foundati
         if (hasButtonSequence && level != null && level.isClientSide() && sequence != lastSeenSequence) pressButton();
         buttonSequence = lastSeenSequence = sequence; hasButtonSequence = true;
     }
-    @Override public CompoundTag getUpdateTag(HolderLookup.Provider registries) { return super.getUpdateTag(registries); }
+    @Override public CompoundTag getUpdateTag(HolderGetter.Provider registries) { return super.getUpdateTag(registries); }
     @Override public ClientboundBlockEntityDataPacket getUpdatePacket() { return ClientboundBlockEntityDataPacket.create(this); }
     public static void sendStatus(Player player, ItemStack filter, boolean enabled) {
         var state = Component.translatable("create.contraption.controls.actor_toggle." + (enabled ? "on" : "off")).withColor(enabled ? 0x80c71f : 0xf9801d);

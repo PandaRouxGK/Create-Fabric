@@ -1,5 +1,6 @@
 package com.simibubi.create.content.contraptions.actors.psi;
 
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import com.simibubi.create.AllBlockEntityTypes;
 import com.simibubi.create.foundation.utility.LoadedLevelAccess;
 import net.minecraft.core.*;
@@ -22,7 +23,7 @@ public final class PortableStorageInterfaceBlock extends BaseEntityBlock {
     public static PortableStorageInterfaceBlock forFluids(Properties properties) { return new PortableStorageInterfaceBlock(properties, true); }
 
     private PortableStorageInterfaceBlock(Properties properties, boolean fluids) {
-        super(properties.strength(fluids ? 3 : 1.5f, 6).requiresCorrectToolForDrops().sound(fluids ? SoundType.COPPER : SoundType.STONE).mapColor(fluids ? MapColor.TERRACOTTA_LIGHT_GRAY : MapColor.PODZOL).noOcclusion());
+        super(properties.strength(fluids ? 3 : 1.5f, 6).requiresCorrectToolForDrops().sound(fluids ? BlockSoundSets.COPPER : BlockSoundSets.STONE).mapColor(fluids ? MapColor.TERRACOTTA_LIGHT_GRAY : MapColor.PODZOL).noOcclusion());
         this.fluids = fluids;
         registerDefaultState(defaultBlockState().setValue(FACING, Direction.NORTH));
     }

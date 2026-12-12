@@ -62,7 +62,13 @@ public final class ScheduleSerialization {
             BiFunction<T, HolderLookup.Provider, CompoundTag> writer,
             BiFunction<HolderLookup.Provider, CompoundTag, T> reader) {
         return StreamCodec.of(
-                (buffer, value) -> ByteBufCodecs.COMPOUND_TAG.encode(buffer, writer.apply(value, buffer.registryAccess())),
-                buffer -> reader.apply(buffer.registryAccess(), ByteBufCodecs.COMPOUND_TAG.decode(buffer)));
+                (buffer, value) -> ByteBufCodecs.COMPOUND_TAG.encode(buffer, writer.apply(value, lookup(buffer))),
+                buffer -> reader.apply(lookup(buffer), ByteBufCodecs.COMPOUND_TAG.decode(buffer)));
+    }
+
+    /** A registry friendly buffer holds the registries of its connection; the NBT writers need the full lookup. */
+    private static HolderLookup.Provider lookup(RegistryFriendlyByteBuf buffer) {
+        if (buffer.registries() instanceof HolderLookup.Provider provider) return provider;
+        throw new IllegalStateException("Packet registries must provide a full registry lookup");
     }
 }

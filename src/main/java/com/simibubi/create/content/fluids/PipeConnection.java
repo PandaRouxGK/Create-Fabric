@@ -178,7 +178,7 @@ public class PipeConnection {
 		if (flow.fluid.isEmpty())
 			return;
 
-		float flowSpeed = 1 / 32f + Mth.clamp(pressure.get(flow.inbound) / 128f, 0, 1) * 31 / 32f;
+		float flowSpeed = 1 / 32f + Math.clamp(pressure.get(flow.inbound) / 128f, 0, 1) * 31 / 32f;
 		flow.previousProgress = flow.progress; flow.progress = Math.min(flow.progress + flowSpeed, 1);
 		if (flow.progress >= 1)
 			flow.complete = true;

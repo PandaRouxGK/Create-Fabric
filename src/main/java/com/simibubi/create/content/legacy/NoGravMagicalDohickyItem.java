@@ -19,7 +19,7 @@ public class NoGravMagicalDohickyItem extends Item {
   }
   entity.setNoGravity(true);if(data.contains("JustCreated"))onCreated(entity,data);return false;
  }
- protected float getIdleParticleChance(ItemEntity entity){return Mth.clamp(entity.getItem().getCount()-10,5,100)/64f;}
+ protected float getIdleParticleChance(ItemEntity entity){return Math.clamp(entity.getItem().getCount()-10,5,100)/64f;}
  protected void onCreated(ItemEntity entity,CompoundTag data){
   // Native ItemEntity has the genuine fixed6000-tick source lifespan; its current age is retained.
   data.remove("JustCreated");entity.setSilent(true);

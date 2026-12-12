@@ -23,5 +23,5 @@ public final class DeployerFakePlayer extends FakePlayer {
     @Override public EntityDimensions getDefaultDimensions(Pose pose){return super.getDefaultDimensions(pose).withEyeHeight(0);}
     @Override public float getCurrentItemAttackStrengthDelay(){return 1/64f;}
     @Override public boolean canEat(boolean ignoreHunger){return false;}
-    @Override public boolean canBeAffected(MobEffectInstance effect){return false;}
+    @Override public boolean addEffect(MobEffectInstance effect,Entity source){return false;}
 }

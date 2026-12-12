@@ -82,6 +82,6 @@ public final class LecternControllerBlockEntity extends com.simibubi.create.foun
     private void changed(){setChanged();if(level!=null&&!level.isClientSide())level.sendBlockUpdated(worldPosition,getBlockState(),getBlockState(),Block.UPDATE_CLIENTS);}
     @Override protected void write(ValueOutput out, boolean clientPacket){super.write(out, clientPacket);out.store("ControllerData",ItemContainerContents.CODEC,controllerData);out.putBoolean("HasController",containsController);if(user!=null)out.store("User",UUIDUtil.CODEC,user);}
     @Override protected void read(ValueInput in, boolean clientPacket){super.read(in, clientPacket);controllerData=in.read("ControllerData",ItemContainerContents.CODEC).orElse(ItemContainerContents.EMPTY);containsController=in.getBooleanOr("HasController",true);user=in.read("User",UUIDUtil.CODEC).orElse(null);}
-    @Override public CompoundTag getUpdateTag(HolderLookup.Provider registries){return super.getUpdateTag(registries);}
+    @Override public CompoundTag getUpdateTag(HolderGetter.Provider registries){return super.getUpdateTag(registries);}
     @Override public ClientboundBlockEntityDataPacket getUpdatePacket(){return ClientboundBlockEntityDataPacket.create(this);}
 }
