@@ -1,4 +1,4 @@
-# Create — Fabric 26.4
+# Create — Fabric 26.4.1
 
 Create ajoute des mécanismes, des machines, des trains et des montages kinétiques à
 Minecraft.
@@ -6,7 +6,7 @@ Minecraft.
 ## Le portage
 
 Ce dépôt est un fork de Killian (PandaRouxGK). La branche de travail est `port/26.4`.
-Elle porte Create 6.0.10 de Minecraft 26.3 vers Minecraft 26.4 sur Fabric. Rien n'est
+Elle porte Create 6.0.10 de Minecraft 26.3 vers Minecraft 26.4.1 sur Fabric. Rien n'est
 fusionné dans la branche par défaut (`mc26.3/dev`).
 
 ## L'amont
@@ -19,8 +19,9 @@ fusionné dans la branche par défaut (`mc26.3/dev`).
 
 ## Versions du parc
 
-Minecraft 26.4, Fabric Loader 0.20.1, Loom 1.19.7, Fabric API 0.169.3+26.4, Sodium
-mc26.4-0.9.4-fabric, Java 25, backend Vulkan, GPU Intel Arc A750.
+Minecraft 26.4.1, Fabric Loader 0.20.1, Loom 1.19.7, Fabric API 0.170.0+26.4.1, Sodium
+mc26.4-0.9.4-fabric, Java 25, backend Vulkan, GPU Intel Arc A750. Version du mod :
+6.0.10-port.1+mc26.4.1.
 
 ## Build
 
@@ -28,14 +29,15 @@ mc26.4-0.9.4-fabric, Java 25, backend Vulkan, GPU Intel Arc A750.
 ./gradlew build
 ```
 
-Sortie : `build/libs/create-fabric-6.0.10-port.1+mc26.4.jar`. Les tests unitaires sortent
-dans `build/test-results/test/`, et les game tests dans `build/run/gameTest/`.
+Sortie : `build/libs/create-fabric-6.0.10-port.1+mc26.4.1.jar`. Les tests unitaires
+sortent dans `build/test-results/test/`, et les game tests dans `build/run/gameTest/`.
 
 ## Le jar
 
-- Fichier : `build/libs/create-fabric-6.0.10-port.1+mc26.4.jar`
-- Taille : 19 084 064 octets
-- SHA-256 : `6a875c6e6205dd1c7c3c739ac04feea4ef06ede6b96c8287bd63715a1975c85d`
+- Fichier : `build/libs/create-fabric-6.0.10-port.1+mc26.4.1.jar`
+- Copie de test : `jars-26.4/create-fabric-6.0.10-port.1+mc26.4.1.jar`
+- Taille : 19 084 072 octets
+- SHA-256 : `d62cad3d1290b46421c0aee167bd2cfebfbb9a743be2bb21a0f8c9dded9bfb81`
 
 Le jar est déjà construit. Il n'a pas été reconstruit pour ce README.
 
@@ -48,26 +50,36 @@ Le jar est déjà construit. Il n'a pas été reconstruit pour ce README.
 - `a3728a10` — porte les game tests sur 26.4.
 - `8846f085` — aligne les onglets créatifs sur Create 6.0.10.
 - `a05fb9ec` — journalise les items que l'onglet créatif traite comme 3D.
+- `35ace734` — porte Create 6.0.10 sur Minecraft 26.4.1 (Fabric API 0.170.0+26.4.1,
+  version 6.0.10-port.1+mc26.4.1).
+- `e65a0d02` — corrige la rotation à la clé sur la presse mécanique.
 
-## Tests en jeu
+## Tests fonctionnels 26.4.1
 
-- Game tests : **3243 tests requis, 3243 passés**, en 5,905 min. Journal :
-  `build/run/gameTest/logs/latest.log`, ligne
-  `All 3243 required tests passed :)`.
+- Game tests : **3243 requis, 3243 passés**.
 - Tests unitaires : **60 tests, 0 échec, 0 erreur, 0 ignoré** (6 classes :
   KineticGraph, ControlledKineticGraph, SequencedKineticGraph, ContinuousOBBCollider,
   SimpleRegistry, IngredientAllocation).
-- Un run client (`build/run/clientGameTest/`) existe pour les onglets créatifs et la
-  recherche dans l'inventaire créatif. Ses résultats ne sont pas résumés par un chiffre
-  dans le dépôt.
+- Onglets créatifs : `create:base` a 294 items et `create:palettes` en a 295, identiques à
+  la référence. Vérifié par le client gametest 26.4.1, pas par la session MCP.
+- Machine : `creative_motor` → cogwheel → shaft → mechanical press transforme un lingot
+  de fer en plaque.
+- Familles logistique, fluides, kinétique, redstone et train : les blocs posés sont
+  valides.
+- Clé sur un shaft et sur la presse : OK après correction.
+- Goggles et overlay : OK.
+- Aucune exception dans le journal.
 
-Non vérifié ici : une session de jeu manuelle complète (Ponder, trains, chaînes de
-montage) sur 26.4.
+Incertain : la gantry carriage n'est pas testée en déplacement complet. La pompe est
+validée en rotation, sans transfert vers un tank. Pas de trajet de train. Le redstone
+link n'est pas appairé.
 
 ## Ce qui reste ouvert
 
-- L'ordre des onglets créatifs ne suit pas exactement Create 6.0.10 en 26.4. La limite est
-  décrite dans `26.4Fabric/captures/create-tabs/NOTE.md`.
+- Gantry carriage : déplacement complet non testé.
+- Pompe : rotation validée, transfert vers un tank non testé.
+- Train : aucun trajet complet.
+- Redstone link : pas d'appairage testé.
 - Aucun tag Git n'existe sur cette branche ; le port n'est pas publié.
 
 ## Rappel
