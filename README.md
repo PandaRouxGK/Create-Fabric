@@ -36,8 +36,8 @@ sortent dans `build/test-results/test/`, et les game tests dans `build/run/gameT
 
 - Fichier : `build/libs/create-fabric-6.0.10-port.1+mc26.4.1.jar`
 - Copie de test : `jars-26.4/create-fabric-6.0.10-port.1+mc26.4.1.jar`
-- Taille : 19 084 072 octets
-- SHA-256 : `d62cad3d1290b46421c0aee167bd2cfebfbb9a743be2bb21a0f8c9dded9bfb81`
+- Taille : 19 084 366 octets
+- SHA-256 : `e9bbfbcaa94a0fc441471f29ebf2a0260572bf589f705a8f96d4459a7196ed7a`
 
 Le jar est déjà construit. Il n'a pas été reconstruit pour ce README.
 
