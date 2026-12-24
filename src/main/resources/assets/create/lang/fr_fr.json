@@ -1317,5 +1317,15 @@
   "create.ponder.windmill_source.text_6": "Utilisez le panneau de valeur pour configurer sa direction de rotation",
   "create.ponder.windmill_source.text_7": "Clic droit sur le support n'importe quand pour l'arrêter et modifier la structure",
   "create.ponder.windmill_structure.header": "Moulins à vent",
-  "create.ponder.windmill_structure.text_1": "N'importe quelle structure peut compter comme un moulin à vent, tant qu'elle contient au moins 8 blocs semblables à des voiles."
+  "create.ponder.windmill_structure.text_1": "N'importe quelle structure peut compter comme un moulin à vent, tant qu'elle contient au moins 8 blocs semblables à des voiles.",
+  "itemGroup.create.automation": "Create : Automatisation",
+  "itemGroup.create.equipment": "Create : Outils et équipement",
+  "itemGroup.create.food": "Create : Nourriture et boissons",
+  "itemGroup.create.kinetics": "Create : Cinétique et mécanismes",
+  "itemGroup.create.logistics": "Create : Logistique",
+  "itemGroup.create.materials": "Create : Matériaux",
+  "itemGroup.create.palettes": "Create : Blocs de construction",
+  "itemGroup.create.power": "Create : Énergie et fluides",
+  "itemGroup.create.redstone": "Create : Redstone et affichage",
+  "itemGroup.create.trains": "Create : Trains et voies ferrées"
 }

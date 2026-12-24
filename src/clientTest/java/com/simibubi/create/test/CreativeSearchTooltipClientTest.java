@@ -4,6 +4,7 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllItems;
+import com.simibubi.create.content.decoration.palettes.AllPaletteBlocks;
 import com.simibubi.create.Create;
 import com.simibubi.create.foundation.item.ItemDescription;
 import com.simibubi.create.foundation.item.TooltipHelper;
@@ -50,49 +51,131 @@ public final class CreativeSearchTooltipClientTest implements FabricClientGameTe
             context.getInput().pressKey(options -> options.keyInventory);
             context.waitFor(client -> client.gui.screen() instanceof CreativeModeInventoryScreen, 200);
             context.runOnClient(client -> {
-                var tab = BuiltInRegistries.CREATIVE_MODE_TAB.getValue(Identifier.fromNamespaceAndPath("create", "base"));
-                require(tab != null && !tab.getDisplayItems().isEmpty(), "Create creative tab must exist and contain real items");
-                require(tab.getDisplayName().getString().equals("Create"), "Original creative tab name must be Create");
-                for(var item:List.of(AllItems.EMPTY_SCHEMATIC,AllItems.SCHEMATIC_AND_QUILL,AllBlocks.SCHEMATIC_TABLE.asItem(),AllBlocks.SCHEMATICANNON.asItem(),AllBlocks.CLIPBOARD.asItem(),AllItems.WORLDSHAPER,AllItems.WAND_OF_SYMMETRY,AllItems.COPPER_BACKTANK,AllItems.NETHERITE_BACKTANK))
-                    require(tab.getDisplayItems().stream().anyMatch(stack->stack.is(item)),"Creative tab must include "+item);
-                var other=BuiltInRegistries.CREATIVE_MODE_TAB.getValue(Identifier.fromNamespaceAndPath("create","palettes"));
-                var available=new java.util.HashSet<Item>();tab.getSearchTabDisplayItems().forEach(stack->available.add(stack.getItem()));other.getSearchTabDisplayItems().forEach(stack->available.add(stack.getItem()));
-                var missing=BuiltInRegistries.ITEM.stream().filter(item->BuiltInRegistries.ITEM.getKey(item).getNamespace().equals("create")&&!available.contains(item)).map(item->BuiltInRegistries.ITEM.getKey(item).getPath()).sorted().toList();
-                var intentionallyHidden=java.util.Set.of("andesite_encased_cogwheel","andesite_encased_large_cogwheel","andesite_encased_shaft","brass_encased_cogwheel","brass_encased_large_cogwheel","brass_encased_shaft","chest_minecart_contraption","copper_backtank_placeable","furnace_minecart_contraption","incomplete_precision_mechanism","incomplete_track","minecart_contraption","netherite_backtank_placeable","refined_radiance_casing","schematic","shadow_steel_casing","unprocessed_obsidian_sheet","chromatic_compound","shadow_steel","refined_radiance","mysterious_cuckoo_clock","elevator_contact","shopping_list","rare_creeper_package","rare_darcy_package","rare_evan_package","rare_jinx_package","rare_kryppers_package","rare_simi_package","rare_starlotte_package","rare_thunder_package","rare_up_package","rare_vector_package");
-                var unexpected=missing.stream().filter(name->!intentionallyHidden.contains(name)&&!name.startsWith("crushed_raw_")).toList();
-                require(unexpected.isEmpty(),"Player items missing from both creative tabs: "+unexpected);
-                for(var item:List.of(AllItems.COPPER_BACKTANK,AllItems.NETHERITE_BACKTANK))
-                    require(tab.getDisplayItems().stream().filter(stack->stack.is(item)).allMatch(stack->stack.getOrDefault(com.simibubi.create.AllDataComponents.BACKTANK_AIR,0)==com.simibubi.create.content.equipment.armor.BacktankUtil.maxAirWithoutEnchants()),"Creative backtanks start with original full air capacity");
-                Create.LOGGER.info("CREATE_CREATIVE_COMPLETENESS_PASS hidden={} visible={}",missing,available.size());
-                selectTab((CreativeModeInventoryScreen) client.gui.screen(), tab);
-                require(((CreativeModeInventoryScreen) client.gui.screen()).getMenu().items.stream().anyMatch(stack -> stack.is(AllBlocks.COGWHEEL.asItem())),
-                    "Actual Create creative screen must display the cogwheel");
-                var threeDimensional=new ArrayList<String>();
-                for(var stack:tab.getDisplayItems()){
-                    var renderState=new net.minecraft.client.renderer.item.ItemStackRenderState();
-                    client.getItemModelResolver().updateForTopItem(renderState,stack.copy(),
-                        net.minecraft.world.item.ItemDisplayContext.GUI,null,null,0);
-                    if(renderState.usesBlockLight())threeDimensional.add(BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath());
+                var tabBarOrder = new ArrayList<String>();
+                var createTabOrder = new ArrayList<String>();
+                for (var entry : CreativeModeTabs.tabs()) {
+                    var id = BuiltInRegistries.CREATIVE_MODE_TAB.getKey(entry);
+                    tabBarOrder.add(id + "[" + entry.row() + ":" + entry.column() + "]");
+                    if ("create".equals(id.getNamespace())) createTabOrder.add(id.getPath());
                 }
-                Create.LOGGER.info("CREATE_TAB_3D size={} items={}",threeDimensional.size(),threeDimensional);
-                var tabBarOrder=new ArrayList<String>();
-                for(var entry:CreativeModeTabs.tabs())tabBarOrder.add(BuiltInRegistries.CREATIVE_MODE_TAB.getKey(entry)+"["+entry.row()+":"+entry.column()+"]");
-                Create.LOGGER.info("CREATE_TAB_BAR_ORDER {}",tabBarOrder);
-                dumpTab("base", tab);
-                var palettes = BuiltInRegistries.CREATIVE_MODE_TAB.getValue(Identifier.fromNamespaceAndPath("create", "palettes"));
-                require(palettes != null && !palettes.getDisplayItems().isEmpty(), "Create palettes tab must exist and contain real items");
+                Create.LOGGER.info("CREATE_TAB_BAR_ORDER {}", tabBarOrder);
+                require(createTabOrder.equals(TAB_ORDER), "Create tab bar order differs from expected: " + createTabOrder);
+
+                var owner = new java.util.HashMap<Item, String>();
+                var searchable = new java.util.HashSet<Item>();
+                int parentTotal = 0;
+                for (String id : TAB_ORDER) {
+                    var tab = BuiltInRegistries.CREATIVE_MODE_TAB.getValue(Identifier.fromNamespaceAndPath("create", id));
+                    require(tab != null && !tab.getDisplayItems().isEmpty(), "Create tab " + id + " must exist and contain items");
+                    require(tab.getDisplayName().getString().equals(TAB_NAMES.get(id)),
+                        "Create tab " + id + " name is " + tab.getDisplayName().getString());
+                    require(!tab.getIconItem().isEmpty(), "Create tab " + id + " must have an icon");
+                    Create.LOGGER.info("CREATE_TAB_HEADER {} name='{}' icon={} parentItems={}",
+                        id, tab.getDisplayName().getString(),
+                        BuiltInRegistries.ITEM.getKey(tab.getIconItem().getItem()), tab.getDisplayItems().size());
+                    for (var stack : tab.getDisplayItems()) {
+                        var previous = owner.put(stack.getItem(), id);
+                        require(previous == null, "Item " + BuiltInRegistries.ITEM.getKey(stack.getItem())
+                            + " appears in both " + previous + " and " + id);
+                        parentTotal++;
+                    }
+                    tab.getSearchTabDisplayItems().forEach(stack -> searchable.add(stack.getItem()));
+                    dumpTab(id, tab);
+                }
+                require(parentTotal == 589, "Create parent-visible tab items changed: " + parentTotal);
+                require(searchable.size() == 666, "Create searchable items changed: " + searchable.size());
+                for (var entry : java.util.Map.of(
+                        "automation", AllBlocks.MECHANICAL_ARM.asItem(),
+                        "equipment", AllItems.WRENCH,
+                        "food", AllItems.BUILDERS_TEA,
+                        "kinetics", AllBlocks.COGWHEEL.asItem(),
+                        "logistics", AllBlocks.BRASS_FUNNEL.asItem(),
+                        "materials", AllItems.BRASS_INGOT,
+                        "palettes", AllPaletteBlocks.ORNATE_IRON_WINDOW,
+                        "power", AllBlocks.STEAM_ENGINE.asItem(),
+                        "redstone", AllBlocks.ROSE_QUARTZ_LAMP.asItem(),
+                        "trains", AllBlocks.TRACK.asItem()).entrySet()) {
+                    require(entry.getKey().equals(owner.get(entry.getValue())),
+                        "Icon item for tab " + entry.getKey() + " must live in that tab");
+                }
+                for (var item : List.of(AllItems.EMPTY_SCHEMATIC, AllItems.SCHEMATIC_AND_QUILL,
+                        AllBlocks.SCHEMATIC_TABLE.asItem(), AllBlocks.SCHEMATICANNON.asItem(),
+                        AllBlocks.CLIPBOARD.asItem(), AllItems.WORLDSHAPER, AllItems.WAND_OF_SYMMETRY,
+                        AllItems.COPPER_BACKTANK, AllItems.NETHERITE_BACKTANK))
+                    require("equipment".equals(owner.get(item)), "Equipment tab must include " + item);
+                var missing = BuiltInRegistries.ITEM.stream()
+                    .filter(item -> BuiltInRegistries.ITEM.getKey(item).getNamespace().equals("create")
+                        && !searchable.contains(item))
+                    .map(item -> BuiltInRegistries.ITEM.getKey(item).getPath()).sorted().toList();
+                var intentionallyHidden = java.util.Set.of("andesite_encased_cogwheel", "andesite_encased_large_cogwheel",
+                    "andesite_encased_shaft", "brass_encased_cogwheel", "brass_encased_large_cogwheel",
+                    "brass_encased_shaft", "chest_minecart_contraption", "copper_backtank_placeable",
+                    "furnace_minecart_contraption", "incomplete_precision_mechanism", "incomplete_track",
+                    "minecart_contraption", "netherite_backtank_placeable", "refined_radiance_casing", "schematic",
+                    "shadow_steel_casing", "unprocessed_obsidian_sheet", "chromatic_compound", "shadow_steel",
+                    "refined_radiance", "mysterious_cuckoo_clock", "elevator_contact", "shopping_list",
+                    "rare_creeper_package", "rare_darcy_package", "rare_evan_package", "rare_jinx_package",
+                    "rare_kryppers_package", "rare_simi_package", "rare_starlotte_package", "rare_thunder_package",
+                    "rare_up_package", "rare_vector_package");
+                var unexpected = missing.stream()
+                    .filter(name -> !intentionallyHidden.contains(name) && !name.startsWith("crushed_raw_")).toList();
+                require(unexpected.isEmpty(), "Player items missing from the Create creative tabs: " + unexpected);
+                var equipmentTab = BuiltInRegistries.CREATIVE_MODE_TAB.getValue(Identifier.fromNamespaceAndPath("create", "equipment"));
+                for (var item : List.of(AllItems.COPPER_BACKTANK, AllItems.NETHERITE_BACKTANK))
+                    require(equipmentTab.getDisplayItems().stream().filter(stack -> stack.is(item))
+                        .allMatch(stack -> stack.getOrDefault(com.simibubi.create.AllDataComponents.BACKTANK_AIR, 0)
+                            == com.simibubi.create.content.equipment.armor.BacktankUtil.maxAirWithoutEnchants()),
+                        "Creative backtanks start with original full air capacity");
+                Create.LOGGER.info("CREATE_CREATIVE_COMPLETENESS_PASS hidden={} visible={} parent={}",
+                    missing, searchable.size(), parentTotal);
                 try {
                     var page = client.gui.screen().getClass().getMethod("getCurrentPage").invoke(client.gui.screen());
-                    Create.LOGGER.info("CREATE_SEARCH_TAB_PASS page={} baseItems={} palettesItems={}", page, tab.getDisplayItems().size(), palettes.getDisplayItems().size());
+                    Create.LOGGER.info("CREATE_SEARCH_TAB_PASS page={} tabs={}", page, TAB_ORDER.size());
                 } catch (ReflectiveOperationException failure) { throw new AssertionError(failure); }
             });
-            context.waitTicks(3);
-            context.takeScreenshot("create-creative-tab");
-            context.runOnClient(client -> selectTab((CreativeModeInventoryScreen) client.gui.screen(),
-                BuiltInRegistries.CREATIVE_MODE_TAB.getValue(Identifier.fromNamespaceAndPath("create", "palettes"))));
-            context.waitTicks(3);
-            context.takeScreenshot("create-palettes-tab");
-            context.runOnClient(client -> dumpTab("palettes", BuiltInRegistries.CREATIVE_MODE_TAB.getValue(Identifier.fromNamespaceAndPath("create", "palettes"))));
+            for (String id : TAB_ORDER) {
+                context.runOnClient(client -> selectTab((CreativeModeInventoryScreen) client.gui.screen(),
+                    BuiltInRegistries.CREATIVE_MODE_TAB.getValue(Identifier.fromNamespaceAndPath("create", id))));
+                context.waitTicks(3);
+                context.takeScreenshot("create-tab-" + id);
+                context.runOnClient(client -> {
+                    var screen = (CreativeModeInventoryScreen) client.gui.screen();
+                    var tab = BuiltInRegistries.CREATIVE_MODE_TAB.getValue(Identifier.fromNamespaceAndPath("create", id));
+                    var first = tab.getDisplayItems().iterator().next().getItem();
+                    require(screen.getMenu().items.stream().anyMatch(stack -> stack.is(first)),
+                        "Actual Create creative screen must display the first item of tab " + id);
+                });
+                // Physical pick from the creative grid: the first item of the tab must reach the cursor.
+                var pick = context.computeOnClient(client -> {
+                    var screen = (CreativeModeInventoryScreen) client.gui.screen();
+                    var tab = BuiltInRegistries.CREATIVE_MODE_TAB.getValue(Identifier.fromNamespaceAndPath("create", id));
+                    var wanted = tab.getDisplayItems().iterator().next().getItem();
+                    var origin = (com.simibubi.create.test.mixin.NativeContainerScreenAccessor) screen;
+                    var slot = screen.getMenu().slots.stream()
+                        .filter(candidate -> candidate.getItem().is(wanted))
+                        .findFirst().orElseThrow(() -> new AssertionError("No slot for first item of tab " + id));
+                    var window = client.getWindow();
+                    float x = origin.create$getLeft() + slot.x + 8;
+                    float y = origin.create$getTop() + slot.y + 8;
+                    return new float[] {
+                        x * window.getScreenWidth() / window.getGuiScaledWidth(),
+                        y * window.getScreenHeight() / window.getGuiScaledHeight() };
+                });
+                context.getInput().setCursorPos(pick[0], pick[1]);
+                context.waitTicks(2);
+                context.getInput().pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
+                context.waitTicks(1);
+                context.runOnClient(client -> {
+                    var tab = BuiltInRegistries.CREATIVE_MODE_TAB.getValue(Identifier.fromNamespaceAndPath("create", id));
+                    var wanted = tab.getDisplayItems().iterator().next().getItem();
+                    require(client.player.containerMenu.getCarried().is(wanted),
+                        "Creative pick from tab " + id + " must carry " + BuiltInRegistries.ITEM.getKey(wanted)
+                            + " but carried " + client.player.containerMenu.getCarried());
+                    client.player.containerMenu.setCarried(ItemStack.EMPTY);
+                });
+                Create.LOGGER.info("CREATE_TAB_PICK_PASS {} items={}", id,
+                    BuiltInRegistries.CREATIVE_MODE_TAB.getValue(Identifier.fromNamespaceAndPath("create", id)).getDisplayItems().size());
+            }
             context.runOnClient(client -> selectTab((CreativeModeInventoryScreen) client.gui.screen(),
                 BuiltInRegistries.CREATIVE_MODE_TAB.getValue(CreativeModeTabs.SEARCH)));
             context.getInput().typeChars("create:cogwheel");
@@ -177,6 +260,22 @@ public final class CreativeSearchTooltipClientTest implements FabricClientGameTe
         context.waitFor(client -> future.get().isDone(), 600);
         Create.LOGGER.info("CREATE_SEARCH_NATIVE_INDEX_PASS stage={} items={}", stage, future.get().join());
     }
+
+    private static final List<String> TAB_ORDER = List.of(
+        "automation", "equipment", "food", "kinetics", "logistics",
+        "materials", "palettes", "power", "redstone", "trains");
+
+    private static final java.util.Map<String, String> TAB_NAMES = java.util.Map.ofEntries(
+        java.util.Map.entry("automation", "Create: Automation"),
+        java.util.Map.entry("equipment", "Create: Tools & Equipment"),
+        java.util.Map.entry("food", "Create: Food & Drinks"),
+        java.util.Map.entry("kinetics", "Create: Kinetics & Mechanisms"),
+        java.util.Map.entry("logistics", "Create: Logistics"),
+        java.util.Map.entry("materials", "Create: Materials"),
+        java.util.Map.entry("palettes", "Create's Building Blocks"),
+        java.util.Map.entry("power", "Create: Energy & Fluids"),
+        java.util.Map.entry("redstone", "Create: Redstone & Display"),
+        java.util.Map.entry("trains", "Create: Trains & Railways"));
 
     /** In-game dump of one tab, in display order, for review against upstream. */
     private static void dumpTab(String name, net.minecraft.world.item.CreativeModeTab tab) {

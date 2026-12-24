@@ -36,10 +36,10 @@ sortent dans `build/test-results/test/`, et les game tests dans `build/run/gameT
 
 - Fichier : `build/libs/create-fabric-6.0.10-port.1+mc26.4.1.jar`
 - Copie de test : `jars-26.4/create-fabric-6.0.10-port.1+mc26.4.1.jar`
-- Taille : 19 084 366 octets
-- SHA-256 : `e9bbfbcaa94a0fc441471f29ebf2a0260572bf589f705a8f96d4459a7196ed7a`
+- Taille : 19 087 826 octets
+- SHA-256 : `559d4ab1c522ec03db8a10f8bef90e3eebe85de13fb78744571c488c251b3f42`
 
-Le jar est déjà construit. Il n'a pas été reconstruit pour ce README.
+Reconstruit le 24/12/2026 avec les onglets créatifs thématiques (branche `feat/creative-tabs`).
 
 ## Changements du port
 
@@ -53,6 +53,8 @@ Le jar est déjà construit. Il n'a pas été reconstruit pour ce README.
 - `35ace734` — porte Create 6.0.10 sur Minecraft 26.4.1 (Fabric API 0.170.0+26.4.1,
   version 6.0.10-port.1+mc26.4.1).
 - `e65a0d02` — corrige la rotation à la clé sur la presse mécanique.
+- Onglets créatifs : dix onglets thématiques (`create:automation`, `equipment`, `food`, `kinetics`,
+  `logistics`, `materials`, `palettes`, `power`, `redstone`, `trains`) à la place de `base` + `palettes`.
 
 ## Tests fonctionnels 26.4.1
 
